@@ -1,20 +1,13 @@
 import { GeistMono } from "geist/font/mono";
-import {
-  // IBM_Plex_Mono as FontMono,
-  IBM_Plex_Sans as FontSans,
-} from "next/font/google";
+import localFont from "next/font/local";
 
-export const fontSans = FontSans({
-  weight: ["400", "500", "600"],
+// Self-hosted to avoid flaky Google Fonts build-time CSS parsing in next/font/google
+export const fontSans = localFont({
+  src: "../assets/fonts/ibm-plex-sans-latin.woff2",
+  weight: "100 700",
   display: "swap",
-  subsets: ["latin"],
   variable: "--font-sans",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-// export const fontMono = FontMono({
-//   weight: ["400", "500", "600"],
-//   display: "swap",
-//   subsets: ["latin"],
-//   variable: "--font-mono",
-// });
 export const fontMono = GeistMono;
