@@ -217,6 +217,8 @@
   --selection-foreground: oklch(0.985 0 0);
 
   --shadow-popover: 0 6px 24px rgba(0, 0, 0, 0.25);
+
+  --ease-emil-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .dark {
@@ -434,4 +436,339 @@
   -webkit-backdrop-filter: none !important;
   border: none !important;
   box-shadow: none !important;
+}
+
+/* Initial entry reveal: Phase 1 line-trace -> Phase 2 progressive blur */
+@keyframes entry-line-x {
+  0% {
+    opacity: 0.9;
+    background-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+    transform: translateX(-50%) scaleX(0);
+  }
+  72% {
+    opacity: 1;
+    background-color: color-mix(in oklab, var(--foreground) 22%, transparent);
+    transform: translateX(-50%) scaleX(1);
+  }
+  100% {
+    opacity: 1;
+    background-color: var(--edge);
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+@keyframes entry-rail-y {
+  0% {
+    opacity: 0.95;
+    transform: scaleY(0);
+  }
+  72% {
+    opacity: 0.75;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes entry-frame-border {
+  0%,
+  45% {
+    border-left-color: transparent;
+    border-right-color: transparent;
+  }
+  100% {
+    border-left-color: var(--edge);
+    border-right-color: var(--edge);
+  }
+}
+
+@keyframes entry-divider-x {
+  0% {
+    opacity: 0.9;
+    background-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+    transform: scaleX(0);
+  }
+  72% {
+    opacity: 1;
+    background-color: color-mix(in oklab, var(--foreground) 22%, transparent);
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 1;
+    background-color: var(--edge);
+    transform: scaleX(1);
+  }
+}
+
+@keyframes entry-divider-y {
+  0% {
+    opacity: 0.9;
+    border-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+    transform: scaleY(0);
+  }
+  72% {
+    opacity: 1;
+    border-color: color-mix(in oklab, var(--foreground) 22%, transparent);
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 1;
+    border-color: var(--edge);
+    transform: scaleY(1);
+  }
+}
+
+@keyframes entry-blur-in {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes entry-blur-fallback {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(8px);
+    pointer-events: none;
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+@keyframes entry-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes entry-rest-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes entry-rest-fallback {
+  0% {
+    opacity: 0;
+    pointer-events: none;
+  }
+  100% {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@keyframes entry-mark-stroke {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  75% {
+    opacity: 0.9;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes entry-mark-solid {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+.entry-mark-trace {
+  opacity: 0;
+}
+
+html[data-entry] .entry-frame {
+  animation: entry-frame-border 540ms var(--ease-emil-out) both;
+}
+
+html[data-entry] .entry-trace::before,
+html[data-entry] .entry-trace::after {
+  left: 50%;
+  width: 200vw;
+  transform-origin: center;
+  animation: entry-line-x 380ms var(--ease-emil-out) var(--trace-delay, 0ms)
+    both;
+}
+
+html[data-entry] .entry-rails::before,
+html[data-entry] .entry-rails::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 20;
+  width: 1px;
+  height: min(100vh, 100%);
+  pointer-events: none;
+  background: color-mix(in oklab, var(--foreground) 28%, transparent);
+  transform-origin: top;
+  animation: entry-rail-y 520ms var(--ease-emil-out) both;
+}
+
+html[data-entry] .entry-rails::before {
+  left: 0;
+}
+
+html[data-entry] .entry-rails::after {
+  right: 0;
+}
+
+html[data-entry] .entry-divider-x {
+  transform-origin: left;
+  animation: entry-divider-x 340ms var(--ease-emil-out)
+    var(--trace-delay, 120ms) both;
+}
+
+html[data-entry] .entry-divider-y {
+  transform-origin: top;
+  animation: entry-divider-y 340ms var(--ease-emil-out)
+    var(--trace-delay, 100ms) both;
+}
+
+html[data-entry] .entry-blur {
+  animation: entry-blur-in 380ms var(--ease-emil-out) var(--entry-delay, 220ms)
+    both;
+}
+
+html[data-entry] .entry-stage-item {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(8px);
+  pointer-events: none;
+  animation: entry-blur-fallback 380ms var(--ease-emil-out) 1700ms both;
+}
+
+html[data-entry] [data-stage-ready="true"] .entry-stage-item {
+  pointer-events: auto;
+  animation: entry-blur-in 380ms var(--ease-emil-out) var(--item-delay, 0ms)
+    both;
+}
+
+html[data-entry] [data-stage-ready="skipped"] .entry-stage-item {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  pointer-events: auto;
+  animation: none;
+}
+
+html[data-entry] .entry-stage-rest {
+  opacity: 0;
+  pointer-events: none;
+  animation: entry-rest-fallback 340ms var(--ease-emil-out) 1900ms both;
+}
+
+html[data-entry] [data-stage-ready="true"] .entry-stage-rest {
+  pointer-events: auto;
+  animation: entry-rest-in 340ms var(--ease-emil-out) both;
+}
+
+html[data-entry] [data-stage-ready="skipped"] .entry-stage-rest {
+  opacity: 1;
+  pointer-events: auto;
+  animation: none;
+}
+
+html[data-entry] .entry-pond {
+  animation: entry-fade-in 400ms var(--ease-emil-out) 220ms both;
+}
+
+html[data-entry] .entry-mark-trace {
+  opacity: 1;
+}
+
+html[data-entry] .entry-mark-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: entry-mark-stroke 400ms var(--ease-emil-out) 20ms both;
+}
+
+html[data-entry] .entry-mark-fill {
+  animation: entry-mark-solid 340ms var(--ease-emil-out) 220ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-entry] .entry-frame,
+  html[data-entry] .entry-trace::before,
+  html[data-entry] .entry-trace::after,
+  html[data-entry] .entry-rails::before,
+  html[data-entry] .entry-rails::after,
+  html[data-entry] .entry-divider-x,
+  html[data-entry] .entry-divider-y,
+  html[data-entry] .entry-blur,
+  html[data-entry] .entry-stage-item,
+  html[data-entry] [data-stage-ready="true"] .entry-stage-item,
+  html[data-entry] .entry-stage-rest,
+  html[data-entry] [data-stage-ready="true"] .entry-stage-rest,
+  html[data-entry] .entry-pond,
+  html[data-entry] .entry-mark-fill {
+    filter: none;
+    transform: none;
+    pointer-events: auto;
+    animation: entry-fade-in 200ms ease both;
+  }
+
+  html[data-entry] .entry-mark-trace {
+    display: none;
+  }
+}
+
+@supports not (
+    (backdrop-filter: blur(1px)) or
+    (-webkit-backdrop-filter: blur(1px))
+  ) {
+  [data-slot="command-glass-surface"] {
+    background-color: var(--popover);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  [data-slot="dialog-overlay"] {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  [data-slot="command-glass-surface"] {
+    background-color: var(--popover);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  [data-slot="dialog-overlay"] {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }

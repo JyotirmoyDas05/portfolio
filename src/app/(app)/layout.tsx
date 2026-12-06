@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import { ViewTransition } from "react";
 
+import { EntryPathCleanup } from "@/components/entry-reveal-guard";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -11,9 +12,10 @@ const ScrollToTop = dynamic(() =>
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <EntryPathCleanup />
       <SiteHeader />
       <ViewTransition>
-        <main className="max-w-screen overflow-x-hidden px-2">{children}</main>
+        <main className="max-w-screen overflow-x-clip px-2">{children}</main>
       </ViewTransition>
       <SiteFooter />
       <ScrollToTop />
