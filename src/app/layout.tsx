@@ -34,6 +34,22 @@ const darkModeScript = String.raw`
       document.documentElement.classList.add('os-macos')
     }
   } catch (_) {}
+
+  try {
+    if (!window.__entryStarted) {
+      window.__entryStarted = true;
+      var nav = performance.getEntriesByType('navigation')[0];
+      var isHome = location.pathname === '/' || location.pathname === '/index';
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isHome && !location.hash && !reduced && (!nav || nav.type !== 'back_forward')) {
+        window.__entryT = performance.now();
+        document.documentElement.dataset.entry = '';
+        window.setTimeout(function() {
+          delete document.documentElement.dataset.entry;
+        }, 4200);
+      }
+    }
+  } catch (_) {}
 `;
 
 export const metadata: Metadata = {
@@ -114,6 +130,16 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link rel="preconnect" href="https://assets.jyotimoydas.in" />
+        <link rel="preconnect" href="https://avatars.githubusercontent.com" />
+        <link rel="preconnect" href="https://github.com" />
+        <noscript>
+          <style>
+            {
+              "html[data-entry] .entry-stage-item, html[data-entry] .entry-stage-rest, html[data-entry] .entry-blur { opacity: 1 !important; filter: none !important; transform: none !important; animation: none !important; }"
+            }
+          </style>
+        </noscript>
         <script
           type="text/javascript"
           dangerouslySetInnerHTML={{ __html: darkModeScript }}

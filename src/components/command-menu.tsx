@@ -286,7 +286,12 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
         </KbdGroup>
       </Button>
 
-      <CommandDialog open={open} onOpenChange={setOpen}>
+      <CommandDialog
+        open={open}
+        onOpenChange={setOpen}
+        variant="glass"
+        backdropBlur
+      >
         <CommandMenuInput />
 
         <CommandList className="min-h-80 supports-timeline-scroll:scroll-fade-effect-y">
@@ -525,7 +530,7 @@ function CommandMenuFooter() {
     <>
       <div className="flex h-10" />
 
-      <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between gap-2 border-t bg-zinc-100/30 px-4 text-xs font-medium dark:bg-zinc-800/30">
+      <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between gap-2 border-t border-foreground/10 bg-foreground/3 px-4 text-xs font-medium dark:border-white/10 dark:bg-white/4">
         <JyotirmoyMark className="size-6 text-muted-foreground" aria-hidden />
 
         <div className="flex shrink-0 items-center gap-2">

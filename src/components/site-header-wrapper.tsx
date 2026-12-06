@@ -1,16 +1,28 @@
 "use client";
 
-import { useMotionValueEvent, useScroll } from "motion/react";
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
+
+function subscribeScroll(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true });
+  return () => {
+    window.removeEventListener("scroll", callback);
+  };
+}
+
+function getAffixSnapshot() {
+  return window.scrollY >= 8;
+}
+
+function getAffixServerSnapshot() {
+  return false;
+}
 
 export function SiteHeaderWrapper(props: React.ComponentProps<"header">) {
-  const { scrollY } = useScroll();
-
-  const [affix, setAffix] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (latestValue) => {
-    setAffix(latestValue >= 8);
-  });
+  const affix = useSyncExternalStore(
+    subscribeScroll,
+    getAffixSnapshot,
+    getAffixServerSnapshot
+  );
 
   return <header data-affix={affix} {...props} />;
 }

@@ -31,12 +31,19 @@ function Command({
 function CommandDialog({
   title = "Command Palette",
   description = "Search for a command to run...",
+  variant = "default",
+  backdropBlur = false,
   children,
   ...props
 }: React.ComponentProps<typeof Dialog> & {
   title?: string;
   description?: string;
+  variant?: "default" | "glass";
+  backdropBlur?: boolean;
 }) {
+  const isGlass = variant === "glass";
+  const showOverlay = isGlass || backdropBlur;
+
   return (
     <Dialog {...props}>
       <DialogHeader className="sr-only">
@@ -49,20 +56,46 @@ function CommandDialog({
       </DialogHeader>
 
       <DialogContent
-        className="overflow-hidden bg-popover p-0 max-sm:top-16 max-sm:translate-y-0"
+        className={cn(
+          "overflow-hidden p-0 max-sm:top-16 max-sm:translate-y-0",
+          isGlass
+            ? "z-60 gap-0 bg-transparent shadow-2xl ring-1 ring-foreground/10 duration-150 ease-(--ease-emil-out) data-[state=open]:zoom-in-98 dark:shadow-2xl/50 dark:ring-foreground/15"
+            : "bg-popover"
+        )}
         data-slot="command-dialog-content"
-        overlay={false}
+        overlay={showOverlay}
+        overlayClassName={
+          showOverlay
+            ? cn(
+                "z-60 duration-150",
+                backdropBlur
+                  ? "bg-black/20 backdrop-blur-[4px] dark:bg-black/40"
+                  : "bg-black/20 dark:bg-black/45"
+              )
+            : undefined
+        }
       >
-        <Command
-          className={cn(
-            "**:data-[slot=command-input-wrapper]:h-12 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 **:[[cmdk-input]]:h-10",
-            "**:[[cmdk-group]]:px-2",
-            "**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
-            "[&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5 **:[[cmdk-item]]:px-2 **:[[cmdk-item]]:py-2"
-          )}
+        <div
+          data-slot="command-glass-surface"
+          className={
+            isGlass
+              ? "relative rounded-[inherit] bg-popover/85 backdrop-blur-xl dark:bg-zinc-900/78"
+              : "contents"
+          }
         >
-          {children}
-        </Command>
+          <Command
+            className={cn(
+              "**:data-[slot=command-input-wrapper]:h-12 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 **:[[cmdk-input]]:h-10",
+              "**:[[cmdk-group]]:px-2",
+              "**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
+              "[&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5 **:[[cmdk-item]]:px-2 **:[[cmdk-item]]:py-2",
+              isGlass &&
+                "[&_[cmdk-input-wrapper]]:border-foreground/10 dark:[&_[cmdk-input-wrapper]]:border-white/10 [&_[cmdk-item][data-selected=true]]:bg-foreground/10 dark:[&_[cmdk-item][data-selected=true]]:bg-white/12"
+            )}
+          >
+            {children}
+          </Command>
+        </div>
       </DialogContent>
     </Dialog>
   );

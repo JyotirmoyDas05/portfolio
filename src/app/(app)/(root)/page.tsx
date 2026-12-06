@@ -1,5 +1,9 @@
 import type { ProfilePage as PageSchema, WithContext } from "schema-dts";
 
+import {
+  EntryRevealGuard,
+  EntryStageScope,
+} from "@/components/entry-reveal-guard";
 import { About } from "@/features/portfolio/components/about";
 // import { Awards } from "@/features/portfolio/components/awards";
 import { Blog } from "@/features/portfolio/components/blog";
@@ -28,7 +32,9 @@ export default function Page() {
         }}
       />
 
-      <div className="mx-auto md:max-w-3xl *:[[id]]:scroll-mt-22">
+      <EntryRevealGuard />
+
+      <div className="entry-rails relative mx-auto md:max-w-3xl **:[[id]]:scroll-mt-22">
         <ProfileCover />
         <ProfileHeader />
         <Separator />
@@ -39,39 +45,43 @@ export default function Page() {
         <SocialLinks />
         <Separator />
 
-        <About />
-        <Separator />
+        <EntryStageScope stage="rest" waitAfterStage="links" staggerMs={80}>
+          <About />
+          <Separator />
 
-        <GitHubContributions />
-        <Separator />
+          <GitHubContributions />
+          <Separator />
 
-        <TeckStack />
-        <Separator />
+          <div className="entry-stage-rest">
+            <TeckStack />
+            <Separator />
 
-        <Components />
-        <Separator />
+            <Components />
+            <Separator />
 
-        <Blog />
-        <Separator />
+            <Blog />
+            <Separator />
 
-        <Experiences />
-        <Separator />
+            <Experiences />
+            <Separator />
 
-        <Projects />
-        <Separator />
+            <Projects />
+            <Separator />
 
-        {/* Commented out - uncomment when ready to add content */}
-        {/* <Awards />
-        <Separator /> */}
+            {/* Commented out - uncomment when ready to add content */}
+            {/* <Awards />
+            <Separator /> */}
 
-        {/* <Certifications />
-        <Separator /> */}
+            {/* <Certifications />
+            <Separator /> */}
 
-        <Bookmarks />
-        <Separator />
+            <Bookmarks />
+            <Separator />
 
-        {/* <Brand />
-        <Separator /> */}
+            {/* <Brand />
+            <Separator /> */}
+          </div>
+        </EntryStageScope>
       </div>
     </>
   );
@@ -96,8 +106,8 @@ function Separator({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative flex h-8 w-full border-x border-edge",
-        "before:absolute before:left-[100vw] before:-z-1 before:h-8 before:w-[200vw]",
+        "entry-frame relative flex h-8 w-full border-x border-edge",
+        "before:absolute before:-left-[100vw] before:-z-1 before:h-8 before:w-[200vw]",
         "before:bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] before:bg-size-[10px_10px] before:[--pattern-foreground:var(--color-edge)]/56",
         className
       )}

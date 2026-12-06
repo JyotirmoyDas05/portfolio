@@ -1,39 +1,68 @@
 "use client";
 
-import { useMotionValueEvent, useScroll } from "motion/react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import type React from "react";
+import { useEffect, useState } from "react";
 
 import { JyotirmoyMark } from "./jyotirmoy-mark";
 
-const calcDistance = (el: HTMLElement) => {
-  const rect = el.getBoundingClientRect();
-  const scrollTop = document.documentElement.scrollTop;
-  const headerHeight = 56;
-  return scrollTop + rect.top + rect.height - headerHeight;
-};
+function getHeaderBottom(): number {
+  const header = document.querySelector<HTMLElement>("[data-header-container]");
+  return header ? Math.ceil(header.getBoundingClientRect().bottom) : 56;
+}
 
 function JyotirmoyMarkMotion() {
-  const { scrollY } = useScroll();
   const [visible, setVisible] = useState(false);
-  const distanceRef = useRef(160);
-
-  useMotionValueEvent(scrollY, "change", (latestValue) => {
-    setVisible(latestValue >= distanceRef.current);
-  });
 
   useEffect(() => {
     const coverMark = document.getElementById("js-cover-mark");
     if (!coverMark) return;
 
-    distanceRef.current = calcDistance(coverMark);
+    // Measure the non-animated parent box so entry-mark-fill scale(0.95) never skews it
+    const target = coverMark.parentElement ?? coverMark;
+    let observer: IntersectionObserver | null = null;
+    let rafId = 0;
+
+    const bindObserver = () => {
+      observer?.disconnect();
+      const headerBottom = getHeaderBottom();
+
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          const passedHeader =
+            !entry.isIntersecting &&
+            entry.boundingClientRect.bottom <= headerBottom + 1;
+          setVisible(passedHeader);
+        },
+        {
+          rootMargin: `-${headerBottom}px 0px 0px 0px`,
+          threshold: 0,
+        }
+      );
+
+      observer.observe(target);
+
+      const rect = target.getBoundingClientRect();
+      setVisible(rect.bottom <= headerBottom + 1);
+    };
+
+    bindObserver();
 
     const resizeObserver = new ResizeObserver(() => {
-      distanceRef.current = calcDistance(coverMark);
+      window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(bindObserver);
     });
-    resizeObserver.observe(coverMark);
+
+    const headerEl = document.querySelector<HTMLElement>(
+      "[data-header-container]"
+    );
+    if (headerEl) resizeObserver.observe(headerEl);
+    resizeObserver.observe(document.documentElement);
 
     return () => {
+      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
       resizeObserver.disconnect();
     };
   }, []);
@@ -41,7 +70,7 @@ function JyotirmoyMarkMotion() {
   return (
     <JyotirmoyMark
       data-visible={visible}
-      className="translate-y-2 opacity-0 transition-[opacity,translate] duration-300 data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100"
+      className="translate-y-1 opacity-0 transition-[opacity,translate] duration-150 ease-(--ease-emil-out) data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100 motion-reduce:transition-none"
     />
   );
 }
@@ -50,4 +79,29 @@ export function SiteHeaderMark() {
   const pathname = usePathname();
   const isHome = ["/", "/index"].includes(pathname);
   return isHome ? <JyotirmoyMarkMotion /> : <JyotirmoyMark />;
+}
+
+export function SiteHeaderHomeLink({
+  href,
+  onClick,
+  ...props
+}: React.ComponentProps<typeof Link>) {
+  const pathname = usePathname();
+  const isHome = ["/", "/index"].includes(pathname);
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(e);
+    if (e.defaultPrevented || !isHome) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
+
+    e.preventDefault();
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  };
+
+  return <Link href={href} onClick={handleClick} {...props} />;
 }
