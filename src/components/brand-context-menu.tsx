@@ -1,10 +1,22 @@
 "use client";
 
-import { DownloadIcon, TriangleDashedIcon, TypeIcon } from "lucide-react";
+import {
+  DownloadIcon,
+  ImageIcon,
+  TriangleDashedIcon,
+  TypeIcon,
+  WavesIcon,
+} from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
+import { useState } from "react";
 import { toast } from "sonner";
 
+import {
+  requestCloseHalftoneGallery,
+  requestOpenHalftoneGallery,
+} from "@/lib/halftone-gallery-trigger";
 import { copyText } from "@/utils/copy";
 
 import { getMarkSVG, JyotirmoyMark } from "./jyotirmoy-mark";
@@ -13,14 +25,29 @@ import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,
+  ContextMenuSeparator,
   ContextMenuTrigger,
 } from "./ui/context-menu";
 
 export function BrandContextMenu({ children }: { children: React.ReactNode }) {
   const { resolvedTheme } = useTheme();
+  const router = useRouter();
+  const [galleryOpen, setGalleryOpen] = useState(false);
+
+  const isGalleryCurrentlyOpen = () =>
+    Boolean(
+      document.querySelector(
+        '[data-slot="halftone-gallery"][aria-hidden="false"]'
+      )
+    );
+
+  const handleOpenChange = (open: boolean) => {
+    if (!open) return;
+    setGalleryOpen(isGalleryCurrentlyOpen());
+  };
 
   return (
-    <ContextMenu>
+    <ContextMenu onOpenChange={handleOpenChange}>
       <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
 
       <ContextMenuContent className="w-64">
@@ -60,6 +87,21 @@ export function BrandContextMenu({ children }: { children: React.ReactNode }) {
             <DownloadIcon />
             Download Brand Assets
           </a>
+        </ContextMenuItem>
+
+        <ContextMenuSeparator />
+
+        <ContextMenuItem
+          onClick={() => {
+            if (isGalleryCurrentlyOpen()) {
+              requestCloseHalftoneGallery();
+            } else {
+              requestOpenHalftoneGallery("context", () => router.push("/"));
+            }
+          }}
+        >
+          {galleryOpen ? <WavesIcon /> : <ImageIcon />}
+          {galleryOpen ? "Back to Koi Pond" : "Halftone Gallery"}
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>

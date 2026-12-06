@@ -19,6 +19,8 @@ const PELLET_LIFETIME = 11.0;
 const STARTLE_COOLDOWN_MS = 280;
 const MAX_JOINT_BEND = 0.42;
 const HINT_STORAGE_KEY = "jd:pond-hint-seen";
+const BLOOM_HINT_STORAGE_KEY = "jd:pond-bloom-hint-seen";
+const BLOOM_HINT_FEED_THRESHOLD = 5;
 
 type KoiVariety = "kohaku" | "tancho" | "sumi" | "fry";
 type KoiFsm = "cruise" | "feed" | "investigate" | "dwell" | "satiated";
@@ -228,17 +230,17 @@ function isNightHour(): boolean {
   return hour >= 20 || hour < 5;
 }
 
-function markHintSeen(): void {
+function markHintSeen(key = HINT_STORAGE_KEY): void {
   try {
-    localStorage.setItem(HINT_STORAGE_KEY, "1");
+    localStorage.setItem(key, "1");
   } catch {
     // ignore private-mode storage errors
   }
 }
 
-function readHintSeen(): boolean {
+function readHintSeen(key = HINT_STORAGE_KEY): boolean {
   try {
-    return Boolean(localStorage.getItem(HINT_STORAGE_KEY));
+    return Boolean(localStorage.getItem(key));
   } catch {
     return false;
   }
@@ -1396,11 +1398,12 @@ function renderPond(
   ctx.globalAlpha = 1;
 }
 
-export function AsciiKoiPond() {
+export function AsciiKoiPond({ paused = false }: { paused?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const probeRef = useRef<HTMLSpanElement>(null);
   const hintRef = useRef<HTMLSpanElement>(null);
+  const bloomHintRef = useRef<HTMLSpanElement>(null);
 
   const isInViewport = useIsInViewport(containerRef);
   const prefersReducedMotion = useMediaQuery(
@@ -1412,6 +1415,19 @@ export function AsciiKoiPond() {
   useEffect(() => {
     isInViewportRef.current = isInViewport;
   }, [isInViewport]);
+
+  const pausedRef = useRef(paused);
+  useEffect(() => {
+    pausedRef.current = paused;
+    if (paused) {
+      if (hintRef.current) {
+        hintRef.current.style.opacity = "0";
+      }
+      if (bloomHintRef.current) {
+        bloomHintRef.current.style.opacity = "0";
+      }
+    }
+  }, [paused]);
 
   useEffect(() => {
     const hint = hintRef.current;
@@ -1445,7 +1461,9 @@ export function AsciiKoiPond() {
     let disposed = false;
     let rafId = 0;
     let resizeTimer = 0;
+    let bloomHintTimer = 0;
     let lastFrameTime = 0;
+    let feedCount = 0;
     let dprQuery: MediaQueryList | null = null;
 
     let palette = readThemePalette(probe);
@@ -1556,6 +1574,7 @@ export function AsciiKoiPond() {
       const swimMargin = (state.isMobile ? 18 : 22) + 8;
 
       const now = performance.now();
+      let spawnedPellets = false;
       if (now - state.lastPelletAt >= PELLET_COOLDOWN_MS) {
         const crumbCount = 3;
         const baseAngle = Math.random() * Math.PI * 2;
@@ -1585,10 +1604,29 @@ export function AsciiKoiPond() {
           });
         }
         state.lastPelletAt = now;
+        spawnedPellets = true;
       }
 
       spawnRipple(state, rawX, rawY, 68, 1.0, 46);
       dismissHint();
+
+      if (spawnedPellets) {
+        feedCount += 1;
+        if (
+          feedCount === BLOOM_HINT_FEED_THRESHOLD &&
+          !pausedRef.current &&
+          !readHintSeen(BLOOM_HINT_STORAGE_KEY) &&
+          bloomHintRef.current
+        ) {
+          const bloomEl = bloomHintRef.current;
+          bloomEl.style.opacity = "1";
+          markHintSeen(BLOOM_HINT_STORAGE_KEY);
+          window.clearTimeout(bloomHintTimer);
+          bloomHintTimer = window.setTimeout(() => {
+            bloomEl.style.opacity = "0";
+          }, 2800);
+        }
+      }
     };
 
     const onPointerDown = (e: PointerEvent) => {
@@ -1664,6 +1702,7 @@ export function AsciiKoiPond() {
       rafId = window.requestAnimationFrame(tick);
 
       if (
+        pausedRef.current ||
         prefersReducedMotion ||
         document.visibilityState === "hidden" ||
         !isInViewportRef.current
@@ -1712,6 +1751,7 @@ export function AsciiKoiPond() {
       disposed = true;
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(resizeTimer);
+      window.clearTimeout(bloomHintTimer);
       themeObserver.disconnect();
       resizeObserver.disconnect();
       dprQuery?.removeEventListener("change", onDprChange);
@@ -1736,6 +1776,12 @@ export function AsciiKoiPond() {
         className="pointer-events-none absolute right-2.5 bottom-2 font-mono text-[10px] tracking-tight text-muted-foreground/70 opacity-0 transition-opacity duration-500"
       >
         {isCoarsePointer ? "tap to feed" : "click to feed"}
+      </span>
+      <span
+        ref={bloomHintRef}
+        className="pointer-events-none absolute right-2.5 bottom-2 font-mono text-[10px] tracking-tight text-muted-foreground/70 opacity-0 transition-opacity duration-500"
+      >
+        {isCoarsePointer ? "double-tap the mark" : "double-click the mark"}
       </span>
     </div>
   );

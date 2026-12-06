@@ -10,6 +10,7 @@ import {
   DownloadIcon,
   FileTextIcon,
   HeartIcon,
+  ImageIcon,
   LayersIcon,
   MoonStarIcon,
   RssIcon,
@@ -37,6 +38,7 @@ import type { Post } from "@/features/blog/types/post";
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links";
 import { useSound } from "@/hooks/use-sound";
 import { trackEvent } from "@/lib/events";
+import { requestOpenHalftoneGallery } from "@/lib/halftone-gallery-trigger";
 import { copyText } from "@/utils/copy";
 
 import { ComponentIcon, Icons } from "./icons";
@@ -397,6 +399,26 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
             heading="Other"
             links={OTHER_LINK_ITEMS}
             onLinkSelect={handleOpenLink}
+            prefixItem={
+              <CommandItem
+                keywords={[
+                  "halftone",
+                  "pond",
+                  "koi",
+                  "gallery",
+                  "art",
+                  "india",
+                  "easter egg",
+                ]}
+                onSelect={() => {
+                  setOpen(false);
+                  requestOpenHalftoneGallery("command", () => router.push("/"));
+                }}
+              >
+                <ImageIcon />
+                Halftone Gallery
+              </CommandItem>
+            }
           />
         </CommandList>
 
@@ -439,14 +461,17 @@ function CommandLinkGroup({
   links,
   fallbackIcon,
   onLinkSelect,
+  prefixItem,
 }: {
   heading: string;
   links: CommandLinkItem[];
   fallbackIcon?: React.ComponentType<LucideProps>;
   onLinkSelect: (href: string, openInNewTab?: boolean) => void;
+  prefixItem?: React.ReactNode;
 }) {
   return (
     <CommandGroup heading={heading}>
+      {prefixItem}
       {links.map((link) => {
         const Icon = link?.icon ?? fallbackIcon ?? React.Fragment;
 
@@ -498,6 +523,9 @@ function buildCommandMetaMap() {
     commandKind: "command",
   });
   commandMetaMap.set("Copy Logotype as SVG", {
+    commandKind: "command",
+  });
+  commandMetaMap.set("Halftone Gallery", {
     commandKind: "command",
   });
   // commandMetaMap.set("Download Brand Assets", {

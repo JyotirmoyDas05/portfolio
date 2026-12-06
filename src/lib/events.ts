@@ -10,6 +10,7 @@ const eventSchema = z.object({
     "command_menu_search",
     "command_menu_action",
     "blog_search",
+    "open_halftone_gallery",
   ]),
   properties: z
     .record(

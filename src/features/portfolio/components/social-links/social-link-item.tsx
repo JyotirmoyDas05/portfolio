@@ -12,11 +12,18 @@ export function SocialLinkItem({
   description,
   href,
   index = 0,
-}: SocialLink & { index?: number }) {
+  linkRef,
+  onPointerEnter,
+}: SocialLink & {
+  index?: number;
+  linkRef?: React.Ref<HTMLAnchorElement>;
+  onPointerEnter?: React.PointerEventHandler<HTMLAnchorElement>;
+}) {
   const traceDelay = `${210 + Math.floor(index / 2) * 40}ms`;
 
   return (
     <a
+      ref={linkRef}
       className={cn(
         "entry-trace group/link flex cursor-pointer items-center gap-4 p-4 pr-2 transition-[background-color] ease-out hover:bg-accent2",
         "max-sm:screen-line-before max-sm:screen-line-after",
@@ -26,6 +33,7 @@ export function SocialLinkItem({
       href={href}
       target="_blank"
       rel="noopener"
+      onPointerEnter={onPointerEnter}
     >
       <div
         className="entry-stage-item relative flex size-12 shrink-0 items-center justify-center"

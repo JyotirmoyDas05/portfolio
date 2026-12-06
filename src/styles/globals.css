@@ -704,6 +704,19 @@ html[data-entry] .entry-pond {
   animation: entry-fade-in 400ms var(--ease-emil-out) 220ms both;
 }
 
+.halftone-gallery-layer {
+  clip-path: circle(0% at var(--halftone-x, 50%) var(--halftone-y, 50%));
+  opacity: 0;
+  transition:
+    clip-path 580ms var(--ease-emil-out),
+    opacity 360ms var(--ease-emil-out);
+}
+
+.halftone-gallery-layer[data-open="true"] {
+  clip-path: circle(150% at var(--halftone-x, 50%) var(--halftone-y, 50%));
+  opacity: 1;
+}
+
 html[data-entry] .entry-mark-trace {
   opacity: 1;
 }
@@ -742,13 +755,26 @@ html[data-entry] .entry-mark-fill {
   html[data-entry] .entry-mark-trace {
     display: none;
   }
+
+  .halftone-gallery-layer {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .halftone-gallery-layer[data-open="true"] {
+    clip-path: none;
+    opacity: 1;
+  }
 }
 
 @supports not (
     (backdrop-filter: blur(1px)) or
     (-webkit-backdrop-filter: blur(1px))
   ) {
-  [data-slot="command-glass-surface"] {
+  [data-slot="command-glass-surface"],
+  [data-slot="halftone-pill"],
+  [data-slot="social-hover-card"] {
     background-color: var(--popover);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -761,7 +787,9 @@ html[data-entry] .entry-mark-fill {
 }
 
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  [data-slot="command-glass-surface"] {
+  [data-slot="command-glass-surface"],
+  [data-slot="halftone-pill"],
+  [data-slot="social-hover-card"] {
     background-color: var(--popover);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

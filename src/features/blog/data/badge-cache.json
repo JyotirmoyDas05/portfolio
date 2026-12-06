@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-10T16:42:09.679Z",
+  "generatedAt": "2026-12-06T20:28:02.206Z",
   "entries": {
     "src/features/blog/content/apple-hello-effect.mdx": {
       "isRecentlyCreated": false,
@@ -11,7 +11,7 @@
       "isRecentlyCreated": false,
       "isRecentlyUpdated": false,
       "createdDate": "2025-12-26T07:20:11.000Z",
-      "modifiedDate": "2025-12-29T09:47:51.000Z"
+      "modifiedDate": "2026-11-09T16:46:37.000Z"
     },
     "src/features/blog/content/dynamic-scroll-island-toc.mdx": {
       "isRecentlyCreated": false,
@@ -65,13 +65,13 @@
       "isRecentlyCreated": false,
       "isRecentlyUpdated": false,
       "createdDate": "2025-12-26T07:20:11.000Z",
-      "modifiedDate": "2025-12-29T09:47:51.000Z"
+      "modifiedDate": "2026-11-09T16:46:37.000Z"
     },
     "src/features/blog/content/status-indicator.mdx": {
       "isRecentlyCreated": false,
       "isRecentlyUpdated": false,
       "createdDate": "2025-12-26T07:20:11.000Z",
-      "modifiedDate": "2025-12-29T09:47:51.000Z"
+      "modifiedDate": "2026-11-09T16:46:37.000Z"
     },
     "src/features/blog/content/theme-switcher-component.mdx": {
       "isRecentlyCreated": false,
