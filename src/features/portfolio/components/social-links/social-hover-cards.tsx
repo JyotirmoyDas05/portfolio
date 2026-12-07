@@ -1,6 +1,6 @@
 "use client";
 
-import { Code2Icon, ShieldCheckIcon } from "lucide-react";
+import { Code2Icon, MusicIcon, ShieldCheckIcon } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { Suspense, use, useEffect, useMemo, useState } from "react";
@@ -15,11 +15,20 @@ import {
   DEFAULT_DISCORD_EFFECT_INTRO_URL,
   DEFAULT_DISCORD_EFFECT_LOOP_URL,
   DEFAULT_DISCORD_STATUS_TEXT,
+  DISCORD_USER_ID,
   type SocialProfiles,
 } from "@/features/portfolio/data/social-profiles";
 import { USER } from "@/features/portfolio/data/user";
 import type { SocialLink } from "@/features/portfolio/types/social-links";
 import { cn } from "@/lib/utils";
+
+import {
+  formatElapsedTime,
+  type LanyardActivity,
+  type LanyardPresenceData,
+  type LanyardSpotify,
+  resolveDiscordActivityAsset,
+} from "./use-discord-presence";
 
 export type SocialPlatform = "x" | "github" | "linkedin" | "discord";
 
@@ -156,13 +165,22 @@ function GitHubContributionPreview({
 }) {
   const activities = use(contributions);
 
-  const { cells, weekCount, totalCount } = useMemo(() => {
+  const { cells, weekCount, totalCount, year } = useMemo(() => {
     const total = activities.reduce((sum, day) => sum + day.count, 0);
     const grid = toContributionCells(activities);
+    const latestDate = activities.reduce(
+      (latest, day) => (day.date > latest ? day.date : latest),
+      activities[0]?.date ?? ""
+    );
+    const resolvedYear = latestDate
+      ? Number(latestDate.slice(0, 4))
+      : new Date().getFullYear();
+
     return {
       cells: grid.cells,
       weekCount: grid.weekCount,
       totalCount: total,
+      year: resolvedYear,
     };
   }, [activities]);
 
@@ -182,7 +200,7 @@ function GitHubContributionPreview({
           </span>
           <p className="text-xs text-muted-foreground">
             {activities.length > 0
-              ? `${totalCount.toLocaleString("en")} contributions in the last year`
+              ? `${totalCount.toLocaleString("en")} contributions in ${year}`
               : "Open source & personal projects"}
           </p>
         </div>
@@ -346,6 +364,141 @@ function LinkedInPreviewCard({
   );
 }
 
+function DiscordSpotifyCard({ spotify }: { spotify: LanyardSpotify }) {
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (!spotify.timestamps) return;
+    const id = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [spotify.timestamps]);
+
+  const progress = spotify.timestamps
+    ? Math.min(
+        100,
+        Math.max(
+          0,
+          ((nowMs - spotify.timestamps.start) /
+            Math.max(1, spotify.timestamps.end - spotify.timestamps.start)) *
+            100
+        )
+      )
+    : 0;
+
+  return (
+    <div className="flex flex-col gap-1.5 rounded-lg bg-foreground/4 p-2 ring-1 ring-foreground/8 dark:bg-white/5 dark:ring-white/10">
+      <div className="flex items-center gap-2.5">
+        {spotify.album_art_url ? (
+          <Image
+            src={spotify.album_art_url}
+            alt=""
+            width={36}
+            height={36}
+            unoptimized
+            className="size-9 shrink-0 rounded-md object-cover select-none"
+          />
+        ) : (
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-emerald-500/15 text-emerald-500">
+            <MusicIcon className="size-4" />
+          </div>
+        )}
+
+        <div className="flex min-w-0 flex-col">
+          <span className="truncate text-[10px] font-medium tracking-wide text-emerald-500 uppercase">
+            Listening to Spotify
+          </span>
+          <span className="truncate text-xs font-medium text-foreground">
+            {spotify.song}
+          </span>
+          <span className="truncate text-[11px] text-muted-foreground">
+            by {spotify.artist}
+          </span>
+        </div>
+      </div>
+
+      {spotify.timestamps && (
+        <div className="h-1 w-full overflow-hidden rounded-full bg-foreground/10">
+          <div
+            className="h-full rounded-full bg-emerald-500 transition-[width] duration-1000 linear"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DiscordRichActivityCard({ activity }: { activity: LanyardActivity }) {
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const startMs = activity.timestamps?.start;
+
+  useEffect(() => {
+    if (!startMs) return;
+    const id = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [startMs]);
+
+  const largeImageUrl = resolveDiscordActivityAsset(
+    activity.assets?.large_image,
+    activity.application_id
+  );
+  const smallImageUrl = resolveDiscordActivityAsset(
+    activity.assets?.small_image,
+    activity.application_id
+  );
+
+  return (
+    <div className="flex items-center gap-2.5 rounded-lg bg-foreground/4 p-2 ring-1 ring-foreground/8 dark:bg-white/5 dark:ring-white/10">
+      <div className="relative size-9 shrink-0">
+        {largeImageUrl ? (
+          <Image
+            src={largeImageUrl}
+            alt=""
+            width={36}
+            height={36}
+            unoptimized
+            className="size-9 rounded-md object-cover select-none"
+          />
+        ) : (
+          <div className="flex size-9 items-center justify-center rounded-md bg-[#5865F2]/20 text-[#5865F2]">
+            <Code2Icon className="size-4" />
+          </div>
+        )}
+
+        {smallImageUrl && (
+          <Image
+            src={smallImageUrl}
+            alt=""
+            width={16}
+            height={16}
+            unoptimized
+            className="absolute -right-1 -bottom-1 size-4 rounded-full bg-popover object-cover ring-1 ring-popover select-none"
+          />
+        )}
+      </div>
+
+      <div className="flex min-w-0 flex-col">
+        <span className="truncate text-xs font-medium text-foreground">
+          {activity.name}
+        </span>
+        {activity.details && (
+          <span className="truncate text-[11px] text-muted-foreground">
+            {activity.details}
+          </span>
+        )}
+        <span className="truncate text-[11px] text-muted-foreground">
+          {[
+            activity.state,
+            startMs ? `${formatElapsedTime(startMs, nowMs)} elapsed` : null,
+          ]
+            .filter(Boolean)
+            .join(" · ") || "Active now"}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function DiscordProfileEffects({
   introUrl,
   loopUrl,
@@ -427,13 +580,38 @@ function DiscordProfileEffects({
 function DiscordPreviewCard({
   link,
   profile,
+  livePresence,
 }: {
   link: SocialLink;
   profile: SocialProfiles["discord"];
+  livePresence: LanyardPresenceData | null;
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const status = livePresence?.discord_status ?? profile.status;
   const statusClass =
-    DISCORD_STATUS_CLASSES[profile.status] ?? DISCORD_STATUS_CLASSES.online;
+    DISCORD_STATUS_CLASSES[status] ?? DISCORD_STATUS_CLASSES.online;
+
+  const liveAvatarHash = livePresence?.discord_user?.avatar;
+  const avatarUrl = liveAvatarHash
+    ? `https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${liveAvatarHash}.${liveAvatarHash.startsWith("a_") ? "gif" : "png"}?size=128`
+    : profile.avatarUrl;
+
+  const displayName =
+    livePresence?.discord_user?.global_name ?? link.description ?? "Badrez_OP";
+  const username = livePresence?.discord_user?.username ?? "beluwuga9261";
+  const guildTag = livePresence?.discord_user?.primary_guild;
+  const guildBadgeUrl =
+    guildTag?.identity_guild_id && guildTag?.badge
+      ? `https://cdn.discordapp.com/clan-badges/${guildTag.identity_guild_id}/${guildTag.badge}.png?size=32`
+      : null;
+
+  const customStatus = livePresence?.activities?.find(
+    (a) => a.type === 4 && a.state
+  )?.state;
+  const richActivity = livePresence?.activities?.find(
+    (a) => a.type !== 4 && a.name && a.id !== "spotify:1"
+  );
+  const statusText = customStatus ?? profile.statusText;
 
   return (
     <div className="relative w-76 overflow-hidden">
@@ -467,7 +645,7 @@ function DiscordPreviewCard({
 
       <div className="relative -mt-7 ml-3 size-14">
         <div className="size-full rounded-full bg-popover p-0.5 ring-1 ring-border/60">
-          <PreviewAvatar src={profile.avatarUrl} />
+          <PreviewAvatar src={avatarUrl} />
         </div>
 
         {!prefersReducedMotion && profile.avatarDecorationUrl && (
@@ -495,11 +673,26 @@ function DiscordPreviewCard({
         <div className="flex items-start justify-between gap-2">
           <div className="flex min-w-0 flex-col">
             <span className="truncate text-sm font-medium text-foreground">
-              {link.description ?? "Badrez_OP"}
+              {displayName}
             </span>
-            <span className="truncate text-xs text-muted-foreground">
-              beluwuga9261 · He/Him
-            </span>
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span className="truncate">{username} · He/Him</span>
+              {guildTag?.tag && (
+                <span className="inline-flex shrink-0 items-center gap-1 rounded bg-foreground/8 px-1.5 py-0.5 text-[10px] font-medium text-foreground/80 ring-1 ring-foreground/10 dark:bg-white/10">
+                  {guildBadgeUrl && (
+                    <Image
+                      src={guildBadgeUrl}
+                      alt=""
+                      width={12}
+                      height={12}
+                      unoptimized
+                      className="size-3 rounded-xs select-none"
+                    />
+                  )}
+                  {guildTag.tag}
+                </span>
+              )}
+            </div>
           </div>
 
           <a
@@ -516,10 +709,18 @@ function DiscordPreviewCard({
           {profile.bio}
         </p>
 
-        <div className="flex items-center gap-2 rounded-lg bg-foreground/4 px-2.5 py-1.5 text-xs text-muted-foreground ring-1 ring-foreground/8 dark:bg-white/5 dark:ring-white/10">
-          <span className={cn("size-1.5 shrink-0 rounded-full", statusClass)} />
-          <span className="truncate">{profile.statusText}</span>
-        </div>
+        {livePresence?.listening_to_spotify && livePresence.spotify ? (
+          <DiscordSpotifyCard spotify={livePresence.spotify} />
+        ) : richActivity ? (
+          <DiscordRichActivityCard activity={richActivity} />
+        ) : (
+          <div className="flex items-center gap-2 rounded-lg bg-foreground/4 px-2.5 py-1.5 text-xs text-muted-foreground ring-1 ring-foreground/8 dark:bg-white/5 dark:ring-white/10">
+            <span
+              className={cn("size-1.5 shrink-0 rounded-full", statusClass)}
+            />
+            <span className="truncate">{statusText}</span>
+          </div>
+        )}
       </div>
 
       <DiscordProfileEffects
@@ -534,10 +735,12 @@ function ResolvedSocialCard({
   link,
   platform,
   profiles,
+  discordPresence,
 }: {
   link: SocialLink;
   platform: Exclude<SocialPlatform, "github">;
   profiles: Promise<SocialProfiles>;
+  discordPresence: LanyardPresenceData | null;
 }) {
   const resolved = use(profiles);
 
@@ -545,7 +748,13 @@ function ResolvedSocialCard({
     case "linkedin":
       return <LinkedInPreviewCard link={link} profile={resolved.linkedin} />;
     case "discord":
-      return <DiscordPreviewCard link={link} profile={resolved.discord} />;
+      return (
+        <DiscordPreviewCard
+          link={link}
+          profile={resolved.discord}
+          livePresence={discordPresence}
+        />
+      );
     case "x":
       return <XPreviewCard link={link} profile={resolved.x} />;
   }
@@ -554,9 +763,11 @@ function ResolvedSocialCard({
 function FallbackSocialCard({
   link,
   platform,
+  discordPresence,
 }: {
   link: SocialLink;
   platform: Exclude<SocialPlatform, "github">;
+  discordPresence: LanyardPresenceData | null;
 }) {
   switch (platform) {
     case "linkedin":
@@ -565,7 +776,11 @@ function FallbackSocialCard({
       );
     case "discord":
       return (
-        <DiscordPreviewCard link={link} profile={FALLBACK_PROFILES.discord} />
+        <DiscordPreviewCard
+          link={link}
+          profile={FALLBACK_PROFILES.discord}
+          livePresence={discordPresence}
+        />
       );
     case "x":
       return <XPreviewCard link={link} profile={FALLBACK_PROFILES.x} />;
@@ -576,10 +791,12 @@ export function SocialHoverCardContent({
   link,
   contributions,
   profiles,
+  discordPresence = null,
 }: {
   link: SocialLink;
   contributions: Promise<Activity[]>;
   profiles: Promise<SocialProfiles>;
+  discordPresence?: LanyardPresenceData | null;
 }) {
   const platform = getSocialPlatform(link.href);
 
@@ -592,8 +809,21 @@ export function SocialHoverCardContent({
   }
 
   return (
-    <Suspense fallback={<FallbackSocialCard link={link} platform={platform} />}>
-      <ResolvedSocialCard link={link} platform={platform} profiles={profiles} />
+    <Suspense
+      fallback={
+        <FallbackSocialCard
+          link={link}
+          platform={platform}
+          discordPresence={discordPresence}
+        />
+      }
+    >
+      <ResolvedSocialCard
+        link={link}
+        platform={platform}
+        profiles={profiles}
+        discordPresence={discordPresence}
+      />
     </Suspense>
   );
 }

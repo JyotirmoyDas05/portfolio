@@ -269,10 +269,14 @@ export const ContributionGraph = ({
   const labels = { ...DEFAULT_LABELS, ...labelsProp };
   const labelHeight = fontSize + LABEL_MARGIN;
 
-  const year =
-    data.length > 0
-      ? getYear(parseISO(data[0].date))
-      : new Date().getFullYear();
+  const latestDate = data.reduce(
+    (latest, activity) => (activity.date > latest ? activity.date : latest),
+    data[0]?.date ?? ""
+  );
+
+  const year = latestDate
+    ? getYear(parseISO(latestDate))
+    : new Date().getFullYear();
 
   const totalCount =
     typeof totalCountProp === "number"

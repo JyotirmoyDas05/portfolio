@@ -355,20 +355,6 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
               <TypeIcon />
               Copy Logotype as SVG
             </CommandItem>
-
-            {/* <CommandItem
-              onSelect={() => handleOpenLink("/blog/jyotirmoy-brand")}
-            >
-              <TriangleDashedIcon />
-              Brand Guidelines
-            </CommandItem>
-
-            <CommandItem asChild>
-              <a href="https://jyotimoydas.in/brand.zip" download>
-                <DownloadIcon />
-                Download Brand Assets
-              </a>
-            </CommandItem> */}
           </CommandGroup>
 
           <CommandGroup heading="Theme">
@@ -528,9 +514,6 @@ function buildCommandMetaMap() {
   commandMetaMap.set("Halftone Gallery", {
     commandKind: "command",
   });
-  // commandMetaMap.set("Download Brand Assets", {
-  //   commandKind: "command",
-  // });
 
   SOCIAL_LINK_ITEMS.forEach((item) => {
     commandMetaMap.set(item.title, {

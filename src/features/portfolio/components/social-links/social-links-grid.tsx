@@ -25,6 +25,7 @@ import { cn } from "@/lib/utils";
 
 import { SocialHoverCardContent } from "./social-hover-cards";
 import { SocialLinkItem } from "./social-link-item";
+import { useDiscordPresence } from "./use-discord-presence";
 
 const EMIL_OUT = [0.23, 1, 0.32, 1] as const;
 const MORPH_TRANSITION = { duration: 0.3, ease: EMIL_OUT } as const;
@@ -121,6 +122,7 @@ export function SocialLinksGrid({
   profiles: Promise<SocialProfiles>;
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const discordPresence = useDiscordPresence();
 
   const [hoverState, setHoverState] = useState<HoverState>({
     open: false,
@@ -344,6 +346,7 @@ export function SocialLinksGrid({
                     link={activeLink}
                     contributions={contributions}
                     profiles={profiles}
+                    discordPresence={discordPresence}
                   />
                 </PreviewCardSlot>
               </AnimatePresence>

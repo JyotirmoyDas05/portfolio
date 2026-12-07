@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 
 import { USER } from "./user";
 
-const DISCORD_USER_ID = "746933382117851167";
+export const DISCORD_USER_ID = "746933382117851167";
 const X_USERNAME = "JyotirmoyDas05";
 
 const DEFAULT_X_BANNER_URL =

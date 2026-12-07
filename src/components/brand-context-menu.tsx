@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  DownloadIcon,
-  ImageIcon,
-  TriangleDashedIcon,
-  TypeIcon,
-  WavesIcon,
-} from "lucide-react";
-import Link from "next/link";
+import { ImageIcon, TypeIcon, WavesIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useState } from "react";
@@ -73,20 +66,6 @@ export function BrandContextMenu({ children }: { children: React.ReactNode }) {
         >
           <TypeIcon />
           Copy Logotype as SVG
-        </ContextMenuItem>
-
-        <ContextMenuItem asChild>
-          <Link href="/blog/jyotirmoy-brand">
-            <TriangleDashedIcon />
-            Brand Guidelines
-          </Link>
-        </ContextMenuItem>
-
-        <ContextMenuItem asChild>
-          <a href="https://jyotimoydas.in/brand.zip" download>
-            <DownloadIcon />
-            Download Brand Assets
-          </a>
         </ContextMenuItem>
 
         <ContextMenuSeparator />
