@@ -1,0 +1,156 @@
+---
+title: Liquid Glass Switch
+description: An iOS 26-inspired liquid glass switch with WebGPU/WebGL2 optical refraction and smooth cursor rim lighting.
+image: https://assets.jyotimoydas.in/images/blog-images/Slide_to_unlock_mock.png
+category: components
+icon: liquid-glass-switch
+createdAt: 2026-12-12
+updatedAt: 2026-12-12
+---
+
+<ComponentPreview
+  name="liquid-glass-switch-demo-01"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-switch-block-01.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @jyotirmoydas/liquid-glass-switch
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies</Step>
+
+```bash
+npm install motion sonner cn
+```
+
+Uses the `cn` npm package directly (no `clsx`, `tailwind-merge`, or `lib/utils.ts` helper needed).
+
+<Step>Add the Liquid Glass WebGPU runtime (`liquid-glass-webgpu`)</Step>
+
+We recommend using the shadcn CLI tab above so `webgpu-lens.tsx` and the runtime files (`webgpu-shaders.ts`, `webgpu-physics.ts`, `webgpu-dom-snapshot.ts`, `webgl2-engine.ts`, `webgpu-engine.ts`) are installed and wired automatically.
+
+<Step>Add the use-sound hook</Step>
+
+<ComponentSource
+  src="src/hooks/use-sound.ts"
+  title="hooks/use-sound.ts"
+  showLineNumbers
+/>
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource
+  name="liquid-glass-switch"
+  title="components/liquid-glass-switch.tsx"
+  showLineNumbers
+/>
+
+<Step>Update the import paths to match your project setup</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { LiquidGlassSwitch } from "@/components/liquid-glass-switch";
+```
+
+```tsx
+<LiquidGlassSwitch onChange={(checked) => console.log("Checked:", checked)} />
+```
+
+## API Reference
+
+### State & Callbacks
+
+Control the switch's state and feedback mechanisms.
+
+| Prop             | Type                         | Default     | Description                                                                             |
+| ---------------- | ---------------------------- | ----------- | --------------------------------------------------------------------------------------- |
+| `checked`        | `boolean`                    |             | Controlled checked state of the switch.                                                 |
+| `defaultChecked` | `boolean`                    | `false`     | Initial state of the switch when uncontrolled.                                          |
+| `onChange`       | `(checked: boolean) => void` |             | Callback triggered when the switch state changes.                                       |
+| `soundEnabled`   | `boolean`                    | `true`      | Whether to play the toggle sound effect.                                                |
+| `toastEnabled`   | `boolean`                    | `false`     | Whether to show a toast notification when on (requires a mounted Sonner `<Toaster />`). |
+| `toastMessage`   | `string`                     | `"Enabled"` | Custom message to display in the toast.                                                 |
+| `disabled`       | `boolean`                    | `false`     | Whether the switch is disabled.                                                         |
+
+### Appearance
+
+Customize the visual appearance of the switch.
+
+| Prop            | Type     | Default                    | Description                             |
+| --------------- | -------- | -------------------------- | --------------------------------------- |
+| `className`     | `string` |                            | Additional CSS classes to apply.        |
+| `thumbColor`    | `string` | `"rgba(255, 255, 255, 1)"` | Color of the thumb/handle.              |
+| `trackColorOff` | `string` | `"#94949F77"`              | Background color of the track when OFF. |
+| `trackColorOn`  | `string` | `"#3BBF4EEE"`              | Background color of the track when ON.  |
+
+### Optical Parameters
+
+Fine-tune the liquid glass refraction effect. These parameters control the WebGPU/WebGL2 optical refraction shader that creates the glass-like appearance.
+
+| Prop                 | Type     | Default | Description                                       |
+| -------------------- | -------- | ------- | ------------------------------------------------- |
+| `blur`               | `number` | `0.2`   | Blur level for the glass refraction effect.       |
+| `specularOpacity`    | `number` | `0.5`   | Opacity of the specular highlight.                |
+| `specularSaturation` | `number` | `6`     | Saturation multiplier for the specular highlight. |
+| `refractionLevel`    | `number` | `1`     | Base refraction level (magnification intensity).  |
+
+## Examples
+
+### Custom Colors
+
+Customize the thumb and track colors to match your design system.
+
+<ComponentPreview
+  className="mt-4"
+  name="liquid-glass-switch-demo-02"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-switch-block-02.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+### Custom Optical Parameters
+
+Fine-tune the glass refraction effect by adjusting the optical parameters.
+
+<ComponentPreview
+  className="mt-4"
+  name="liquid-glass-switch-demo-03"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-switch-block-03.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+### Disabled State
+
+A disabled switch that doesn't respond to interactions.
+
+<ComponentPreview
+  className="mt-4"
+  name="liquid-glass-switch-demo-04"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-switch-block-04.json"
+  codeCollapsible
+  remountOnThemeChange
+/>

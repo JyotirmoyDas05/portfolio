@@ -26,8 +26,11 @@ const pmCommands = {
   bun: "bunx --bun",
 };
 
+const HIDDEN_REGISTRY_ITEMS = new Set(["liquid-glass-group"]);
+
 const registryItemNames = components
   .map((component: { name: string }) => component.name)
+  .filter((name: string) => !HIDDEN_REGISTRY_ITEMS.has(name))
   .sort((a: string, b: string) =>
     a.localeCompare(b, "en", {
       sensitivity: "base",

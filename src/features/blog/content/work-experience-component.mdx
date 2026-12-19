@@ -34,21 +34,17 @@ npx shadcn add @jyotirmoydas/work-experience
 
 <Steps>
 
+<Step>Install the required shadcn/ui components</Step>
+
+- https://ui.shadcn.com/docs/components/collapsible
+- https://ui.shadcn.com/docs/components/separator
+
 <Step>Install the following dependencies</Step>
 
 ```bash
-npm install clsx tailwind-merge react-markdown lucide-react
+npm install react-markdown lucide-react cn
 npm install -D @tailwindcss/typography tw-animate-css
 ```
-
-<Step>Add a cn helper</Step>
-
-<ComponentSource
-  src="src/lib/utils.ts"
-  title="lib/utils.ts"
-  showLineNumbers
-  collapsible={false}
-/>
 
 <Step>Add plugin for tailwindcss</Step>
 
@@ -77,8 +73,8 @@ npm install -D @tailwindcss/typography tw-animate-css
 ## Usage
 
 ```tsx
-import { WorkExperience } from "@/components/jyotirmoydas/work-experience";
-import type { ExperienceItemType } from "@/components/jyotirmoydas/work-experience";
+import { WorkExperience } from "@/components/work-experience";
+import type { ExperienceItemType } from "@/components/work-experience";
 ```
 
 <CodeCollapsibleWrapper>
@@ -88,7 +84,7 @@ const WORK_EXPERIENCE: ExperienceItemType[] = [
   {
     id: "1",
     companyName: "Acme Inc.",
-    companyLogo: "https://assets.jyotimoydas.in/images/companies/quaric.svg",
+    companyLogo: "https://example.com/logo.svg",
     isCurrentEmployer: true,
     positions: [
       {
@@ -169,13 +165,3 @@ type ExperienceItemType = {
   isCurrentEmployer?: boolean;
 };
 ```
-
-## Examples
-
-<ComponentPreview
-  className="**:data-[slot=component-preview]:min-h-0"
-  name="work-experience-demo"
-  openInV0Url="https://jyotimoydas.in/r/work-experience-block-01.json"
-  notProse={false}
-  codeCollapsible
-/>

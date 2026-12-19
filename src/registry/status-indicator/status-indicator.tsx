@@ -138,16 +138,21 @@ function StatusIndicator({
   const [state, setState] = useState<StatusButtonVariant>("loading");
 
   useEffect(() => {
+    let dismissTimer: ReturnType<typeof setTimeout> | undefined;
+
     const timer = setTimeout(() => {
       const success = Math.random() < successRate;
       setState(success ? "success" : "error");
       onComplete?.(success);
 
       // Auto-dismiss after showing result
-      setTimeout(() => toast.dismiss(toastId), dismissDelay);
+      dismissTimer = setTimeout(() => toast.dismiss(toastId), dismissDelay);
     }, simulationDuration);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (dismissTimer) clearTimeout(dismissTimer);
+    };
   }, [simulationDuration, successRate, toastId, onComplete, dismissDelay]);
 
   return (

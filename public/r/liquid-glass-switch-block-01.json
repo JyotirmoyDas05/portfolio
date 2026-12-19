@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-glass-switch-block-01",
+  "title": "Liquid Glass Switch Block 01",
+  "description": "The default liquid glass switch.",
+  "registryDependencies": ["https://jyotimoydas.in/r/liquid-glass-switch.json"],
+  "files": [
+    {
+      "path": "src/registry/examples/liquid-glass-switch-demo-01.tsx",
+      "content": "\"use client\";\n\nimport { LiquidGlassSwitch } from \"@/registry/liquid-glass-switch/liquid-glass-switch\";\n\nexport default function LiquidGlassSwitchDemo1() {\n  return <LiquidGlassSwitch />;\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -47,30 +47,58 @@ export const blocks: Registry["items"] = [
   block(
     "slide-to-unlock-block-01",
     "Slide to Unlock Block 01",
-    "The default slide-to-unlock switch.",
+    "A bare WebGPU/WebGL2 liquid glass slide-to-unlock track with interactive lock animation and rim mirroring.",
     "slide-to-unlock-demo-01",
-    [registryItemUrl("slide-to-unlock"), registryItemUrl("use-sound")]
+    [registryItemUrl("slide-to-unlock")]
   ),
   block(
     "slide-to-unlock-block-02",
     "Slide to Unlock Block 02",
-    "A slide-to-unlock switch with custom thumb, track and toast colors.",
+    "A slide-to-unlock track with async pending and success states.",
     "slide-to-unlock-demo-02",
     [registryItemUrl("slide-to-unlock")]
   ),
   block(
     "slide-to-unlock-block-03",
     "Slide to Unlock Block 03",
-    "A slide-to-unlock switch with tuned glass refraction settings.",
+    "A slide-to-confirm track with custom fill colors and large size.",
     "slide-to-unlock-demo-03",
     [registryItemUrl("slide-to-unlock")]
   ),
   block(
     "slide-to-unlock-block-04",
     "Slide to Unlock Block 04",
-    "A disabled slide-to-unlock switch.",
+    "A disabled slide-to-unlock track.",
     "slide-to-unlock-demo-04",
     [registryItemUrl("slide-to-unlock")]
+  ),
+  block(
+    "liquid-glass-switch-block-01",
+    "Liquid Glass Switch Block 01",
+    "The default liquid glass switch.",
+    "liquid-glass-switch-demo-01",
+    [registryItemUrl("liquid-glass-switch")]
+  ),
+  block(
+    "liquid-glass-switch-block-02",
+    "Liquid Glass Switch Block 02",
+    "A liquid glass switch with custom thumb, track and toast colors.",
+    "liquid-glass-switch-demo-02",
+    [registryItemUrl("liquid-glass-switch")]
+  ),
+  block(
+    "liquid-glass-switch-block-03",
+    "Liquid Glass Switch Block 03",
+    "A liquid glass switch with tuned glass refraction settings.",
+    "liquid-glass-switch-demo-03",
+    [registryItemUrl("liquid-glass-switch")]
+  ),
+  block(
+    "liquid-glass-switch-block-04",
+    "Liquid Glass Switch Block 04",
+    "A disabled liquid glass switch.",
+    "liquid-glass-switch-demo-04",
+    [registryItemUrl("liquid-glass-switch")]
   ),
   block(
     "liquid-glass-slider-block-01",
@@ -103,9 +131,89 @@ export const blocks: Registry["items"] = [
   block(
     "liquid-glass-searchbox-block-02",
     "Liquid Glass Searchbox Block 02",
-    "A liquid glass searchbox with a custom width and placeholder.",
+    "A liquid glass searchbox with custom dimensions, placeholder, and optical refraction settings.",
     "liquid-glass-searchbox-demo-02",
     [registryItemUrl("liquid-glass-searchbox")]
+  ),
+  block(
+    "liquid-glass-button-block-01",
+    "Liquid Glass Button Block 01",
+    "A clear liquid glass button with live WebGPU/WebGL2 refraction over a subtle grid.",
+    "liquid-glass-button-demo-01",
+    [registryItemUrl("liquid-glass-button")]
+  ),
+  block(
+    "liquid-glass-button-block-02",
+    "Liquid Glass Button Block 02",
+    "Clear and tinted liquid glass buttons across sizes and colors.",
+    "liquid-glass-button-demo-02",
+    [registryItemUrl("liquid-glass-button")]
+  ),
+  block(
+    "liquid-glass-button-block-03",
+    "Liquid Glass Button Block 03",
+    "Interactive hold-and-drag gel pull physics and proximity melting on liquid glass buttons.",
+    "liquid-glass-button-demo-03",
+    [
+      registryItemUrl("liquid-glass-button"),
+      registryItemUrl("liquid-glass-group"),
+    ]
+  ),
+  block(
+    "liquid-glass-button-block-04",
+    "Liquid Glass Button Block 04",
+    "Props showcase comparing material, tint, size, icon, and pull options.",
+    "liquid-glass-button-demo-04",
+    [registryItemUrl("liquid-glass-button")]
+  ),
+  block(
+    "liquid-glass-button-block-05",
+    "Liquid Glass Button Block 05",
+    "Interactive proximity melt demo showing decoupled SDF shape merging and concave neck refraction.",
+    "liquid-glass-button-demo-05",
+    [
+      registryItemUrl("liquid-glass-button"),
+      registryItemUrl("liquid-glass-group"),
+      registryItemUrl("liquid-glass-slider"),
+    ]
+  ),
+  block(
+    "liquid-glass-button-block-06",
+    "Liquid Glass Button Block 06",
+    "Liquid glass split button that parts into colorful translucent drops and fuses smoothly back together.",
+    "liquid-glass-button-demo-06",
+    [
+      registryItemUrl("liquid-glass-button"),
+      registryItemUrl("liquid-glass-group"),
+    ]
+  ),
+  block(
+    "liquid-glass-dialog-block-01",
+    "Liquid Glass Dialog Block 01",
+    "A liquid glass rename dialog with form submission and WebGPU/WebGL2 optical refraction.",
+    "liquid-glass-dialog-demo-01",
+    [registryItemUrl("liquid-glass-dialog")]
+  ),
+  block(
+    "liquid-glass-dialog-block-02",
+    "Liquid Glass Dialog Block 02",
+    "An alert confirmation dialog with an icon and suppression checkbox.",
+    "liquid-glass-dialog-demo-02",
+    [registryItemUrl("liquid-glass-dialog")]
+  ),
+  block(
+    "liquid-glass-dialog-block-03",
+    "Liquid Glass Dialog Block 03",
+    "A stacked three-action alert dialog controlled imperatively.",
+    "liquid-glass-dialog-demo-03",
+    [registryItemUrl("liquid-glass-dialog")]
+  ),
+  block(
+    "liquid-glass-dialog-block-04",
+    "Liquid Glass Dialog Block 04",
+    "An inline liquid glass dialog over colorful tiles inside a frame.",
+    "liquid-glass-dialog-demo-04",
+    [registryItemUrl("liquid-glass-dialog")]
   ),
   block(
     "scroll-fade-effect-block-01",

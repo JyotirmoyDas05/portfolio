@@ -2,7 +2,7 @@
 
 import { motion, type MotionValue, useTransform } from "motion/react";
 import type React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import {
   calculateDisplacementMap,
@@ -10,6 +10,41 @@ import {
 } from "@/lib/displacementMap";
 import { calculateRefractionSpecular } from "@/lib/specular";
 import { CONCAVE, CONVEX, CONVEX_CIRCLE, LIP } from "@/lib/surfaceEquations";
+
+const noopSubscribe = () => () => {};
+
+/**
+ * Runtime Chromium gate for `backdrop-filter: url(#id)`.
+ * Safari parses `url()` via CSS `@supports` but paints nothing, so gating on
+ * `@supports` removes CSS fallback blur on WebKit.
+ */
+export function supportsBackdropUrlFilter(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  if (/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)) return false;
+  if (/Safari\//.test(ua) && !/Chrome\/|Chromium\//.test(ua)) return false;
+  if (/Firefox\//.test(ua)) return false;
+  const brands = (
+    navigator as Navigator & {
+      userAgentData?: { brands?: { brand: string; version: string }[] };
+    }
+  ).userAgentData?.brands;
+  if (brands) {
+    return brands.some((b) =>
+      /Chromium|Google Chrome|Microsoft Edge|Opera|Brave/i.test(b.brand)
+    );
+  }
+  return /Chrome\/|Chromium\//.test(ua);
+}
+
+/** Hydration-safe React hook returning whether SVG `backdrop-filter: url(#id)` is supported. */
+export function useBackdropUrlFilterSupport(): boolean {
+  return useSyncExternalStore(
+    noopSubscribe,
+    supportsBackdropUrlFilter,
+    () => false
+  );
+}
 
 // Helper to get value from either a primitive or MotionValue
 function getValueOrMotion<T>(value: T | MotionValue<T>): T {
@@ -211,7 +246,11 @@ export const RefractionFilter: React.FC<RefractionFilterProps> = ({
   );
 
   return withSvgWrapper ? (
-    <svg colorInterpolationFilters="sRGB" style={{ display: "none" }}>
+    <svg
+      aria-hidden="true"
+      colorInterpolationFilters="sRGB"
+      style={{ display: "none" }}
+    >
       <defs>{content}</defs>
     </svg>
   ) : (

@@ -43,10 +43,16 @@ npx shadcn@latest add "https://jyotimoydas.in/r/status-button.json"
       <Step>Install dependencies:</Step>
 
 ```bash
-npm install motion react-icons class-variance-authority
+npm install motion react-icons class-variance-authority cn
 ```
 
       <Step>Copy the component code into your project.</Step>
+
+      <ComponentSource
+        src="src/registry/status-button/status-button.tsx"
+        title="components/status-button.tsx"
+        showLineNumbers
+      />
     </Steps>
 
   </TabsContent>
@@ -55,6 +61,7 @@ npm install motion react-icons class-variance-authority
 ## Usage
 
 ```tsx
+import { useState } from "react";
 import { StatusButton } from "@/components/status-button";
 import { TbSend } from "react-icons/tb";
 
@@ -90,13 +97,16 @@ export function Example() {
 
 ## Props
 
-| Prop         | Type                                                     | Default           | Description                     |
-| ------------ | -------------------------------------------------------- | ----------------- | ------------------------------- |
-| `variant`    | `"loading" \| "success" \| "error"`                      | `undefined`       | The current state               |
-| `children`   | `ReactNode`                                              | Required          | Button content for normal state |
-| `icon`       | `ReactNode`                                              | `undefined`       | Icon for normal state           |
-| `text`       | `{ loading?: string; success?: string; error?: string }` | See below         | Custom text                     |
-| `transition` | `Transition`                                             | Spring transition | Motion transition settings      |
+| Prop         | Type                                                                          | Default           | Description                       |
+| ------------ | ----------------------------------------------------------------------------- | ----------------- | --------------------------------- |
+| `variant`    | `"loading" \| "success" \| "error"`                                           | `undefined`       | The current state                 |
+| `color`      | `"default" \| "primary" \| "secondary" \| "success" \| "warning" \| "danger"` | `"default"`       | Color preset                      |
+| `radius`     | `"none" \| "sm" \| "md" \| "lg" \| "full"`                                    | `"full"`          | Border radius                     |
+| `colors`     | `{ default?: string; loading?: string; success?: string; error?: string }`    | `undefined`       | Custom Tailwind classes per state |
+| `children`   | `ReactNode`                                                                   | Required          | Button content for normal state   |
+| `icon`       | `ReactNode`                                                                   | `undefined`       | Icon for normal state             |
+| `text`       | `{ loading?: string; success?: string; error?: string }`                      | See below         | Custom text                       |
+| `transition` | `Transition`                                                                  | Spring transition | Motion transition settings        |
 
 ### Default Text
 

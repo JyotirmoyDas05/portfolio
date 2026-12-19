@@ -24,25 +24,10 @@ export const components: Registry["items"] = [
     docs: "https://jyotimoydas.in/components/theme-switcher-component",
   },
   {
-    name: "flip-sentences",
-    type: "registry:component",
-    description:
-      "Cycles through a list of sentences with a smooth flip transition built with Motion.",
-    title: "Flip Sentences",
-    author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
-    dependencies: ["cn", "motion"],
-    files: [
-      {
-        path: "flip-sentences/flip-sentences.tsx",
-        type: "registry:component",
-      },
-    ],
-  },
-  {
     name: "apple-hello-effect",
     type: "registry:component",
     description:
-      "Create a Xin chào and Hello writing effect inspired by Apple using Motion for React.",
+      "Create a multilingual Hello writing effect inspired by Apple using Motion for React.",
     title: "Apple Hello Effect",
     author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
     dependencies: ["cn", "motion"],
@@ -104,19 +89,16 @@ export const components: Registry["items"] = [
         type: "registry:component",
       },
     ],
+    docs: "https://jyotimoydas.in/components/shimmering-text",
   },
   {
     name: "slide-to-unlock",
     type: "registry:component",
     description:
-      "An iOS 26-inspired liquid glass slide-to-unlock switch with refraction effects.",
+      "A WebGPU/WebGL2 liquid glass slide-to-confirm track whose glass thumb refracts the track and fill as you slide.",
     title: "Slide to Unlock",
     author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
-    dependencies: ["cn", "motion", "sonner"],
-    registryDependencies: [
-      registryItemUrl("use-sound"),
-      registryItemUrl("liquid-glass-lib"),
-    ],
+    registryDependencies: [registryItemUrl("liquid-glass-webgpu")],
     files: [
       {
         path: "slide-to-unlock/slide-to-unlock.tsx",
@@ -126,14 +108,34 @@ export const components: Registry["items"] = [
     docs: "https://jyotimoydas.in/components/slide-to-unlock",
   },
   {
+    name: "liquid-glass-switch",
+    type: "registry:component",
+    description:
+      "An iOS 26-inspired liquid glass switch with WebGPU/WebGL2 optical refraction and smooth cursor rim lighting.",
+    title: "Liquid Glass Switch",
+    author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+    dependencies: ["cn", "motion", "sonner"],
+    registryDependencies: [
+      registryItemUrl("use-sound"),
+      registryItemUrl("liquid-glass-webgpu"),
+    ],
+    files: [
+      {
+        path: "liquid-glass-switch/liquid-glass-switch.tsx",
+        type: "registry:component",
+      },
+    ],
+    docs: "https://jyotimoydas.in/components/liquid-glass-switch",
+  },
+  {
     name: "liquid-glass-slider",
     type: "registry:component",
     description:
-      "An iOS 26-inspired liquid glass slider with draggable thumb and SVG refraction effects.",
+      "An iOS 26-inspired liquid glass slider with draggable thumb, size variants, and WebGPU/WebGL2 optical refraction.",
     title: "Liquid Glass Slider",
     author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
     dependencies: ["cn", "motion"],
-    registryDependencies: [registryItemUrl("liquid-glass-lib")],
+    registryDependencies: [registryItemUrl("liquid-glass-webgpu")],
     files: [
       {
         path: "liquid-glass-slider/liquid-glass-slider.tsx",
@@ -146,11 +148,11 @@ export const components: Registry["items"] = [
     name: "liquid-glass-searchbox",
     type: "registry:component",
     description:
-      "An iOS 26-inspired liquid glass searchbox with focus animations and SVG refraction effects.",
+      "An iOS 26-inspired liquid glass searchbox with focus animations and WebGPU/WebGL2 optical refraction.",
     title: "Liquid Glass Searchbox",
     author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
     dependencies: ["cn", "motion", "lucide-react"],
-    registryDependencies: [registryItemUrl("liquid-glass-lib")],
+    registryDependencies: [registryItemUrl("liquid-glass-webgpu")],
     files: [
       {
         path: "liquid-glass-searchbox/liquid-glass-searchbox.tsx",
@@ -158,6 +160,67 @@ export const components: Registry["items"] = [
       },
     ],
     docs: "https://jyotimoydas.in/components/liquid-glass-searchbox",
+  },
+  {
+    name: "liquid-glass-button",
+    type: "registry:component",
+    description:
+      "A bouncy liquid glass button with WebGPU/WebGL2 shader refraction, rubber-band gel pull physics, proximity melting, and automatic CSS fallback.",
+    title: "Liquid Glass Button",
+    author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+    dependencies: ["cn", "motion", "lucide-react"],
+    registryDependencies: [
+      registryItemUrl("liquid-glass-lib"),
+      registryItemUrl("liquid-glass-webgpu"),
+      registryItemUrl("liquid-glass-group"),
+    ],
+    files: [
+      {
+        path: "liquid-glass-button/liquid-glass-button.tsx",
+        type: "registry:component",
+      },
+    ],
+    docs: "https://jyotimoydas.in/components/liquid-glass-button",
+  },
+  {
+    name: "liquid-glass-group",
+    type: "registry:component",
+    description:
+      "Decoupled SDF liquid melt and unified WebGPU/SVG bezel refraction container for neighbouring Liquid Glass buttons.",
+    title: "Liquid Glass Group",
+    author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+    dependencies: ["cn"],
+    registryDependencies: [
+      registryItemUrl("liquid-glass-lib"),
+      registryItemUrl("liquid-glass-webgpu"),
+    ],
+    files: [
+      {
+        path: "liquid-glass-group/liquid-glass-group.tsx",
+        type: "registry:component",
+      },
+    ],
+    docs: "https://jyotimoydas.in/components/liquid-glass-button",
+  },
+  {
+    name: "liquid-glass-dialog",
+    type: "registry:component",
+    description:
+      "An Apple-inspired liquid glass dialog and alert dialog built on Base UI with WebGPU/WebGL2 optical refraction.",
+    title: "Liquid Glass Dialog",
+    author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+    dependencies: ["cn", "@base-ui/react", "motion", "lucide-react"],
+    registryDependencies: [
+      registryItemUrl("liquid-glass-webgpu"),
+      registryItemUrl("liquid-glass-button"),
+    ],
+    files: [
+      {
+        path: "liquid-glass-dialog/liquid-glass-dialog.tsx",
+        type: "registry:component",
+      },
+    ],
+    docs: "https://jyotimoydas.in/components/liquid-glass-dialog",
   },
   {
     name: "command-box",
@@ -191,6 +254,7 @@ export const components: Registry["items"] = [
         type: "registry:component",
       },
     ],
+    docs: "https://jyotimoydas.in/components/github-stars",
   },
   {
     name: "scroll-fade-effect",

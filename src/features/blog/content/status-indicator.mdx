@@ -67,6 +67,14 @@ npm install sonner
 ```
 
       <Step>Copy the Status Indicator code into your project.</Step>
+
+      <ComponentSource
+        src="src/registry/status-indicator/status-indicator.tsx"
+        title="components/status-indicator.tsx"
+        showLineNumbers
+      />
+
+      <Step>Update the `status-button` import path to match your project setup (e.g., `@/components/status-button`) and ensure Sonner's `<Toaster />` is mounted in your app layout.</Step>
     </Steps>
 
   </TabsContent>
@@ -106,21 +114,21 @@ function PaymentButton() {
 
 Shows a status indicator toast and returns the toast ID.
 
-| Option               | Type                                                                          | Default        | Description                       |
-| -------------------- | ----------------------------------------------------------------------------- | -------------- | --------------------------------- |
-| `icon`               | `ReactNode`                                                                   | Required       | Icon to display                   |
-| `label`              | `string`                                                                      | Required       | Button label text                 |
-| `text`               | `{ loading; success; error }`                                                 | Required       | State text                        |
-| `color`              | `"default" \| "primary" \| "secondary" \| "success" \| "warning" \| "danger"` | `"default"`    | Color preset                      |
-| `radius`             | `"none" \| "sm" \| "md" \| "lg" \| "full"`                                    | `"full"`       | Border radius                     |
-| `colors`             | `{ loading?; success?; error? }`                                              | -              | Custom Tailwind classes per state |
-| `className`          | `string`                                                                      | -              | Additional CSS classes            |
-| `style`              | `CSSProperties`                                                               | -              | Inline styles                     |
-| `simulationDuration` | `number`                                                                      | `2000`         | Duration before resolving (ms)    |
-| `successRate`        | `number`                                                                      | `0.7`          | Probability of success (0-1)      |
-| `onComplete`         | `(success: boolean) => void`                                                  | -              | Completion callback               |
-| `position`           | `string`                                                                      | `"top-center"` | Toast position                    |
-| `dismissDelay`       | `number`                                                                      | `2000`         | Delay before auto-dismiss (ms)    |
+| Option               | Type                                                                                              | Default        | Description                       |
+| -------------------- | ------------------------------------------------------------------------------------------------- | -------------- | --------------------------------- |
+| `icon`               | `ReactNode`                                                                                       | Required       | Icon to display                   |
+| `label`              | `string`                                                                                          | Required       | Button label text                 |
+| `text`               | `{ loading; success; error }`                                                                     | Required       | State text                        |
+| `color`              | `"default" \| "primary" \| "secondary" \| "success" \| "warning" \| "danger"`                     | `"default"`    | Color preset                      |
+| `radius`             | `"none" \| "sm" \| "md" \| "lg" \| "full"`                                                        | `"full"`       | Border radius                     |
+| `colors`             | `{ default?: string; loading?: string; success?: string; error?: string }`                        | -              | Custom Tailwind classes per state |
+| `className`          | `string`                                                                                          | -              | Additional CSS classes            |
+| `style`              | `CSSProperties`                                                                                   | -              | Inline styles                     |
+| `simulationDuration` | `number`                                                                                          | `2000`         | Duration before resolving (ms)    |
+| `successRate`        | `number`                                                                                          | `0.7`          | Probability of success (0-1)      |
+| `onComplete`         | `(success: boolean) => void`                                                                      | -              | Completion callback               |
+| `position`           | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"top-center"` | Toast position                    |
+| `dismissDelay`       | `number`                                                                                          | `2000`         | Delay before auto-dismiss (ms)    |
 
 ### `dismissStatusIndicator(id)`
 

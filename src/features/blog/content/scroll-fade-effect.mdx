@@ -32,7 +32,7 @@ This component uses CSS `animation-timeline: scroll()`. Check the latest [browse
 <TabsContent value="cli">
 
 ```bash
-npx shadcn add @jyotirmoydas/scroll-fade-effect
+npx shadcn@latest add @jyotirmoydas/scroll-fade-effect
 ```
 
 </TabsContent>
@@ -44,17 +44,8 @@ npx shadcn add @jyotirmoydas/scroll-fade-effect
 <Step>Install the following dependencies</Step>
 
 ```bash
-npm install clsx tailwind-merge
+npm install cn
 ```
-
-<Step>Add a cn helper</Step>
-
-<ComponentSource
-  src="src/lib/utils.ts"
-  title="lib/utils.ts"
-  showLineNumbers
-  collapsible={false}
-/>
 
 <Step>Add Tailwind CSS utilities and animations</Step>
 
@@ -84,7 +75,7 @@ npm install clsx tailwind-merge
 ## Usage
 
 ```tsx
-import { ScrollFadeEffect } from "@/components/jyotirmoydas/scroll-fade-effect";
+import { ScrollFadeEffect } from "@/components/scroll-fade-effect";
 ```
 
 ```tsx
@@ -100,6 +91,28 @@ import { ScrollFadeEffect } from "@/components/jyotirmoydas/scroll-fade-effect";
   </ScrollFadeEffect>
 </div>
 ```
+
+## API Reference
+
+### Props
+
+Accepts all standard `div` props (`React.ComponentProps<"div">`).
+
+| Prop          | Type                         | Default      | Description                       |
+| ------------- | ---------------------------- | ------------ | --------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | Scroll axis for the fade masking. |
+
+### CSS Custom Properties
+
+| Variable               | Default | Description                                                |
+| ---------------------- | ------- | ---------------------------------------------------------- |
+| `--mask-height`        | `64px`  | Height of the top and bottom fade masks (`vertical`).      |
+| `--mask-width`         | `64px`  | Width of the left and right fade masks (`horizontal`).     |
+| `--mask-offset-top`    | `0px`   | Offset for the top fade mask.                              |
+| `--mask-offset-bottom` | `0px`   | Offset for the bottom fade mask.                           |
+| `--mask-offset-left`   | `0px`   | Offset for the left fade mask.                             |
+| `--mask-offset-right`  | `0px`   | Offset for the right fade mask.                            |
+| `--scroll-buffer`      | `2rem`  | Scroll distance over which each fade mask animates in/out. |
 
 ## Examples
 

@@ -1,14 +1,12 @@
 ---
 title: Liquid Glass Searchbox
-description: An iOS 26-inspired liquid glass searchbox with focus animations and SVG refraction effects.
+description: An iOS 26-inspired liquid glass searchbox with focus animations and WebGPU/WebGL2 optical refraction.
 image: https://assets.jyotimoydas.in/images/blog-images/Liquid_search_mock.png
 category: components
 icon: liquid-glass-searchbox
 createdAt: 2025-12-23
 updatedAt: 2025-12-29
 ---
-
-<BrowserCompatibility />
 
 <ComponentPreview
   name="liquid-glass-searchbox-demo-01"
@@ -38,23 +36,52 @@ npx shadcn@latest add @jyotirmoydas/liquid-glass-searchbox
 <Step>Install the following dependencies</Step>
 
 ```bash
-npm install motion lucide-react clsx tailwind-merge
+npm install motion lucide-react cn
 ```
 
-<Step>Add a cn helper</Step>
+<Step>Add the WebGPU/WebGL2 liquid glass runtime files</Step>
 
 <ComponentSource
-  src="src/lib/utils.ts"
-  title="lib/utils.ts"
+  src="src/registry/liquid-glass-webgpu/webgpu-lens.tsx"
+  title="components/webgpu-lens.tsx"
   showLineNumbers
-  collapsible={false}
+/>
+
+<ComponentSource
+  src="src/registry/liquid-glass-webgpu/webgpu-engine.ts"
+  title="components/webgpu-engine.ts"
+  showLineNumbers
+/>
+
+<ComponentSource
+  src="src/registry/liquid-glass-webgpu/webgl2-engine.ts"
+  title="components/webgl2-engine.ts"
+  showLineNumbers
+/>
+
+<ComponentSource
+  src="src/registry/liquid-glass-webgpu/webgpu-shaders.ts"
+  title="components/webgpu-shaders.ts"
+  showLineNumbers
+/>
+
+<ComponentSource
+  src="src/registry/liquid-glass-webgpu/webgpu-physics.ts"
+  title="components/webgpu-physics.ts"
+  showLineNumbers
+/>
+
+<ComponentSource
+  src="src/registry/liquid-glass-webgpu/webgpu-dom-snapshot.ts"
+  title="components/webgpu-dom-snapshot.ts"
+  showLineNumbers
 />
 
 <Step>Copy and paste the following code into your project</Step>
 
 <ComponentSource
   name="liquid-glass-searchbox"
-  title="components/jyotirmoydas/liquid-glass-searchbox.tsx"
+  title="components/liquid-glass-searchbox.tsx"
   showLineNumbers
 />
 
@@ -69,7 +96,7 @@ npm install motion lucide-react clsx tailwind-merge
 ## Usage
 
 ```tsx
-import { LiquidGlassSearchbox } from "@/components/jyotirmoydas/liquid-glass-searchbox";
+import { LiquidGlassSearchbox } from "@/components/liquid-glass-searchbox";
 ```
 
 ```tsx
@@ -84,6 +111,8 @@ const [query, setQuery] = useState("");
 ```
 
 ## API Reference
+
+Forwards a `ref` to the underlying `<input>` element and accepts all standard `React.InputHTMLAttributes<HTMLInputElement>` except `onChange`.
 
 ### Input Control
 

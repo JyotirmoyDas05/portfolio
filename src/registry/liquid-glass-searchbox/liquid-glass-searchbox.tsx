@@ -4,9 +4,9 @@ import { cn } from "cn";
 import { SearchIcon, XIcon } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import type React from "react";
-import { forwardRef, useEffect, useId, useRef } from "react";
+import { forwardRef, useEffect, useRef, useState } from "react";
 
-import { RefractionFilter } from "@/registry/liquid-glass-lib/refraction-filter";
+import { LiquidGlassLens } from "@/registry/liquid-glass-webgpu/webgpu-lens";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -155,10 +155,13 @@ export const LiquidGlassSearchbox = forwardRef<
     },
     ref
   ) => {
-    const filterId = useId();
+    const containerRef = useRef<HTMLDivElement>(null);
     const internalRef = useRef<HTMLInputElement>(null);
     const inputRef = (ref as React.RefObject<HTMLInputElement>) || internalRef;
     const radius = height / 2;
+    const [gpuReady, setGpuReady] = useState(false);
+    const [isFocused, setIsFocused] = useState(false);
+    const [isPressed, setIsPressed] = useState(false);
 
     // ─────────────────────────────────────────────────────────────────────────
     // Motion Values
@@ -183,6 +186,10 @@ export const LiquidGlassSearchbox = forwardRef<
       ),
       { damping: 80, stiffness: 2000 }
     );
+    const fallbackBackgroundColor = useTransform(
+      backgroundOpacity,
+      (op) => `rgba(255, 255, 255, ${op})`
+    );
 
     // Scale animation on focus/press
     const scale = useSpring(
@@ -194,14 +201,14 @@ export const LiquidGlassSearchbox = forwardRef<
       { damping: 40, stiffness: 800 }
     );
 
-    // Refraction scale ratio
-    const scaleRatio = useMotionValue(refractionLevel);
-
     // ─────────────────────────────────────────────────────────────────────────
     // Pointer Release Handler
     // ─────────────────────────────────────────────────────────────────────────
     useEffect(() => {
-      const onPointerUp = () => pointerDown.set(0);
+      const onPointerUp = () => {
+        pointerDown.set(0);
+        setIsPressed(false);
+      };
       window.addEventListener("pointerup", onPointerUp);
       window.addEventListener("mouseup", onPointerUp);
       window.addEventListener("touchend", onPointerUp);
@@ -215,8 +222,14 @@ export const LiquidGlassSearchbox = forwardRef<
     // ─────────────────────────────────────────────────────────────────────────
     // Handlers
     // ─────────────────────────────────────────────────────────────────────────
-    const handleFocus = () => focused.set(1);
-    const handleBlur = () => focused.set(0);
+    const handleFocus = () => {
+      focused.set(1);
+      setIsFocused(true);
+    };
+    const handleBlur = () => {
+      focused.set(0);
+      setIsFocused(false);
+    };
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       onChange?.(e.target.value);
     };
@@ -235,46 +248,50 @@ export const LiquidGlassSearchbox = forwardRef<
     // ─────────────────────────────────────────────────────────────────────────
     return (
       <motion.div
+        ref={containerRef}
         className={cn(
-          "relative select-none",
+          "relative isolate select-none",
           disabled && "pointer-events-none opacity-50",
           className
         )}
         style={{ width, height, borderRadius: radius, scale }}
-        onMouseDown={() => !disabled && pointerDown.set(1)}
-        onMouseUp={() => pointerDown.set(0)}
+        onMouseDown={() => {
+          if (disabled) return;
+          pointerDown.set(1);
+          setIsPressed(true);
+        }}
+        onMouseUp={() => {
+          pointerDown.set(0);
+          setIsPressed(false);
+        }}
         onClick={handleContainerClick}
       >
-        {/* Refraction Filter */}
-        <RefractionFilter
-          id={filterId}
-          width={width}
-          height={height}
-          radius={radius}
-          bezelWidth={27}
-          glassThickness={70}
-          bezelType="convex_squircle"
-          refractiveIndex={1.5}
+        <LiquidGlassLens
+          hostRef={containerRef}
+          material="clear"
+          tint={isPressed ? 0.3 : isFocused ? focusOpacity : idleOpacity}
+          radius="capsule"
           blur={blur}
-          scaleRatio={scaleRatio}
+          refractionLevel={refractionLevel}
           specularOpacity={specularOpacity}
           specularSaturation={specularSaturation}
+          pressAmount={isPressed ? 0.7 : 0}
+          pad={28}
+          onReadyChange={setGpuReady}
         />
 
-        {/* Glass Layer */}
-        <motion.div
-          className="absolute inset-0"
-          style={{
-            borderRadius: radius,
-            backdropFilter: `url(#${filterId})`,
-            backgroundColor: useTransform(
-              backgroundOpacity,
-              (op) => `rgba(255, 255, 255, ${op})`
-            ),
-            boxShadow: "0 4px 16px rgba(0, 0, 0, 0.16)",
-            transform: "translateZ(0)",
-          }}
-        />
+        {/* Fallback Glass Layer when GPU unavailable */}
+        {!gpuReady && (
+          <motion.div
+            className="pointer-events-none absolute inset-0 -z-10 backdrop-blur-md"
+            style={{
+              borderRadius: radius,
+              backgroundColor: fallbackBackgroundColor,
+              boxShadow: "0 4px 16px rgba(0, 0, 0, 0.16)",
+              transform: "translateZ(0)",
+            }}
+          />
+        )}
 
         {/* Content */}
         <div

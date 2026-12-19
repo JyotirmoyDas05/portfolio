@@ -6,7 +6,7 @@ import {
   MotionConfig,
   type MotionProps,
 } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -110,14 +110,33 @@ const animation: MotionProps = {
 export default function DynamicScrollIslandTocDemo() {
   const [active, _setActive] = useState(TOC_DATA[0]);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   function setActive(val: TOCItem) {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
     // Reset scroll position to top when changing filters
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = 0;
     }
-    if (!val.value) _setActive(val);
-    setTimeout(() => _setActive(val), 400);
+    if (!val.value) {
+      _setActive(val);
+      return;
+    }
+    timeoutRef.current = setTimeout(() => {
+      timeoutRef.current = null;
+      _setActive(val);
+    }, 400);
   }
 
   const filteredImages = active.value ? IMAGES[active.value] : ALL_IMAGES;
@@ -145,12 +164,12 @@ export default function DynamicScrollIslandTocDemo() {
         </div>
 
         <div
-          className="mt-8 h-96 overflow-scroll rounded-xl"
+          className="mt-8 h-96 overflow-y-auto rounded-xl"
           ref={scrollContainerRef}
         >
           <AnimatePresence mode="popLayout">
             <motion.div
-              key={active.value}
+              key={active.value ?? active.name}
               className={cn(
                 "grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4",
                 "mask-[linear-gradient(to_bottom,black_0%,black_50%,transparent_100%)] mask-size-[100%_300%] mask-no-repeat"
@@ -159,13 +178,14 @@ export default function DynamicScrollIslandTocDemo() {
             >
               {filteredImages.map((url, idx) => (
                 <div
-                  key={`${active.value}-${idx}`}
+                  key={`${active.value ?? active.name}-${url}`}
                   className="relative aspect-square overflow-hidden rounded-xl"
                 >
+                  {/* biome-ignore lint/performance/noImgElement: external Unsplash demo URLs */}
                   <img
                     src={url}
                     className="absolute inset-0 h-full w-full object-cover"
-                    alt={`${active.name} image ${idx + 1}`}
+                    alt={`${active.name} ${idx + 1}`}
                   />
                 </div>
               ))}

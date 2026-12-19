@@ -49,7 +49,7 @@ npx shadcn add @jyotirmoydas/github-stars
 
 <ComponentSource
   name="github-stars"
-  title="components/jyotirmoydas/github-stars.tsx"
+  title="components/github-stars.tsx"
   showLineNumbers
 />
 
@@ -64,12 +64,21 @@ npx shadcn add @jyotirmoydas/github-stars
 ## Usage
 
 ```tsx
-import { GithubStars } from "@/components/jyotirmoydas/github-stars";
+import { GitHubStars } from "@/components/github-stars";
 ```
 
 ```tsx
-<GithubStars repo="jyotirmoydas/jyotimoydas.in" stargazersCount={1050} />
+<GitHubStars repo="JyotirmoyDas05/portfolio" stargazersCount={1050} />
 ```
+
+## API Reference
+
+### GitHubStars
+
+| Prop              | Type     | Default | Description                                        |
+| ----------------- | -------- | ------- | -------------------------------------------------- |
+| `repo`            | `string` | -       | GitHub repository in `owner/repo` format.          |
+| `stargazersCount` | `number` | -       | Total star count displayed in compact and tooltip. |
 
 ## Examples
 
