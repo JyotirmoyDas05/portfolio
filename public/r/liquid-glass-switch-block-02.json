@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-glass-switch-block-02",
+  "title": "Liquid Glass Switch Block 02",
+  "description": "A liquid glass switch with custom thumb, track and toast colors.",
+  "registryDependencies": ["https://jyotimoydas.in/r/liquid-glass-switch.json"],
+  "files": [
+    {
+      "path": "src/registry/examples/liquid-glass-switch-demo-02.tsx",
+      "content": "\"use client\";\n\nimport { LiquidGlassSwitch } from \"@/registry/liquid-glass-switch/liquid-glass-switch\";\n\nexport default function LiquidGlassSwitchDemo2() {\n  return (\n    <LiquidGlassSwitch\n      thumbColor=\"rgba(59, 130, 246, 0.95)\"\n      trackColorOff=\"#e7e5e4\"\n      trackColorOn=\"#173462\"\n      toastEnabled\n      toastMessage=\"Color Changed\"\n    />\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

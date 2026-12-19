@@ -28,7 +28,7 @@ updatedAt: 2025-12-29
 
 | Component                            | Language            | Text      |
 | ------------------------------------ | ------------------- | --------- |
-| `AppleHelloHindiEffect`              | Hindi               | नमस्ते    |
+| `AppleHelloHindiEffect`              | Hindi               | नमस्ते      |
 | `AppleHelloEnglishEffect`            | English             | Hello     |
 | `AppleHelloArabicEffect`             | Arabic              | مرحبا     |
 | `AppleHelloBulgarianEffect`          | Bulgarian           | Здравейте |
@@ -69,17 +69,8 @@ npx shadcn add @jyotirmoydas/apple-hello-effect
 <Step>Install the following dependencies</Step>
 
 ```bash
-npm install motion clsx tailwind-merge
+npm install motion cn
 ```
-
-<Step>Add a cn helper</Step>
-
-<ComponentSource
-  src="src/lib/utils.ts"
-  title="lib/utils.ts"
-  showLineNumbers
-  collapsible={false}
-/>
 
 <Step>Copy and paste the following code into your project</Step>
 
@@ -120,7 +111,7 @@ import {
   AppleHelloHebrewEffect,
   AppleHelloHungarianEffect,
   AppleHelloIndonesianEffect,
-} from "@/components/jyotirmoydas/apple-hello-effect";
+} from "@/components/apple-hello-effect";
 ```
 
 ```tsx
@@ -151,6 +142,8 @@ import {
 | --------------------- | ------------ | ----------- | ------------------------------------------------------------------------------------------ |
 | `speed`               | `number`     | 1           | A multiplier that affects the animation duration. Higher values make the animation slower. |
 | `onAnimationComplete` | `() => void` | `undefined` | Callback function triggered when the animation completes.                                  |
+
+All components also accept `React.ComponentProps<typeof motion.svg>` (including `className`).
 
 ## Acknowledgments
 

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-glass-switch-block-03",
+  "title": "Liquid Glass Switch Block 03",
+  "description": "A liquid glass switch with tuned glass refraction settings.",
+  "registryDependencies": ["https://jyotimoydas.in/r/liquid-glass-switch.json"],
+  "files": [
+    {
+      "path": "src/registry/examples/liquid-glass-switch-demo-03.tsx",
+      "content": "\"use client\";\n\nimport { LiquidGlassSwitch } from \"@/registry/liquid-glass-switch/liquid-glass-switch\";\n\nexport default function LiquidGlassSwitchDemo3() {\n  return (\n    <LiquidGlassSwitch\n      blur={0.3}\n      specularOpacity={0.7}\n      specularSaturation={8}\n      refractionLevel={1.2}\n      soundEnabled={false}\n    />\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

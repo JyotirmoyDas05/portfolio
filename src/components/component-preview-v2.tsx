@@ -89,7 +89,7 @@ export function ComponentPreviewV2({
         <div
           key={`${replay}-${remountOnThemeChange ? (resolvedTheme ?? "system") : "static"}`}
           data-slot="component-preview"
-          className="flex min-h-72 w-full items-center justify-center overflow-x-auto font-sans"
+          className="flex min-h-72 w-full items-center justify-center overflow-x-auto overflow-y-hidden font-sans"
         >
           <React.Suspense
             fallback={

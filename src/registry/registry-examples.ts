@@ -71,10 +71,7 @@ export const examples: Registry["items"] = [
   {
     name: "slide-to-unlock-demo-01",
     type: "registry:example",
-    registryDependencies: [
-      "@jyotirmoydas/slide-to-unlock",
-      "@jyotirmoydas/use-sound",
-    ],
+    registryDependencies: ["@jyotirmoydas/slide-to-unlock"],
     files: [
       {
         path: "examples/slide-to-unlock-demo-01.tsx",
@@ -111,6 +108,53 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/slide-to-unlock-demo-04.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-switch-demo-01",
+    type: "registry:example",
+    registryDependencies: [
+      "@jyotirmoydas/liquid-glass-switch",
+      "@jyotirmoydas/use-sound",
+    ],
+    files: [
+      {
+        path: "examples/liquid-glass-switch-demo-01.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-switch-demo-02",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-switch"],
+    files: [
+      {
+        path: "examples/liquid-glass-switch-demo-02.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-switch-demo-03",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-switch"],
+    files: [
+      {
+        path: "examples/liquid-glass-switch-demo-03.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-switch-demo-04",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-switch"],
+    files: [
+      {
+        path: "examples/liquid-glass-switch-demo-04.tsx",
         type: "registry:example",
       },
     ],
@@ -166,6 +210,125 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/liquid-glass-searchbox-demo-02.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-button-demo-01",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-button"],
+    files: [
+      {
+        path: "examples/liquid-glass-button-demo-01.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-button-demo-02",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-button"],
+    files: [
+      {
+        path: "examples/liquid-glass-button-demo-02.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-button-demo-03",
+    type: "registry:example",
+    registryDependencies: [
+      "@jyotirmoydas/liquid-glass-button",
+      "@jyotirmoydas/liquid-glass-group",
+    ],
+    files: [
+      {
+        path: "examples/liquid-glass-button-demo-03.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-button-demo-04",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-button"],
+    files: [
+      {
+        path: "examples/liquid-glass-button-demo-04.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-button-demo-05",
+    type: "registry:example",
+    registryDependencies: [
+      "@jyotirmoydas/liquid-glass-button",
+      "@jyotirmoydas/liquid-glass-group",
+    ],
+    files: [
+      {
+        path: "examples/liquid-glass-button-demo-05.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-button-demo-06",
+    type: "registry:example",
+    registryDependencies: [
+      "@jyotirmoydas/liquid-glass-button",
+      "@jyotirmoydas/liquid-glass-group",
+    ],
+    files: [
+      {
+        path: "examples/liquid-glass-button-demo-06.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-dialog-demo-01",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-dialog"],
+    files: [
+      {
+        path: "examples/liquid-glass-dialog-demo-01.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-dialog-demo-02",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-dialog"],
+    files: [
+      {
+        path: "examples/liquid-glass-dialog-demo-02.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-dialog-demo-03",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-dialog"],
+    files: [
+      {
+        path: "examples/liquid-glass-dialog-demo-03.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-dialog-demo-04",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-dialog"],
+    files: [
+      {
+        path: "examples/liquid-glass-dialog-demo-04.tsx",
         type: "registry:example",
       },
     ],

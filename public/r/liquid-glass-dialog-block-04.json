@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-glass-dialog-block-04",
+  "title": "Liquid Glass Dialog Block 04",
+  "description": "An inline liquid glass dialog over colorful tiles inside a frame.",
+  "registryDependencies": ["https://jyotimoydas.in/r/liquid-glass-dialog.json"],
+  "files": [
+    {
+      "path": "src/registry/examples/liquid-glass-dialog-demo-04.tsx",
+      "content": "\"use client\";\n\nimport { Link2Icon } from \"lucide-react\";\nimport { useState } from \"react\";\n\nimport {\n  LiquidGlassDialog,\n  LiquidGlassDialogClose,\n  LiquidGlassDialogContent,\n  LiquidGlassDialogDescription,\n  LiquidGlassDialogFooter,\n  LiquidGlassDialogTitle,\n  LiquidGlassDialogTrigger,\n} from \"@/registry/liquid-glass-dialog/liquid-glass-dialog\";\n\nconst PHOTOS = [\n  \"#0a84ff\",\n  \"#ff6b3d\",\n  \"#ffd60a\",\n  \"#30d158\",\n  \"#bf5af2\",\n  \"#ff375f\",\n  \"#64d2ff\",\n  \"#ff9f0a\",\n];\n\nexport default function LiquidGlassDialogDemo4() {\n  const [copied, setCopied] = useState(false);\n\n  return (\n    <div className=\"relative isolate flex h-[26rem] w-full max-w-xl items-end justify-center overflow-clip rounded-[28px] bg-white pb-8 text-neutral-900 dark:bg-neutral-900 dark:text-white\">\n      <div\n        aria-hidden=\"true\"\n        className=\"absolute inset-0 -z-10 flex flex-col p-5\"\n      >\n        <div className=\"flex items-baseline justify-between px-1 pb-4\">\n          <span className=\"text-lg font-semibold tracking-tight\">\n            Lisbon, May\n          </span>\n          <span className=\"text-sm opacity-60\">8 photos</span>\n        </div>\n        <div className=\"grid flex-1 grid-cols-4 gap-3\">\n          {PHOTOS.map((colour) => (\n            <span\n              key={colour}\n              className=\"rounded-2xl\"\n              style={{ background: colour }}\n            />\n          ))}\n        </div>\n      </div>\n\n      <LiquidGlassDialog modal=\"trap-focus\">\n        <LiquidGlassDialogTrigger\n          size=\"lg\"\n          icon={<Link2Icon />}\n          iconPosition=\"start\"\n        >\n          {copied ? \"Link copied\" : \"Share album\"}\n        </LiquidGlassDialogTrigger>\n        <LiquidGlassDialogContent inline>\n          <LiquidGlassDialogTitle>Share This Album</LiquidGlassDialogTitle>\n          <LiquidGlassDialogDescription>\n            Anyone with the link can see all 8 photos. You can turn it off at\n            any time.\n          </LiquidGlassDialogDescription>\n          <LiquidGlassDialogFooter>\n            <LiquidGlassDialogClose>Not Now</LiquidGlassDialogClose>\n            <LiquidGlassDialogClose\n              variant=\"solid\"\n              onClick={() => setCopied(true)}\n            >\n              Copy Link\n            </LiquidGlassDialogClose>\n          </LiquidGlassDialogFooter>\n        </LiquidGlassDialogContent>\n      </LiquidGlassDialog>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

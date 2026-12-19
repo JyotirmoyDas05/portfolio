@@ -3,13 +3,52 @@
 import { cn } from "cn";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import type React from "react";
-import { useCallback, useEffect, useId, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { RefractionFilter } from "@/registry/liquid-glass-lib/refraction-filter";
+import { LiquidGlassLens } from "@/registry/liquid-glass-webgpu/webgpu-lens";
+import {
+  parseCssColorRgba,
+  type RgbaTuple,
+} from "@/registry/liquid-glass-webgpu/webgpu-physics";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
 // ─────────────────────────────────────────────────────────────────────────────
+
+export type LiquidGlassSliderSize = "sm" | "md" | "lg";
+
+const SLIDER_SIZES: Record<
+  LiquidGlassSliderSize,
+  {
+    sliderHeight: number;
+    thumbWidth: number;
+    thumbHeight: number;
+    bezelWidth: number;
+    glassThickness: number;
+  }
+> = {
+  sm: {
+    sliderHeight: 6,
+    thumbWidth: 48,
+    thumbHeight: 32,
+    bezelWidth: 10,
+    glassThickness: 56,
+  },
+  md: {
+    sliderHeight: 14,
+    thumbWidth: 90,
+    thumbHeight: 60,
+    bezelWidth: 16,
+    glassThickness: 80,
+  },
+  lg: {
+    sliderHeight: 18,
+    thumbWidth: 112,
+    thumbHeight: 74,
+    bezelWidth: 20,
+    glassThickness: 96,
+  },
+};
 
 export interface LiquidGlassSliderProps {
   // ─────────────────────────────────────────────────────────────────────────
@@ -69,6 +108,12 @@ export interface LiquidGlassSliderProps {
    * Additional CSS classes.
    */
   className?: string;
+
+  /**
+   * Size preset controlling track height and thumb dimensions.
+   * @default "md"
+   */
+  size?: LiquidGlassSliderSize;
 
   /**
    * Width of the slider track in pixels.
@@ -164,6 +209,7 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
   onDragEnd,
   // Appearance
   className,
+  size = "md",
   width = 330,
   fillColor = "#0377F7",
   trackColor = "#89898F66",
@@ -175,16 +221,16 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
   specularSaturation = 7,
   refractionLevel = 1,
 }) => {
-  const filterId = useId();
   const isControlled = controlledValue !== undefined;
+  const [gpuReady, setGpuReady] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
 
   // ─────────────────────────────────────────────────────────────────────────
   // Dimensions
   // ─────────────────────────────────────────────────────────────────────────
-  const sliderHeight = 14;
-  const thumbWidth = 90;
-  const thumbHeight = 60;
-  const thumbRadius = 30;
+  const { sliderHeight, thumbWidth, thumbHeight, bezelWidth } =
+    SLIDER_SIZES[size];
+  const thumbRadius = thumbHeight / 2;
   const SCALE_REST = 0.6;
   const SCALE_DRAG = 1;
   const thumbWidthRest = thumbWidth * SCALE_REST;
@@ -198,23 +244,39 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
   // Refs
   const trackRef = useRef<HTMLDivElement>(null);
   const thumbRef = useRef<HTMLDivElement>(null);
+  const isDraggingRef = useRef(false);
+  const activePointerIdRef = useRef<number | null>(null);
+  const lastEmittedRef = useRef<number>(
+    isControlled && controlledValue !== undefined
+      ? controlledValue
+      : defaultValue
+  );
 
-  // Sync controlled value
+  // Sync controlled value when not actively dragging (prevents fighting live drag)
   useEffect(() => {
-    if (isControlled && controlledValue !== undefined) {
+    if (
+      isControlled &&
+      controlledValue !== undefined &&
+      !isDraggingRef.current
+    ) {
       internalValue.set(controlledValue);
+      lastEmittedRef.current = controlledValue;
     }
   }, [controlledValue, isControlled, internalValue]);
 
   // ─────────────────────────────────────────────────────────────────────────
   // Derived Motion Values
   // ─────────────────────────────────────────────────────────────────────────
-  const isUp = useTransform((): number => (pointerDown.get() > 0.5 ? 1 : 0));
+  const thumbRgba = useMemo<RgbaTuple>(() => {
+    const parsed = parseCssColorRgba(thumbColor);
+    const r = parsed ? parsed[0] : 1;
+    const g = parsed ? parsed[1] : 1;
+    const b = parsed ? parsed[2] : 1;
+    const a = isPressed ? 0.08 : 0.94;
+    return [r, g, b, a];
+  }, [thumbColor, isPressed]);
 
-  const pressMultiplier = useTransform(isUp, [0, 1], [0.4, 0.9]);
-  const scaleRatio = useSpring(
-    useTransform([pressMultiplier], ([m]) => (Number(m) || 0) * refractionLevel)
-  );
+  const isUp = useTransform((): number => (pointerDown.get() > 0.5 ? 1 : 0));
 
   const scaleSpring = useSpring(
     useTransform(isUp, [0, 1], [SCALE_REST, SCALE_DRAG]),
@@ -225,6 +287,10 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
     damping: 80,
     stiffness: 2000,
   });
+
+  const thumbFallbackBg = useTransform(backgroundOpacity, (op) =>
+    gpuReady ? "transparent" : thumbColor.replace(/[\d.]+\)$/, `${op})`)
+  );
 
   const fillWidth = useTransform(internalValue, (v) => {
     const percent = ((v - min) / (max - min)) * 100;
@@ -238,67 +304,87 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
   });
 
   // ─────────────────────────────────────────────────────────────────────────
-  // Pointer Release Handler
+  // Pointer Interaction (zero-flicker pointer-capture drag)
   // ─────────────────────────────────────────────────────────────────────────
-  useEffect(() => {
-    function onPointerUp() {
-      pointerDown.set(0);
-    }
-    window.addEventListener("pointerup", onPointerUp);
-    window.addEventListener("mouseup", onPointerUp);
-    window.addEventListener("touchend", onPointerUp);
-    return () => {
-      window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("mouseup", onPointerUp);
-      window.removeEventListener("touchend", onPointerUp);
-    };
-  }, [pointerDown]);
-
-  // ─────────────────────────────────────────────────────────────────────────
-  // Value Update Handler
-  // ─────────────────────────────────────────────────────────────────────────
-  const updateValue = useCallback(
-    (newValue: number) => {
-      const steppedValue = Math.round(newValue / step) * step;
-      const clampedValue = Math.max(min, Math.min(max, steppedValue));
-
-      if (!isControlled) {
-        internalValue.set(clampedValue);
-      }
-      onChange?.(clampedValue);
+  const valueFromClientX = useCallback(
+    (clientX: number) => {
+      const track = trackRef.current?.getBoundingClientRect();
+      if (!track) return null;
+      const x0 = track.left + thumbWidthRest / 2;
+      const x100 = track.right - thumbWidthRest / 2;
+      const span = Math.max(1, x100 - x0);
+      const ratio = Math.max(0, Math.min(1, (clientX - x0) / span));
+      const raw = ratio * (max - min) + min;
+      const stepped = Math.max(
+        min,
+        Math.min(max, Math.round(raw / step) * step)
+      );
+      return { raw, stepped };
     },
-    [min, max, step, isControlled, onChange, internalValue]
+    [max, min, step, thumbWidthRest]
   );
 
-  // ─────────────────────────────────────────────────────────────────────────
-  // Drag Handlers
-  // ─────────────────────────────────────────────────────────────────────────
-  const handleDrag = useCallback(() => {
-    if (!trackRef.current || !thumbRef.current) return;
-
-    const track = trackRef.current.getBoundingClientRect();
-    const thumb = thumbRef.current.getBoundingClientRect();
-
-    const x0 = track.left + thumbWidthRest / 2;
-    const x100 = track.right - thumbWidthRest / 2;
-    const trackInsideWidth = x100 - x0;
-    const thumbCenterX = thumb.left + thumb.width / 2;
-    const x = Math.max(x0, Math.min(x100, thumbCenterX));
-    const ratio = (x - x0) / trackInsideWidth;
-
-    updateValue(ratio * (max - min) + min);
-  }, [max, min, thumbWidthRest, updateValue]);
-
-  const handleTrackClick = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (disabled || !trackRef.current) return;
-
-      const rect = trackRef.current.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const ratio = x / rect.width;
-      updateValue(ratio * (max - min) + min);
+  const commitPointerMove = useCallback(
+    (clientX: number, snapRaw: boolean) => {
+      const res = valueFromClientX(clientX);
+      if (!res) return;
+      internalValue.set(snapRaw ? res.stepped : res.raw);
+      if (res.stepped !== lastEmittedRef.current) {
+        lastEmittedRef.current = res.stepped;
+        onChange?.(res.stepped);
+      }
     },
-    [disabled, max, min, updateValue]
+    [internalValue, onChange, valueFromClientX]
+  );
+
+  const handlePointerDown = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (disabled || e.button !== 0) return;
+      e.preventDefault();
+      isDraggingRef.current = true;
+      activePointerIdRef.current = e.pointerId;
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore synthetic events
+      }
+      pointerDown.set(1);
+      setIsPressed(true);
+      onDragStart?.();
+      commitPointerMove(e.clientX, false);
+    },
+    [commitPointerMove, disabled, onDragStart, pointerDown]
+  );
+
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (
+        !isDraggingRef.current ||
+        e.pointerId !== activePointerIdRef.current
+      ) {
+        return;
+      }
+      commitPointerMove(e.clientX, false);
+    },
+    [commitPointerMove]
+  );
+
+  const finishDrag = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (
+        !isDraggingRef.current ||
+        e.pointerId !== activePointerIdRef.current
+      ) {
+        return;
+      }
+      isDraggingRef.current = false;
+      activePointerIdRef.current = null;
+      commitPointerMove(e.clientX, true);
+      pointerDown.set(0);
+      setIsPressed(false);
+      onDragEnd?.();
+    },
+    [commitPointerMove, onDragEnd, pointerDown]
   );
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -307,17 +393,22 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
   return (
     <div
       className={cn(
-        "relative select-none",
+        "relative touch-none select-none",
         disabled && "pointer-events-none opacity-50",
         className
       )}
       style={{
         width,
         height: thumbHeight,
+        cursor: disabled ? "not-allowed" : "pointer",
       }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={finishDrag}
+      onPointerCancel={finishDrag}
     >
       {/* Track */}
-      <motion.div
+      <div
         ref={trackRef}
         style={{
           width,
@@ -327,11 +418,7 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
           backgroundColor: trackColor,
           borderRadius: sliderHeight / 2,
           position: "absolute",
-          cursor: disabled ? "not-allowed" : "pointer",
         }}
-        onClick={handleTrackClick}
-        onMouseDown={() => !disabled && pointerDown.set(1)}
-        onMouseUp={() => pointerDown.set(0)}
       >
         {/* Fill */}
         <div className="h-full w-full overflow-hidden rounded-full">
@@ -339,66 +426,44 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
             style={{
               height: sliderHeight,
               width: fillWidth,
-              borderRadius: 6,
+              borderRadius: sliderHeight / 2,
               backgroundColor: fillColor,
             }}
           />
         </div>
-      </motion.div>
-
-      {/* Refraction Filter */}
-      <RefractionFilter
-        id={filterId}
-        width={thumbWidth}
-        height={thumbHeight}
-        radius={thumbRadius}
-        bezelWidth={16}
-        glassThickness={80}
-        bezelType="convex_squircle"
-        refractiveIndex={1.45}
-        blur={blur}
-        scaleRatio={scaleRatio}
-        specularOpacity={specularOpacity}
-        specularSaturation={specularSaturation}
-      />
+      </div>
 
       {/* Thumb */}
       <motion.div
         ref={thumbRef}
-        drag={disabled ? false : "x"}
-        dragConstraints={{
-          left: -thumbWidthRest / 3,
-          right: width - thumbWidth + thumbWidthRest / 3,
-        }}
-        dragElastic={0.02}
-        dragMomentum={false}
-        onMouseDown={() => !disabled && pointerDown.set(1)}
-        onMouseUp={() => pointerDown.set(0)}
-        onDragStart={() => {
-          pointerDown.set(1);
-          onDragStart?.();
-        }}
-        onDrag={handleDrag}
-        onDragEnd={() => {
-          pointerDown.set(0);
-          onDragEnd?.();
-        }}
-        className="absolute"
+        className="pointer-events-none absolute isolate"
         style={{
           height: thumbHeight,
           width: thumbWidth,
           top: 0,
           x: thumbX,
           borderRadius: thumbRadius,
-          backdropFilter: `url(#${filterId})`,
           scale: scaleSpring,
-          cursor: disabled ? "not-allowed" : "pointer",
-          backgroundColor: useTransform(backgroundOpacity, (op) =>
-            thumbColor.replace(/[\d.]+\)$/, `${op})`)
-          ),
-          boxShadow: "0 3px 14px rgba(0,0,0,0.1)",
+          backgroundColor: thumbFallbackBg,
+          boxShadow: gpuReady ? "none" : "0 3px 14px rgba(0,0,0,0.1)",
         }}
-      />
+      >
+        <LiquidGlassLens
+          hostRef={thumbRef}
+          material="clear"
+          tintColor={thumbRgba}
+          radius="capsule"
+          blur={Math.max(blur, isPressed ? 0.08 : 0.25)}
+          refractionLevel={refractionLevel * (isPressed ? 1.15 : 0.55)}
+          specularOpacity={specularOpacity}
+          specularSaturation={specularSaturation}
+          pressAmount={isPressed ? 1 : 0}
+          pad={Math.round(bezelWidth + 12)}
+          live={isPressed}
+          adaptive={false}
+          onReadyChange={setGpuReady}
+        />
+      </motion.div>
     </div>
   );
 };

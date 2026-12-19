@@ -405,6 +405,124 @@ export function ComponentIcon({ variant, ...props }: ComponentIconProps) {
         </svg>
       );
 
+    case "liquid-glass-switch":
+      return (
+        <svg
+          width="24px"
+          height="24px"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+          {...props}
+        >
+          <g fill="none">
+            <path
+              d="M18 7C20.7614 7 23 9.23858 23 12C23 14.7614 20.7614 17 18 17H9C6.23858 17 4 14.7614 4 12C4 9.23858 6.23858 7 9 7L18 7Z"
+              fill="url(#pm2iv7frwcr-1752500502809-8829935_toggle_existing_0_5rfpphjrn)"
+              data-glass="origin"
+              mask="url(#pm2iv7frwcr-1752500502809-8829935_toggle_mask_7d4cqrlv8)"
+            />
+            <path
+              d="M18 7C20.7614 7 23 9.23858 23 12C23 14.7614 20.7614 17 18 17H9C6.23858 17 4 14.7614 4 12C4 9.23858 6.23858 7 9 7L18 7Z"
+              fill="url(#pm2iv7frwcr-1752500502809-8829935_toggle_existing_0_5rfpphjrn)"
+              data-glass="clone"
+              filter="url(#pm2iv7frwcr-1752500502809-8829935_toggle_filter_gj7hhmiig)"
+              clipPath="url(#pm2iv7frwcr-1752500502809-8829935_toggle_clipPath_aj96uqc51)"
+            />
+            <path
+              d="M15 12C15 15.866 11.866 19 8 19C4.13401 19 1 15.866 1 12C1 8.13401 4.13401 5 8 5C11.866 5 15 8.13401 15 12Z"
+              fill="url(#pm2iv7frwcr-1752500502809-8829935_toggle_existing_1_flrewlcmo)"
+              data-glass="blur"
+            />
+            <path
+              d="M14.25 12C14.25 8.54822 11.4518 5.75 8 5.75C4.54822 5.75 1.75 8.54822 1.75 12C1.75 15.4518 4.54822 18.25 8 18.25V19C4.13401 19 1 15.866 1 12C1 8.13401 4.13401 5 8 5C11.866 5 15 8.13401 15 12C15 15.866 11.866 19 8 19V18.25C11.4518 18.25 14.25 15.4518 14.25 12Z"
+              fill="url(#pm2iv7frwcr-1752500502809-8829935_toggle_existing_2_bjt1eu4wf)"
+            />
+            <defs>
+              <linearGradient
+                id="pm2iv7frwcr-1752500502809-8829935_toggle_existing_0_5rfpphjrn"
+                x1="13.5"
+                y1="7"
+                x2="13.5"
+                y2="17"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stopColor="#575757" data-glass-11="on" />
+                <stop offset="1" stopColor="#151515" data-glass-12="on" />
+              </linearGradient>
+              <linearGradient
+                id="pm2iv7frwcr-1752500502809-8829935_toggle_existing_1_flrewlcmo"
+                x1="8"
+                y1="5"
+                x2="8"
+                y2="19"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop
+                  stopColor="#E3E3E5"
+                  data-glass-21="on"
+                  stopOpacity="0.6"
+                />
+                <stop
+                  offset="1"
+                  stopColor="#BBBBC0"
+                  data-glass-22="on"
+                  stopOpacity="0.6"
+                />
+              </linearGradient>
+              <linearGradient
+                id="pm2iv7frwcr-1752500502809-8829935_toggle_existing_2_bjt1eu4wf"
+                x1="8"
+                y1="5"
+                x2="8"
+                y2="13.107"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stopColor="#FFFFFF" data-glass-light="on" />
+                <stop
+                  offset="1"
+                  stopColor="#FFFFFF"
+                  stopOpacity="0"
+                  data-glass-light="on"
+                />
+              </linearGradient>
+              <filter
+                id="pm2iv7frwcr-1752500502809-8829935_toggle_filter_gj7hhmiig"
+                x="-100%"
+                y="-100%"
+                width="400%"
+                height="400%"
+                filterUnits="objectBoundingBox"
+                primitiveUnits="userSpaceOnUse"
+              >
+                <feGaussianBlur
+                  stdDeviation="2"
+                  x="0%"
+                  y="0%"
+                  width="100%"
+                  height="100%"
+                  in="SourceGraphic"
+                  edgeMode="none"
+                  result="blur"
+                />
+              </filter>
+              <clipPath id="pm2iv7frwcr-1752500502809-8829935_toggle_clipPath_aj96uqc51">
+                <path
+                  d="M15 12C15 15.866 11.866 19 8 19C4.13401 19 1 15.866 1 12C1 8.13401 4.13401 5 8 5C11.866 5 15 8.13401 15 12Z"
+                  fill="url(#pm2iv7frwcr-1752500502809-8829935_toggle_existing_1_flrewlcmo)"
+                />
+              </clipPath>
+              <mask id="pm2iv7frwcr-1752500502809-8829935_toggle_mask_7d4cqrlv8">
+                <rect width="100%" height="100%" fill="#FFF" />
+                <path
+                  d="M15 12C15 15.866 11.866 19 8 19C4.13401 19 1 15.866 1 12C1 8.13401 4.13401 5 8 5C11.866 5 15 8.13401 15 12Z"
+                  fill="#000"
+                />
+              </mask>
+            </defs>
+          </g>
+        </svg>
+      );
+
     case "liquid-glass-slider":
       return (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
@@ -415,6 +533,69 @@ export function ComponentIcon({ variant, ...props }: ComponentIconProps) {
           />
           <path
             d="M6.5 12.5C8.98528 12.5 11 14.5147 11 17C11 19.4853 8.98528 21.5 6.5 21.5C4.01472 21.5 2 19.4853 2 17C2 14.5147 4.01472 12.5 6.5 12.5ZM17.5 2.5C19.9853 2.5 22 4.51472 22 7C22 9.48528 19.9853 11.5 17.5 11.5C15.0147 11.5 13 9.48528 13 7C13 4.51472 15.0147 2.5 17.5 2.5Z"
+            fill="currentColor"
+          />
+        </svg>
+      );
+
+    case "liquid-glass-button":
+      return (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          {...props}
+        >
+          <rect
+            x="2"
+            y="6.5"
+            width="20"
+            height="11"
+            rx="5.5"
+            fill="currentColor"
+            opacity="0.25"
+          />
+          <rect
+            x="2.75"
+            y="7.25"
+            width="18.5"
+            height="9.5"
+            rx="4.75"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            fill="none"
+          />
+          <path d="M10.25 9.75L14.5 12L10.25 14.25V9.75Z" fill="currentColor" />
+        </svg>
+      );
+
+    case "liquid-glass-dialog":
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
+          <rect
+            x="2"
+            y="4"
+            width="20"
+            height="16"
+            rx="5"
+            fill="currentColor"
+            opacity="0.25"
+          />
+          <rect
+            x="5"
+            y="13"
+            width="6.25"
+            height="3.5"
+            rx="1.75"
+            fill="currentColor"
+            opacity="0.55"
+          />
+          <rect
+            x="12.75"
+            y="13"
+            width="6.25"
+            height="3.5"
+            rx="1.75"
             fill="currentColor"
           />
         </svg>

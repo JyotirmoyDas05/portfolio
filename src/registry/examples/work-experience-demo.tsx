@@ -15,7 +15,7 @@ const WORK_EXPERIENCE: ExperienceItemType[] = [
         employmentType: "Part-time",
         icon: "code",
         description: `- Developed online ordering to streamline purchases.
-- Developer main Website with Next.js as Framework
+- Developed main Website with Next.js as Framework
 - Developed Admin Panel with Strapi as Backend
 - Developed Authentication System with Auth0`,
         skills: [

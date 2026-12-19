@@ -23,9 +23,11 @@ export function useThemeTransition(
 
   return useCallback(
     async (applyTheme: () => void) => {
-      // Fallback for browsers without View Transitions API support
+      // Fallback when View Transitions API is unavailable or document is hidden
       if (
         !document.startViewTransition ||
+        document.hidden ||
+        document.visibilityState !== "visible" ||
         !buttonRef.current ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ) {
@@ -34,7 +36,6 @@ export function useThemeTransition(
       }
 
       // Pause all running animations to prevent jank during transition
-      // This is especially important for pages with continuous animations (marquees, etc.)
       const animatingElements = document.querySelectorAll("*");
       const pausedElements: { element: Element; originalState: string }[] = [];
 
@@ -52,49 +53,53 @@ export function useThemeTransition(
         }
       });
 
-      // Start the view transition
-      const transition = document.startViewTransition(() => {
-        flushSync(() => {
-          applyTheme();
+      const resumeAnimations = () => {
+        pausedElements.forEach(({ element, originalState }) => {
+          (element as HTMLElement).style.animationPlayState =
+            originalState || "";
         });
-      });
+      };
 
-      // Wait for the transition to be ready
-      await transition.ready;
+      try {
+        const transition = document.startViewTransition(() => {
+          flushSync(() => {
+            applyTheme();
+          });
+        });
 
-      // Calculate the circle origin from the button's center
-      const { top, left, width, height } =
-        buttonRef.current.getBoundingClientRect();
-      const x = left + width / 2;
-      const y = top + height / 2;
+        await transition.ready;
 
-      // Calculate the maximum radius needed to cover the entire viewport
-      const maxRadius = Math.hypot(
-        Math.max(left, window.innerWidth - left),
-        Math.max(top, window.innerHeight - top)
-      );
+        if (buttonRef.current && !document.hidden) {
+          const { top, left, width, height } =
+            buttonRef.current.getBoundingClientRect();
+          const x = left + width / 2;
+          const y = top + height / 2;
+          const maxRadius = Math.hypot(
+            Math.max(left, window.innerWidth - left),
+            Math.max(top, window.innerHeight - top)
+          );
 
-      // Animate the new view with a circular reveal
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${maxRadius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration,
-          easing: "ease-in-out",
-          pseudoElement: "::view-transition-new(root)",
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${maxRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration,
+              easing: "ease-in-out",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
         }
-      );
 
-      // Wait for the transition to finish, then resume animations
-      await transition.finished;
-
-      pausedElements.forEach(({ element, originalState }) => {
-        (element as HTMLElement).style.animationPlayState = originalState || "";
-      });
+        await transition.finished;
+      } catch {
+        // View transition can abort if document becomes hidden or another transition starts
+      } finally {
+        resumeAnimations();
+      }
     },
     [buttonRef, duration]
   );

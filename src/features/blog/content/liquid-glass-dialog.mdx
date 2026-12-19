@@ -1,0 +1,205 @@
+---
+title: Liquid Glass Dialog
+description: An Apple-inspired liquid glass dialog and alert dialog with live WebGPU/WebGL2 optical refraction and specular highlights.
+image: https://assets.jyotimoydas.in/images/blog-images/Liquid_search_mock.png
+category: components
+icon: liquid-glass-dialog
+createdAt: 2026-12-13
+updatedAt: 2026-12-13
+---
+
+<ComponentPreview
+  className="[&_[data-slot=component-preview]]:min-h-88 [&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-dialog-demo-01"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-dialog-block-01.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @jyotirmoydas/liquid-glass-dialog
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies</Step>
+
+```bash
+npm install @base-ui/react motion lucide-react cn
+```
+
+Uses the `cn` npm package directly (no `clsx`, `tailwind-merge`, or `lib/utils.ts` helper needed).
+
+<Step>Add the prerequisite Liquid Glass packages</Step>
+
+Install `liquid-glass-webgpu` (`webgpu-shaders.ts`, `webgpu-physics.ts`, `webgpu-dom-snapshot.ts`, `webgl2-engine.ts`, `webgpu-engine.ts`, `webgpu-lens.tsx`) and `liquid-glass-button` (`liquid-glass-button.tsx`, `liquid-glass-group.tsx`). We recommend using the shadcn CLI tab above so these are installed and wired automatically.
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource
+  name="liquid-glass-dialog"
+  title="components/liquid-glass-dialog.tsx"
+  showLineNumbers
+/>
+
+<Step>Update the import paths to match your project setup</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  LiquidGlassDialog,
+  LiquidGlassDialogClose,
+  LiquidGlassDialogContent,
+  LiquidGlassDialogDescription,
+  LiquidGlassDialogFooter,
+  LiquidGlassDialogTitle,
+  LiquidGlassDialogTrigger,
+} from "@/components/liquid-glass-dialog";
+```
+
+```tsx
+<LiquidGlassDialog>
+  <LiquidGlassDialogTrigger>Rename</LiquidGlassDialogTrigger>
+  <LiquidGlassDialogContent>
+    <LiquidGlassDialogTitle>Rename Board</LiquidGlassDialogTitle>
+    <LiquidGlassDialogDescription>
+      Everyone on the team will see the new name.
+    </LiquidGlassDialogDescription>
+    <LiquidGlassDialogFooter>
+      <LiquidGlassDialogClose>Cancel</LiquidGlassDialogClose>
+      <LiquidGlassDialogClose variant="solid" onClick={save}>
+        Save
+      </LiquidGlassDialogClose>
+    </LiquidGlassDialogFooter>
+  </LiquidGlassDialogContent>
+</LiquidGlassDialog>
+```
+
+## API Reference
+
+### LiquidGlassDialog
+
+| Prop           | Type                                                                        | Default | Description                                                                 |
+| -------------- | --------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------- |
+| `open`         | `boolean`                                                                   |         | Controlled open state.                                                      |
+| `defaultOpen`  | `boolean`                                                                   | `false` | Initial open state in uncontrolled mode.                                    |
+| `onOpenChange` | `(open: boolean, details: { reason: string; returnValue: string }) => void` |         | Called when the dialog opens or closes.                                     |
+| `alert`        | `boolean`                                                                   | `false` | Switches to `alertdialog` mode (narrower pane, ignores outside clicks).     |
+| `modal`        | `boolean \| 'trap-focus'`                                                   | `true`  | Focus trap and scroll-lock mode.                                            |
+| `controller`   | `DialogController`                                                          |         | Imperative controller from `createDialogController()` or `createConfirm()`. |
+| `dismissible`  | `boolean`                                                                   | `true`  | Whether Escape and outside presses close the dialog.                        |
+
+### LiquidGlassDialogTrigger
+
+Renders a `LiquidGlassButton` trigger by default, or merges onto a child element with `asChild`. Also accepts `LiquidGlassButton` styling props (`material`, `size`, `icon`, `iconPosition`, `tint`, `pull`, `tempo`, `blur`, `specularOpacity`, `specularSaturation`, `refractionLevel`).
+
+| Prop        | Type      | Default | Description                                             |
+| ----------- | --------- | ------- | ------------------------------------------------------- |
+| `asChild`   | `boolean` | `false` | Renders trigger behavior onto the single child element. |
+| `disabled`  | `boolean` | `false` | Disables opening the dialog.                            |
+| `className` | `string`  |         | Additional CSS classes applied to the trigger button.   |
+
+### LiquidGlassDialogContent
+
+Renders the glass pane using WebGPU/WebGL2 `LiquidGlassLens` optical refraction, with an automatic translucent CSS `backdrop-blur-xl` fallback when GPU rendering is unavailable.
+
+| Prop                 | Type                                         | Default | Description                                                                      |
+| -------------------- | -------------------------------------------- | ------- | -------------------------------------------------------------------------------- |
+| `dim`                | `number`                                     | `0.3`   | Backdrop dim opacity (`0` to `1`).                                               |
+| `inline`             | `boolean`                                    | `false` | Renders inside the nearest parent frame instead of portaling to `document.body`. |
+| `tint`               | `number`                                     | `0.4`   | Translucent surface tint opacity (`0` to `1`).                                   |
+| `blur`               | `number`                                     | `1.5`   | Backdrop blur level for `LiquidGlassLens`.                                       |
+| `specularOpacity`    | `number`                                     | `0.45`  | Opacity of the WebGPU/WebGL2 specular highlight rim.                             |
+| `specularSaturation` | `number`                                     | `6`     | Saturation multiplier on the specular rim.                                       |
+| `refractionLevel`    | `number`                                     | `1.15`  | Scale multiplier for bezel displacement refraction.                              |
+| `radius`             | `number`                                     | `38`    | Corner radius in pixels (`rounded-[38px]`).                                      |
+| `initialFocus`       | `DialogPrimitive.Popup["initialFocus"]`      |         | Element or resolver to focus when the dialog opens.                              |
+| `finalFocus`         | `DialogPrimitive.Popup["finalFocus"]`        |         | Element or resolver to restore focus to when the dialog closes.                  |
+| `onKeyDown`          | `React.KeyboardEventHandler<HTMLDivElement>` |         | Keydown handler fired after the built-in `Cmd+.` Escape shortcut.                |
+| `className`          | `string`                                     |         | Additional CSS classes applied to the dialog pane.                               |
+
+### LiquidGlassDialogIcon
+
+Optional decorative circular icon container (`48px`) rendered above the title. Accepts standard `div` props and `className`.
+
+### LiquidGlassDialogTitle
+
+Accessible dialog title bound to Base UI `Title`. Accepts Base UI title props and `className`.
+
+### LiquidGlassDialogDescription
+
+Accessible dialog description bound to Base UI `Description`. Accepts Base UI description props and `className`.
+
+### LiquidGlassDialogFooter
+
+Action button row. Automatically stacks vertically when more than two actions are rendered.
+
+| Prop        | Type      | Default               | Description                                               |
+| ----------- | --------- | --------------------- | --------------------------------------------------------- |
+| `stack`     | `boolean` | `children.length > 2` | Forces vertical stacked layout (`true`) or row (`false`). |
+| `className` | `string`  |                       | Additional CSS classes applied to the footer.             |
+
+### LiquidGlassDialogClose
+
+| Prop      | Type                                  | Default   | Description                                                                   |
+| --------- | ------------------------------------- | --------- | ----------------------------------------------------------------------------- |
+| `variant` | `'quiet' \| 'solid' \| 'destructive'` | `'quiet'` | Visual style (`quiet` soft pill, `solid` system blue, `destructive` red ink). |
+| `value`   | `string`                              |           | Reported as `returnValue` in `onOpenChange` / controller promises.            |
+| `action`  | `() => unknown`                       |           | Async action that keeps the dialog open and button pending until settled.     |
+
+## Examples
+
+### Alert Confirmation
+
+Using `alert` with `createConfirm()` to await a confirmation prompt from code.
+
+<ComponentPreview
+  className="mt-4 [&_[data-slot=component-preview]]:min-h-88 [&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-dialog-demo-02"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-dialog-block-02.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+### Stacked Actions
+
+Three actions automatically stack with the primary action at top and Cancel at bottom.
+
+<ComponentPreview
+  className="mt-4 [&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-dialog-demo-03"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-dialog-block-03.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+### Inline Frame
+
+Use `inline` with `modal="trap-focus"` to contain the dialog and refract vivid backdrop tiles inside a positioned frame.
+
+<ComponentPreview
+  className="mt-4 [&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-dialog-demo-04"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-dialog-block-04.json"
+  codeCollapsible
+  remountOnThemeChange
+/>

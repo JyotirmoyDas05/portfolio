@@ -36,23 +36,14 @@ npx shadcn add @jyotirmoydas/shimmering-text
 <Step>Install the following dependencies</Step>
 
 ```bash
-npm install motion clsx tailwind-merge
+npm install motion cn
 ```
-
-<Step>Add a cn helper</Step>
-
-<ComponentSource
-  src="src/lib/utils.ts"
-  title="lib/utils.ts"
-  showLineNumbers
-  collapsible={false}
-/>
 
 <Step>Copy and paste the following code into your project</Step>
 
 <ComponentSource
   name="shimmering-text"
-  title="components/jyotirmoydas/shimmering-text.tsx"
+  title="components/shimmering-text.tsx"
   showLineNumbers
 />
 
@@ -67,12 +58,24 @@ npm install motion clsx tailwind-merge
 ## Usage
 
 ```tsx
-import { ShimmeringText } from "@/components/jyotirmoydas/shimmering-text";
+import { ShimmeringText } from "@/components/shimmering-text";
 ```
 
 ```tsx
 <ShimmeringText text="slide to unlock" />
 ```
+
+## API Reference
+
+### ShimmeringText
+
+| Prop        | Type      | Default | Description                               |
+| ----------- | --------- | ------- | ----------------------------------------- |
+| `text`      | `string`  | -       | Text content to animate with the shimmer. |
+| `duration`  | `number`  | `1`     | Animation duration in seconds.            |
+| `isStopped` | `boolean` | `false` | Stops the shimmer animation when `true`.  |
+
+Also accepts all `Omit<HTMLMotionProps<"span">, "children">` props.
 
 ## Examples
 

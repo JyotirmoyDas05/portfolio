@@ -15,6 +15,15 @@ export const Index: Record<string, any> = {
       path: "src/registry/liquid-glass-lib/refraction-filter.tsx",
       type: "registry:component",
     },{
+      path: "src/registry/liquid-glass-lib/cluster-context.ts",
+      type: "registry:lib",
+    },{
+      path: "src/registry/liquid-glass-lib/cluster-sdf.ts",
+      type: "registry:lib",
+    },{
+      path: "src/registry/liquid-glass-lib/cluster-map.ts",
+      type: "registry:lib",
+    },{
       path: "src/registry/src/lib/displacementMap.ts",
       type: "registry:lib",
     },{
@@ -23,6 +32,30 @@ export const Index: Record<string, any> = {
     },{
       path: "src/registry/src/lib/surfaceEquations.ts",
       type: "registry:lib",
+    }],
+  },
+  "liquid-glass-webgpu": {
+    name: "liquid-glass-webgpu",
+    description: "Pure TypeScript WebGPU + WebGL2 shader runtime, spring physics, reusable GPU lens, and DOM backdrop snapshot helper ported from rust-glass.",
+    type: "registry:lib",
+    files: [{
+      path: "src/registry/liquid-glass-webgpu/webgpu-shaders.ts",
+      type: "registry:lib",
+    },{
+      path: "src/registry/liquid-glass-webgpu/webgpu-physics.ts",
+      type: "registry:lib",
+    },{
+      path: "src/registry/liquid-glass-webgpu/webgpu-dom-snapshot.ts",
+      type: "registry:lib",
+    },{
+      path: "src/registry/liquid-glass-webgpu/webgl2-engine.ts",
+      type: "registry:lib",
+    },{
+      path: "src/registry/liquid-glass-webgpu/webgpu-engine.ts",
+      type: "registry:lib",
+    },{
+      path: "src/registry/liquid-glass-webgpu/webgpu-lens.tsx",
+      type: "registry:component",
     }],
   },
   "use-controllable-state": {
@@ -64,18 +97,9 @@ export const Index: Record<string, any> = {
       type: "registry:component",
     }],
   },
-  "flip-sentences": {
-    name: "flip-sentences",
-    description: "Cycles through a list of sentences with a smooth flip transition built with Motion.",
-    type: "registry:component",
-    files: [{
-      path: "src/registry/flip-sentences/flip-sentences.tsx",
-      type: "registry:component",
-    }],
-  },
   "apple-hello-effect": {
     name: "apple-hello-effect",
-    description: "Create a Xin chào and Hello writing effect inspired by Apple using Motion for React.",
+    description: "Create a multilingual Hello writing effect inspired by Apple using Motion for React.",
     type: "registry:component",
     files: [{
       path: "src/registry/apple-hello-effect/apple-hello-effect.tsx",
@@ -102,16 +126,25 @@ export const Index: Record<string, any> = {
   },
   "slide-to-unlock": {
     name: "slide-to-unlock",
-    description: "An iOS 26-inspired liquid glass slide-to-unlock switch with refraction effects.",
+    description: "A WebGPU/WebGL2 liquid glass slide-to-confirm track whose glass thumb refracts the track and fill as you slide.",
     type: "registry:component",
     files: [{
       path: "src/registry/slide-to-unlock/slide-to-unlock.tsx",
       type: "registry:component",
     }],
   },
+  "liquid-glass-switch": {
+    name: "liquid-glass-switch",
+    description: "An iOS 26-inspired liquid glass switch with WebGPU/WebGL2 optical refraction and smooth cursor rim lighting.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/liquid-glass-switch/liquid-glass-switch.tsx",
+      type: "registry:component",
+    }],
+  },
   "liquid-glass-slider": {
     name: "liquid-glass-slider",
-    description: "An iOS 26-inspired liquid glass slider with draggable thumb and SVG refraction effects.",
+    description: "An iOS 26-inspired liquid glass slider with draggable thumb, size variants, and WebGPU/WebGL2 optical refraction.",
     type: "registry:component",
     files: [{
       path: "src/registry/liquid-glass-slider/liquid-glass-slider.tsx",
@@ -120,10 +153,37 @@ export const Index: Record<string, any> = {
   },
   "liquid-glass-searchbox": {
     name: "liquid-glass-searchbox",
-    description: "An iOS 26-inspired liquid glass searchbox with focus animations and SVG refraction effects.",
+    description: "An iOS 26-inspired liquid glass searchbox with focus animations and WebGPU/WebGL2 optical refraction.",
     type: "registry:component",
     files: [{
       path: "src/registry/liquid-glass-searchbox/liquid-glass-searchbox.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-button": {
+    name: "liquid-glass-button",
+    description: "A bouncy liquid glass button with WebGPU/WebGL2 shader refraction, rubber-band gel pull physics, proximity melting, and automatic CSS fallback.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/liquid-glass-button/liquid-glass-button.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-group": {
+    name: "liquid-glass-group",
+    description: "Decoupled SDF liquid melt and unified WebGPU/SVG bezel refraction container for neighbouring Liquid Glass buttons.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/liquid-glass-group/liquid-glass-group.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-dialog": {
+    name: "liquid-glass-dialog",
+    description: "An Apple-inspired liquid glass dialog and alert dialog built on Base UI with WebGPU/WebGL2 optical refraction.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/liquid-glass-dialog/liquid-glass-dialog.tsx",
       type: "registry:component",
     }],
   },
@@ -210,7 +270,7 @@ export const Index: Record<string, any> = {
   },
   "slide-to-unlock-block-01": {
     name: "slide-to-unlock-block-01",
-    description: "The default slide-to-unlock switch.",
+    description: "A bare WebGPU/WebGL2 liquid glass slide-to-unlock track with interactive lock animation and rim mirroring.",
     type: "registry:block",
     files: [{
       path: "src/registry/examples/slide-to-unlock-demo-01.tsx",
@@ -219,7 +279,7 @@ export const Index: Record<string, any> = {
   },
   "slide-to-unlock-block-02": {
     name: "slide-to-unlock-block-02",
-    description: "A slide-to-unlock switch with custom thumb, track and toast colors.",
+    description: "A slide-to-unlock track with async pending and success states.",
     type: "registry:block",
     files: [{
       path: "src/registry/examples/slide-to-unlock-demo-02.tsx",
@@ -228,7 +288,7 @@ export const Index: Record<string, any> = {
   },
   "slide-to-unlock-block-03": {
     name: "slide-to-unlock-block-03",
-    description: "A slide-to-unlock switch with tuned glass refraction settings.",
+    description: "A slide-to-confirm track with custom fill colors and large size.",
     type: "registry:block",
     files: [{
       path: "src/registry/examples/slide-to-unlock-demo-03.tsx",
@@ -237,10 +297,46 @@ export const Index: Record<string, any> = {
   },
   "slide-to-unlock-block-04": {
     name: "slide-to-unlock-block-04",
-    description: "A disabled slide-to-unlock switch.",
+    description: "A disabled slide-to-unlock track.",
     type: "registry:block",
     files: [{
       path: "src/registry/examples/slide-to-unlock-demo-04.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-switch-block-01": {
+    name: "liquid-glass-switch-block-01",
+    description: "The default liquid glass switch.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-switch-demo-01.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-switch-block-02": {
+    name: "liquid-glass-switch-block-02",
+    description: "A liquid glass switch with custom thumb, track and toast colors.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-switch-demo-02.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-switch-block-03": {
+    name: "liquid-glass-switch-block-03",
+    description: "A liquid glass switch with tuned glass refraction settings.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-switch-demo-03.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-switch-block-04": {
+    name: "liquid-glass-switch-block-04",
+    description: "A disabled liquid glass switch.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-switch-demo-04.tsx",
       type: "registry:component",
     }],
   },
@@ -282,10 +378,100 @@ export const Index: Record<string, any> = {
   },
   "liquid-glass-searchbox-block-02": {
     name: "liquid-glass-searchbox-block-02",
-    description: "A liquid glass searchbox with a custom width and placeholder.",
+    description: "A liquid glass searchbox with custom dimensions, placeholder, and optical refraction settings.",
     type: "registry:block",
     files: [{
       path: "src/registry/examples/liquid-glass-searchbox-demo-02.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-button-block-01": {
+    name: "liquid-glass-button-block-01",
+    description: "A clear liquid glass button with live WebGPU/WebGL2 refraction over a subtle grid.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-button-demo-01.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-button-block-02": {
+    name: "liquid-glass-button-block-02",
+    description: "Clear and tinted liquid glass buttons across sizes and colors.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-button-demo-02.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-button-block-03": {
+    name: "liquid-glass-button-block-03",
+    description: "Interactive hold-and-drag gel pull physics and proximity melting on liquid glass buttons.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-button-demo-03.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-button-block-04": {
+    name: "liquid-glass-button-block-04",
+    description: "Props showcase comparing material, tint, size, icon, and pull options.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-button-demo-04.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-button-block-05": {
+    name: "liquid-glass-button-block-05",
+    description: "Interactive proximity melt demo showing decoupled SDF shape merging and concave neck refraction.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-button-demo-05.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-button-block-06": {
+    name: "liquid-glass-button-block-06",
+    description: "Liquid glass split button that parts into colorful translucent drops and fuses smoothly back together.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-button-demo-06.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-dialog-block-01": {
+    name: "liquid-glass-dialog-block-01",
+    description: "A liquid glass rename dialog with form submission and WebGPU/WebGL2 optical refraction.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-dialog-demo-01.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-dialog-block-02": {
+    name: "liquid-glass-dialog-block-02",
+    description: "An alert confirmation dialog with an icon and suppression checkbox.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-dialog-demo-02.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-dialog-block-03": {
+    name: "liquid-glass-dialog-block-03",
+    description: "A stacked three-action alert dialog controlled imperatively.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-dialog-demo-03.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-dialog-block-04": {
+    name: "liquid-glass-dialog-block-04",
+    description: "An inline liquid glass dialog over colorful tiles inside a frame.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-dialog-demo-04.tsx",
       type: "registry:component",
     }],
   },
@@ -425,6 +611,46 @@ export const Index: Record<string, any> = {
     }],
     component: React.lazy(() => import("@/registry/examples/slide-to-unlock-demo-04.tsx")),
   },
+  "liquid-glass-switch-demo-01": {
+    name: "liquid-glass-switch-demo-01",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-switch-demo-01.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-switch-demo-01.tsx")),
+  },
+  "liquid-glass-switch-demo-02": {
+    name: "liquid-glass-switch-demo-02",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-switch-demo-02.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-switch-demo-02.tsx")),
+  },
+  "liquid-glass-switch-demo-03": {
+    name: "liquid-glass-switch-demo-03",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-switch-demo-03.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-switch-demo-03.tsx")),
+  },
+  "liquid-glass-switch-demo-04": {
+    name: "liquid-glass-switch-demo-04",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-switch-demo-04.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-switch-demo-04.tsx")),
+  },
   "liquid-glass-slider-demo-01": {
     name: "liquid-glass-slider-demo-01",
     description: "",
@@ -474,6 +700,106 @@ export const Index: Record<string, any> = {
       type: "registry:example",
     }],
     component: React.lazy(() => import("@/registry/examples/liquid-glass-searchbox-demo-02.tsx")),
+  },
+  "liquid-glass-button-demo-01": {
+    name: "liquid-glass-button-demo-01",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-button-demo-01.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-button-demo-01.tsx")),
+  },
+  "liquid-glass-button-demo-02": {
+    name: "liquid-glass-button-demo-02",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-button-demo-02.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-button-demo-02.tsx")),
+  },
+  "liquid-glass-button-demo-03": {
+    name: "liquid-glass-button-demo-03",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-button-demo-03.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-button-demo-03.tsx")),
+  },
+  "liquid-glass-button-demo-04": {
+    name: "liquid-glass-button-demo-04",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-button-demo-04.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-button-demo-04.tsx")),
+  },
+  "liquid-glass-button-demo-05": {
+    name: "liquid-glass-button-demo-05",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-button-demo-05.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-button-demo-05.tsx")),
+  },
+  "liquid-glass-button-demo-06": {
+    name: "liquid-glass-button-demo-06",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-button-demo-06.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-button-demo-06.tsx")),
+  },
+  "liquid-glass-dialog-demo-01": {
+    name: "liquid-glass-dialog-demo-01",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-dialog-demo-01.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-dialog-demo-01.tsx")),
+  },
+  "liquid-glass-dialog-demo-02": {
+    name: "liquid-glass-dialog-demo-02",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-dialog-demo-02.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-dialog-demo-02.tsx")),
+  },
+  "liquid-glass-dialog-demo-03": {
+    name: "liquid-glass-dialog-demo-03",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-dialog-demo-03.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-dialog-demo-03.tsx")),
+  },
+  "liquid-glass-dialog-demo-04": {
+    name: "liquid-glass-dialog-demo-04",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-dialog-demo-04.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-dialog-demo-04.tsx")),
   },
   "command-box-demo-01": {
     name: "command-box-demo-01",

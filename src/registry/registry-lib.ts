@@ -15,6 +15,18 @@ export const lib: Registry["items"] = [
         type: "registry:component",
       },
       {
+        path: "liquid-glass-lib/cluster-context.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "liquid-glass-lib/cluster-sdf.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "liquid-glass-lib/cluster-map.ts",
+        type: "registry:lib",
+      },
+      {
         path: "src/lib/displacementMap.ts",
         type: "registry:lib",
       },
@@ -25,6 +37,40 @@ export const lib: Registry["items"] = [
       {
         path: "src/lib/surfaceEquations.ts",
         type: "registry:lib",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-webgpu",
+    type: "registry:lib",
+    title: "Liquid Glass GPU Runtime",
+    description:
+      "Pure TypeScript WebGPU + WebGL2 shader runtime, spring physics, reusable GPU lens, and DOM backdrop snapshot helper ported from rust-glass.",
+    author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+    files: [
+      {
+        path: "liquid-glass-webgpu/webgpu-shaders.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "liquid-glass-webgpu/webgpu-physics.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "liquid-glass-webgpu/webgpu-dom-snapshot.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "liquid-glass-webgpu/webgl2-engine.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "liquid-glass-webgpu/webgpu-engine.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "liquid-glass-webgpu/webgpu-lens.tsx",
+        type: "registry:component",
       },
     ],
   },

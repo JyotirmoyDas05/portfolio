@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-glass-button-block-02",
+  "title": "Liquid Glass Button Block 02",
+  "description": "Clear and tinted liquid glass buttons across sizes and colors.",
+  "registryDependencies": ["https://jyotimoydas.in/r/liquid-glass-button.json"],
+  "files": [
+    {
+      "path": "src/registry/examples/liquid-glass-button-demo-02.tsx",
+      "content": "\"use client\";\n\nimport { LiquidGlassButton } from \"@/registry/liquid-glass-button/liquid-glass-button\";\nimport { LiquidGlassGroup } from \"@/registry/liquid-glass-group/liquid-glass-group\";\n\nexport default function LiquidGlassButtonDemo02() {\n  return (\n    <div className=\"flex flex-col items-center gap-6 px-6 py-8\">\n      <LiquidGlassGroup className=\"flex flex-wrap items-center justify-center gap-2.5\">\n        <LiquidGlassButton material=\"clear\">Continue</LiquidGlassButton>\n        <LiquidGlassButton material=\"tinted\" className=\"bg-sky-500 text-white\">\n          Publish\n        </LiquidGlassButton>\n        <LiquidGlassButton material=\"tinted\" className=\"bg-red-500 text-white\">\n          Delete\n        </LiquidGlassButton>\n        <LiquidGlassButton material=\"tinted\" className=\"bg-zinc-500 text-white\">\n          Cancel\n        </LiquidGlassButton>\n      </LiquidGlassGroup>\n\n      <LiquidGlassGroup className=\"flex flex-wrap items-center justify-center gap-2.5\">\n        <LiquidGlassButton\n          material=\"tinted\"\n          size=\"sm\"\n          className=\"bg-emerald-500 text-white\"\n        >\n          Small\n        </LiquidGlassButton>\n        <LiquidGlassButton\n          material=\"tinted\"\n          size=\"md\"\n          className=\"bg-emerald-500 text-white\"\n        >\n          Medium\n        </LiquidGlassButton>\n        <LiquidGlassButton\n          material=\"tinted\"\n          size=\"lg\"\n          className=\"bg-emerald-500 text-white\"\n        >\n          Large\n        </LiquidGlassButton>\n        <LiquidGlassButton\n          material=\"tinted\"\n          size=\"xl\"\n          className=\"bg-emerald-500 text-white\"\n        >\n          Extra large\n        </LiquidGlassButton>\n      </LiquidGlassGroup>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

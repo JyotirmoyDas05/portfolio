@@ -1,0 +1,204 @@
+---
+title: Liquid Glass Button
+description: A bouncy liquid glass pill button with WebGPU/WebGL2 shader refraction, gel pull spring physics, and proximity melting.
+image: https://assets.jyotimoydas.in/images/blog-images/Liquid_search_mock.png
+category: components
+icon: liquid-glass-button
+createdAt: 2026-12-13
+updatedAt: 2026-12-13
+---
+
+<ComponentPreview
+  className="[&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-button-demo-01"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-button-block-01.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @jyotirmoydas/liquid-glass-button
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies</Step>
+
+```bash
+npm install cn motion lucide-react
+```
+
+Uses the `cn` npm package directly (no `clsx`, `tailwind-merge`, or `lib/utils.ts` helper needed).
+
+<Step>
+  Add the Liquid Glass WebGPU runtime (`liquid-glass-webgpu`) and SVG fallback
+  utilities (`liquid-glass-lib`)
+</Step>
+
+We recommend using the shadcn CLI tab above so all helper files (`webgpu-shaders.ts`, `webgpu-physics.ts`, `webgpu-dom-snapshot.ts`, `webgl2-engine.ts`, `webgpu-engine.ts`, `webgpu-lens.tsx`, `refraction-filter.tsx`, `cluster-context.ts`, `cluster-sdf.ts`, `cluster-map.ts`) and `LiquidGlassGroup` are installed and wired automatically.
+
+<Step>Copy and paste the button component into your project</Step>
+
+<ComponentSource
+  name="liquid-glass-button"
+  title="components/liquid-glass-button.tsx"
+  showLineNumbers
+/>
+
+<Step>Copy and paste the group container for proximity melting</Step>
+
+<ComponentSource
+  name="liquid-glass-group"
+  title="components/liquid-glass-group.tsx"
+  showLineNumbers
+/>
+
+<Step>Update the import paths to match your project setup</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PlayIcon } from "lucide-react";
+
+import { LiquidGlassButton } from "@/components/liquid-glass-button";
+import { LiquidGlassGroup } from "@/components/liquid-glass-group";
+```
+
+```tsx
+<LiquidGlassButton icon={<PlayIcon className="size-4" />} iconPosition="start">
+  Play
+</LiquidGlassButton>
+
+<LiquidGlassButton material="tinted" className="bg-sky-500 text-white">
+  Save
+</LiquidGlassButton>
+```
+
+## Examples
+
+### Clear & Tinted
+
+Switch between translucent refracting `clear` glass and tinted glass using any background color class.
+
+<ComponentPreview
+  className="[&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-button-demo-02"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-button-block-02.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+### Gel Pull Physics
+
+Press, hold, and drag any button inside a `LiquidGlassGroup` to stretch it along the pull with volume-preserving spring physics — dragging it close to a neighbour melts both glass bodies into one continuous meniscus.
+
+<ComponentPreview
+  className="[&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-button-demo-03"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-button-block-03.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+### Proximity Melt
+
+`LiquidGlassGroup` renders smooth-min (`smin`) SDF shape merging with optical edge dispersion, specular rim highlights, and automatic SVG/DOM fallback when WebGPU is unavailable.
+
+<ComponentPreview
+  className="[&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-button-demo-05"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-button-block-05.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+### Split Button Melt
+
+Press `+` to watch staggered spring-driven action drops emerge, stretch into one undulating glass bridge via `fuse`, separate cleanly, and fuse back together when closed.
+
+<ComponentPreview
+  className="[&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-button-demo-06"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-button-block-06.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+### Props Overview
+
+Compare `material`, `tint` (`0` to `1`), `size` (`sm` to `xl`), `icon`, and `pull` side by side.
+
+<ComponentPreview
+  className="[&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-button-demo-04"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-button-block-04.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+## API Reference
+
+### LiquidGlassButton
+
+| Prop                 | Type                                                | Default     | Description                                                                                                                                       |
+| -------------------- | --------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `material`           | `'clear' \| 'tinted'`                               | `'clear'`   | Clear refracts the backdrop behind the pill; tinted mixes with the background color.                                                              |
+| `size`               | `'sm' \| 'md' \| 'lg' \| 'xl'`                      | `'md'`      | Pill height (`32`, `40`, `48`, or `64` px) and matching font/icon scale.                                                                          |
+| `icon`               | `ReactNode`                                         |             | Optional icon element rendered alongside the button label.                                                                                        |
+| `iconPosition`       | `'start' \| 'end'`                                  | `'end'`     | Which side of the label the icon appears on.                                                                                                      |
+| `tint`               | `number`                                            | `0.35`      | Backdrop tint opacity (`0` to `1`).                                                                                                               |
+| `pull`               | `boolean`                                           | `true`      | Enables hold-and-drag rubber-band gel pull and spring release.                                                                                    |
+| `melt`               | `boolean`                                           | `true`      | Allows this button to melt into neighbouring buttons inside a `LiquidGlassGroup` (`false` opts out).                                              |
+| `tempo`              | `'default' \| 'quick'`                              | `'default'` | Controls timing for label and icon blur swap transitions (~400ms vs ~250ms).                                                                      |
+| `clusterKey`         | `string`                                            |             | Optional sub-cluster key for grouping subsets inside a `LiquidGlassGroup`.                                                                        |
+| `asChild`            | `boolean`                                           | `false`     | Merges the glass pill behavior and visuals onto the single child element.                                                                         |
+| `blur`               | `number`                                            | `0.35`      | Glass backdrop blur amount (`0` for crystal-clear).                                                                                               |
+| `specularOpacity`    | `number`                                            | `0.55`      | Specular highlight opacity along the glass rim.                                                                                                   |
+| `specularSaturation` | `number`                                            | `6`         | Specular saturation multiplier.                                                                                                                   |
+| `refractionLevel`    | `number`                                            | `1`         | Displacement map refraction scale ratio.                                                                                                          |
+| `renderer`           | `'auto' \| 'webgpu' \| 'svg'`                       | `'auto'`    | Uses WebGPU shaders when available (`'auto'`), or forces compositor-native SVG/CSS (`'svg'`).                                                     |
+| `liveBackdrop`       | `boolean`                                           | `false`     | Continuously re-snapshots animated CSS/video backdrops behind the button in WebGPU mode (playing `<video>` and `<canvas>` elements auto-refresh). |
+| `onClick`            | `(event: React.MouseEvent<HTMLElement>) => unknown` |             | Optional click handler. Returning a Promise triggers a `pending` / `aria-busy` state until it settles.                                            |
+
+### LiquidGlassSwap
+
+Animates changing labels character-by-character from blur and changing icons with a vertical blur rise. Respects `prefers-reduced-motion` and adapts timing to the parent button's `tempo`.
+
+| Prop       | Type        | Default | Description                          |
+| ---------- | ----------- | ------- | ------------------------------------ |
+| `children` | `ReactNode` |         | Label text, number, or icon to swap. |
+
+### LiquidGlassGroup
+
+| Prop                 | Type                          | Default                    | Description                                                                                                              |
+| -------------------- | ----------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `melt`               | `boolean`                     | `true`                     | Enables proximity melting between neighbouring buttons (`false` disables melting while keeping shared WebGPU rendering). |
+| `softness`           | `number`                      | `clamp(0.18 * minH, 6, 9)` | Edge-to-edge proximity distance (px) where neighbouring pills start melting.                                             |
+| `fuse`               | `number \| FuseSubscribable`  |                            | Direct smooth-min bridge radius (px) overriding proximity fallback.                                                      |
+| `mapHz`              | `number`                      | `40`                       | Maximum displacement map rebuild rate (Hz) while dragging (`2x` when idle).                                              |
+| `refraction`         | `boolean`                     | `true`                     | Enables SVG displacement lensing in Chromium alongside vector shape/rim melt.                                            |
+| `chromatic`          | `boolean`                     | `true`                     | Enables R/GB optical dispersion along melted bezel rims.                                                                 |
+| `blur`               | `number`                      | `0.35`                     | Backdrop blur `stdDeviation` inside merged clusters.                                                                     |
+| `specularOpacity`    | `number`                      | `0.55`                     | Specular highlight opacity along merged contours.                                                                        |
+| `specularSaturation` | `number`                      | `6`                        | Specular rim saturation multiplier inside merged contours.                                                               |
+| `refractionLevel`    | `number`                      | `1`                        | Refraction displacement scale multiplier across merged contours.                                                         |
+| `renderer`           | `'auto' \| 'webgpu' \| 'svg'` | `'auto'`                   | Uses WebGPU shaders when available (`'auto'`), or forces compositor-native SVG/CSS (`'svg'`).                            |
+| `liveBackdrop`       | `boolean`                     | `false`                    | Continuously re-snapshots animated CSS/video backdrops behind the group in WebGPU mode.                                  |

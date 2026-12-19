@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T05:31:18.123Z",
+  "generatedAt": "2026-12-19T07:14:17.792Z",
   "entries": {
     "src/features/blog/content/apple-hello-effect.mdx": {
       "isRecentlyCreated": false,
@@ -31,6 +31,18 @@
       "createdDate": "2025-12-30T14:17:33.000Z",
       "modifiedDate": "2025-12-31T13:02:54.000Z"
     },
+    "src/features/blog/content/liquid-glass-button.mdx": {
+      "isRecentlyCreated": false,
+      "isRecentlyUpdated": false,
+      "createdDate": null,
+      "modifiedDate": null
+    },
+    "src/features/blog/content/liquid-glass-dialog.mdx": {
+      "isRecentlyCreated": false,
+      "isRecentlyUpdated": false,
+      "createdDate": null,
+      "modifiedDate": null
+    },
     "src/features/blog/content/liquid-glass-searchbox.mdx": {
       "isRecentlyCreated": false,
       "isRecentlyUpdated": false,
@@ -42,6 +54,12 @@
       "isRecentlyUpdated": false,
       "createdDate": "2025-12-26T07:20:11.000Z",
       "modifiedDate": "2025-12-29T09:47:51.000Z"
+    },
+    "src/features/blog/content/liquid-glass-switch.mdx": {
+      "isRecentlyCreated": false,
+      "isRecentlyUpdated": false,
+      "createdDate": null,
+      "modifiedDate": null
     },
     "src/features/blog/content/scroll-fade-effect.mdx": {
       "isRecentlyCreated": false,

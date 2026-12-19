@@ -23,7 +23,7 @@ updatedAt: 2025-12-29
 <TabsContent value="cli">
 
 ```bash
-npx shadcn add @jyotirmoydas/theme-switcher
+npx shadcn@latest add @jyotirmoydas/theme-switcher
 ```
 
 </TabsContent>
@@ -35,23 +35,28 @@ npx shadcn add @jyotirmoydas/theme-switcher
 <Step>Install the following dependencies</Step>
 
 ```bash
-npm install next-themes lucide-react motion clsx tailwind-merge
+npm install next-themes lucide-react motion cn
 ```
 
-<Step>Add a cn helper</Step>
+<Step>Add the required hooks</Step>
 
 <ComponentSource
-  src="src/lib/utils.ts"
-  title="lib/utils.ts"
+  src="src/hooks/use-sound.ts"
+  title="hooks/use-sound.ts"
   showLineNumbers
-  collapsible={false}
+/>
+
+<ComponentSource
+  src="src/hooks/use-theme-transition.ts"
+  title="hooks/use-theme-transition.ts"
+  showLineNumbers
 />
 
 <Step>Copy and paste the following code into your project</Step>
 
 <ComponentSource
   name="theme-switcher"
-  title="components/jyotirmoydas/theme-switcher.tsx"
+  title="components/theme-switcher.tsx"
   showLineNumbers
 />
 
@@ -66,7 +71,7 @@ npm install next-themes lucide-react motion clsx tailwind-merge
 ## Usage
 
 ```tsx
-import { ThemeSwitcher } from "@/components/jyotirmoydas/theme-switcher";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 ```
 
 ```tsx
@@ -88,10 +93,10 @@ import { ThemeSwitcher } from "@/components/jyotirmoydas/theme-switcher";
 
 ## Props
 
-| Prop      | Type                         | Default        | Description                                                  |
-| --------- | ---------------------------- | -------------- | ------------------------------------------------------------ |
-| `variant` | `"toggle"` \| `"tri-toggle"` | `"tri-toggle"` | Style variant: tri-toggle (3 options) or toggle (2 options). |
-| `sound`   | `boolean`                    | `false`        | Enable click sound on theme change for added immersion.      |
+| Prop      | Type                         | Default        | Description                                                                             |
+| --------- | ---------------------------- | -------------- | --------------------------------------------------------------------------------------- |
+| `variant` | `"toggle"` \| `"tri-toggle"` | `"tri-toggle"` | Style variant: tri-toggle (3 options) or toggle (2 options).                            |
+| `sound`   | `boolean`                    | `false`        | Enable click sound on theme change (expects `/audio/ui-sounds/click.wav` in `public/`). |
 
 ## References
 

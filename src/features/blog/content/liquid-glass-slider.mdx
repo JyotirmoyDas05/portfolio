@@ -1,14 +1,12 @@
 ---
 title: Liquid Glass Slider
-description: An iOS 26-inspired liquid glass slider with draggable thumb and SVG refraction effects.
+description: An iOS 26-inspired liquid glass slider with draggable thumb, size variants, and WebGPU/WebGL2 optical refraction.
 image: https://assets.jyotimoydas.in/images/blog-images/Liquid_slider_mock.png
 category: components
 icon: liquid-glass-slider
 createdAt: 2025-12-23
 updatedAt: 2025-12-29
 ---
-
-<BrowserCompatibility />
 
 <ComponentPreview
   name="liquid-glass-slider-demo-01"
@@ -38,23 +36,20 @@ npx shadcn@latest add @jyotirmoydas/liquid-glass-slider
 <Step>Install the following dependencies</Step>
 
 ```bash
-npm install motion clsx tailwind-merge
+npm install motion cn
 ```
 
-<Step>Add a cn helper</Step>
+Uses the `cn` npm package directly (no `clsx`, `tailwind-merge`, or `lib/utils.ts` helper needed).
 
-<ComponentSource
-  src="src/lib/utils.ts"
-  title="lib/utils.ts"
-  showLineNumbers
-  collapsible={false}
-/>
+<Step>Add the Liquid Glass WebGPU runtime (`liquid-glass-webgpu`)</Step>
+
+We recommend using the shadcn CLI tab above so `webgpu-lens.tsx` and the runtime files (`webgpu-shaders.ts`, `webgpu-physics.ts`, `webgpu-dom-snapshot.ts`, `webgl2-engine.ts`, `webgpu-engine.ts`) are installed and wired automatically.
 
 <Step>Copy and paste the following code into your project</Step>
 
 <ComponentSource
   name="liquid-glass-slider"
-  title="components/jyotirmoydas/liquid-glass-slider.tsx"
+  title="components/liquid-glass-slider.tsx"
   showLineNumbers
 />
 
@@ -69,7 +64,7 @@ npm install motion clsx tailwind-merge
 ## Usage
 
 ```tsx
-import { LiquidGlassSlider } from "@/components/jyotirmoydas/liquid-glass-slider";
+import { LiquidGlassSlider } from "@/components/liquid-glass-slider";
 ```
 
 ```tsx
@@ -96,18 +91,19 @@ import { LiquidGlassSlider } from "@/components/jyotirmoydas/liquid-glass-slider
 
 ### Appearance
 
-| Prop         | Type      | Default                    | Description                          |
-| ------------ | --------- | -------------------------- | ------------------------------------ |
-| `className`  | `string`  |                            | Additional CSS classes.              |
-| `width`      | `number`  | `330`                      | Width of the slider track in pixels. |
-| `fillColor`  | `string`  | `"#0377F7"`                | Color of the track fill (progress).  |
-| `trackColor` | `string`  | `"#89898F66"`              | Color of the track background.       |
-| `thumbColor` | `string`  | `"rgba(255, 255, 255, 1)"` | Color of the thumb.                  |
-| `disabled`   | `boolean` | `false`                    | Whether the slider is disabled.      |
+| Prop         | Type                   | Default                    | Description                                        |
+| ------------ | ---------------------- | -------------------------- | -------------------------------------------------- |
+| `className`  | `string`               |                            | Additional CSS classes.                            |
+| `size`       | `'sm' \| 'md' \| 'lg'` | `"md"`                     | Size preset for track height and thumb dimensions. |
+| `width`      | `number`               | `330`                      | Width of the slider track in pixels.               |
+| `fillColor`  | `string`               | `"#0377F7"`                | Color of the track fill (progress).                |
+| `trackColor` | `string`               | `"#89898F66"`              | Color of the track background.                     |
+| `thumbColor` | `string`               | `"rgba(255, 255, 255, 1)"` | Color of the thumb.                                |
+| `disabled`   | `boolean`              | `false`                    | Whether the slider is disabled.                    |
 
 ### Optical Parameters
 
-Fine-tune the liquid glass refraction effect.
+Fine-tune the liquid glass refraction effect. Note that `blur` and `refractionLevel` adapt dynamically between rest and drag states: `blur` applies a minimum floor (`0.25` at rest, `0.08` while dragging), and `refractionLevel` is multiplied by `0.55` at rest and `1.15` while dragging.
 
 | Prop                 | Type     | Default | Description                                       |
 | -------------------- | -------- | ------- | ------------------------------------------------- |
@@ -117,18 +113,6 @@ Fine-tune the liquid glass refraction effect.
 | `refractionLevel`    | `number` | `1`     | Base refraction level (magnification intensity).  |
 
 ## Examples
-
-### Default
-
-Basic slider with default settings.
-
-<ComponentPreview
-  className="mt-4"
-  name="liquid-glass-slider-demo-01"
-  openInV0Url="https://jyotimoydas.in/r/liquid-glass-slider-block-01.json"
-  codeCollapsible
-  remountOnThemeChange
-/>
 
 ### Custom Colors
 

@@ -36,23 +36,20 @@ npx shadcn@latest add @jyotirmoydas/command-box
 <Step>Install the following dependencies</Step>
 
 ```bash
-npm install cmdk radix-ui lucide-react react-hotkeys-hook
+npm install cmdk lucide-react react-hotkeys-hook cn
 ```
 
-<Step>Add a cn helper</Step>
+<Step>Install the required shadcn/ui components</Step>
 
-<ComponentSource
-  src="src/lib/utils.ts"
-  title="lib/utils.ts"
-  showLineNumbers
-  collapsible={false}
-/>
+```bash
+npx shadcn@latest add button command kbd separator
+```
 
 <Step>Copy and paste the following code into your project</Step>
 
 <ComponentSource
   name="command-box"
-  title="components/jyotirmoydas/command-box.tsx"
+  title="components/command-box.tsx"
   showLineNumbers
 />
 
@@ -77,7 +74,7 @@ import {
   CommandBoxList,
   CommandBoxTrigger,
   useCommandBox,
-} from "@/components/jyotirmoydas/command-box";
+} from "@/components/command-box";
 ```
 
 ```tsx

@@ -2,15 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "slide-to-unlock-block-01",
   "title": "Slide to Unlock Block 01",
-  "description": "The default slide-to-unlock switch.",
-  "registryDependencies": [
-    "https://jyotimoydas.in/r/slide-to-unlock.json",
-    "https://jyotimoydas.in/r/use-sound.json"
-  ],
+  "description": "A bare WebGPU/WebGL2 liquid glass slide-to-unlock track with interactive lock animation and rim mirroring.",
+  "registryDependencies": ["https://jyotimoydas.in/r/slide-to-unlock.json"],
   "files": [
     {
       "path": "src/registry/examples/slide-to-unlock-demo-01.tsx",
-      "content": "\"use client\";\n\nimport { SlideToUnlock } from \"@/registry/slide-to-unlock/slide-to-unlock\";\n\nexport default function SlideToUnlockDemo1() {\n  return <SlideToUnlock />;\n}\n",
+      "content": "\"use client\";\n\nimport { SlideToUnlock } from \"@/registry/slide-to-unlock/slide-to-unlock\";\n\nexport default function SlideToUnlockDemo1() {\n  return (\n    <SlideToUnlock\n      className=\"max-w-72\"\n      size=\"xl\"\n      fill={false}\n      mirror\n      fillClassName=\"bg-neutral-900 text-white dark:bg-white dark:text-neutral-900\"\n      successLabel=\"Unlocked\"\n      resetAfter={2600}\n      onConfirm={() => {}}\n    >\n      Slide to unlock\n    </SlideToUnlock>\n  );\n}\n",
       "type": "registry:component"
     }
   ],

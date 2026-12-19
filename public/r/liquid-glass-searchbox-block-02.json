@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "liquid-glass-searchbox-block-02",
   "title": "Liquid Glass Searchbox Block 02",
-  "description": "A liquid glass searchbox with a custom width and placeholder.",
+  "description": "A liquid glass searchbox with custom dimensions, placeholder, and optical refraction settings.",
   "registryDependencies": [
     "https://jyotimoydas.in/r/liquid-glass-searchbox.json"
   ],
