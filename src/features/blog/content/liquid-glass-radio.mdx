@@ -1,0 +1,124 @@
+---
+title: Liquid Glass Radio
+description: A WebGPU/WebGL2 liquid glass radio button and radio group with press swell, bouncy dot overshoot, and arrow-key navigation.
+image: https://assets.jyotimoydas.in/images/blog-images/Liquid_search_mock.png
+category: components
+icon: liquid-glass-radio
+createdAt: 2026-12-20
+updatedAt: 2026-12-20
+---
+
+<ComponentPreview
+  className="[&_[data-slot=component-preview]]:min-h-72 [&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-radio-demo-01"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-radio-block-01.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @jyotirmoydas/liquid-glass-radio
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies</Step>
+
+```bash
+npm install cn
+```
+
+<Step>Add the prerequisite Liquid Glass engine</Step>
+
+Install `liquid-glass-webgpu`. Using the shadcn CLI tab above installs and wires it automatically.
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource
+  name="liquid-glass-radio"
+  title="components/liquid-glass-radio.tsx"
+  showLineNumbers
+/>
+
+<Step>Update the import paths to match your project setup</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { useState } from "react";
+
+import {
+  LiquidGlassRadio,
+  LiquidGlassRadioGroup,
+} from "@/components/liquid-glass-radio";
+```
+
+```tsx
+export function AudioQuality() {
+  const [quality, setQuality] = useState("lossless");
+
+  return (
+    <LiquidGlassRadioGroup value={quality} onValueChange={setQuality}>
+      <LiquidGlassRadio value="standard" label="Standard (256 kbps)" />
+      <LiquidGlassRadio value="lossless" label="Lossless (24-bit)" />
+      <LiquidGlassRadio value="hires" label="Hi-Res Lossless" />
+    </LiquidGlassRadioGroup>
+  );
+}
+```
+
+## API Reference
+
+### LiquidGlassRadioGroup
+
+| Prop            | Type                         | Default      | Description                                   |
+| --------------- | ---------------------------- | ------------ | --------------------------------------------- |
+| `value`         | `string`                     |              | Controlled selected value.                    |
+| `defaultValue`  | `string`                     |              | Initial value in uncontrolled mode.           |
+| `onValueChange` | `(value: string) => void`    |              | Called when the selected radio changes.       |
+| `orientation`   | `'vertical' \| 'horizontal'` | `'vertical'` | Layout direction and arrow-key axis.          |
+| `accentColor`   | `string`                     | `'#007AFF'`  | Shared CSS accent color for selected wells.   |
+| `size`          | `number`                     | `22`         | Shared diameter of the radio wells in px.     |
+| `disabled`      | `boolean`                    | `false`      | Disables all radios in the group.             |
+
+### LiquidGlassRadio
+
+| Prop          | Type              | Default | Description                                        |
+| ------------- | ----------------- | ------- | -------------------------------------------------- |
+| `value`       | `string`          |         | Option value when used inside a group.             |
+| `checked`     | `boolean`         | `false` | Standalone selected state when used outside group. |
+| `onSelect`    | `() => void`      |         | Called when this radio is selected.                |
+| `label`       | `React.ReactNode` |         | Label displayed beside the glass well.             |
+| `accentColor` | `string`          |         | Overrides the group accent color.                  |
+| `size`        | `number`          |         | Overrides the group well diameter in px.           |
+| `disabled`    | `boolean`         | `false` | Disables this radio button.                        |
+
+## Examples
+
+### Horizontal Group & Custom Accent
+
+<ComponentPreview
+  className="mt-4 [&_[data-slot=component-preview]]:min-h-72 [&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-radio-demo-02"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-radio-block-02.json"
+  codeCollapsible
+  remountOnThemeChange
+/>

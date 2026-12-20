@@ -36,7 +36,7 @@ export function SiteHeader() {
       )}
     >
       <div
-        className="entry-frame entry-trace isolate screen-line-before screen-line-after mx-auto flex h-12 items-center justify-between gap-2 border-x border-edge px-2 after:z-1 after:transition-[background-color] sm:gap-4 md:max-w-3xl"
+        className="entry-frame entry-trace isolate screen-line-before screen-line-after mx-auto flex h-12 items-center justify-between gap-2 border-x border-edge px-2 after:z-1 after:transition-[background-color] group-data-[layout=wide]/layout:md:max-w-7xl sm:gap-4 md:max-w-3xl"
         data-header-container
         style={{ "--trace-delay": "0ms" } as React.CSSProperties}
       >

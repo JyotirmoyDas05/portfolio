@@ -601,6 +601,129 @@ export function ComponentIcon({ variant, ...props }: ComponentIconProps) {
         </svg>
       );
 
+    case "liquid-glass-menu":
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
+          <rect
+            x="3"
+            y="3"
+            width="18"
+            height="18"
+            rx="5"
+            fill="currentColor"
+            opacity="0.22"
+          />
+          <rect
+            x="6.5"
+            y="7"
+            width="11"
+            height="2"
+            rx="1"
+            fill="currentColor"
+          />
+          <rect
+            x="6.5"
+            y="11"
+            width="8.5"
+            height="2"
+            rx="1"
+            fill="currentColor"
+            opacity="0.7"
+          />
+          <rect
+            x="6.5"
+            y="15"
+            width="10"
+            height="2"
+            rx="1"
+            fill="currentColor"
+            opacity="0.5"
+          />
+        </svg>
+      );
+
+    case "liquid-glass-combobox":
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
+          <rect
+            x="2"
+            y="6"
+            width="20"
+            height="12"
+            rx="6"
+            fill="currentColor"
+            opacity="0.22"
+          />
+          <rect
+            x="2.75"
+            y="6.75"
+            width="18.5"
+            height="10.5"
+            rx="5.25"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            fill="none"
+          />
+          <path
+            d="M15.5 10.25L17 8.75L18.5 10.25M15.5 13.75L17 15.25L18.5 13.75"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+        </svg>
+      );
+
+    case "liquid-glass-checkbox":
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
+          <rect
+            x="3"
+            y="3"
+            width="18"
+            height="18"
+            rx="5.5"
+            fill="currentColor"
+            opacity="0.22"
+          />
+          <rect
+            x="3.75"
+            y="3.75"
+            width="16.5"
+            height="16.5"
+            rx="4.75"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            fill="none"
+          />
+          <path
+            d="M7.5 12.2L10.6 15.2L16.5 9"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+        </svg>
+      );
+
+    case "liquid-glass-radio":
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
+          <circle cx="12" cy="12" r="9" fill="currentColor" opacity="0.22" />
+          <circle
+            cx="12"
+            cy="12"
+            r="8.25"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            fill="none"
+          />
+          <circle cx="12" cy="12" r="3.75" fill="currentColor" />
+        </svg>
+      );
+
     case "liquid-glass-searchbox":
       return (
         <svg

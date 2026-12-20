@@ -7,7 +7,7 @@
   "files": [
     {
       "path": "src/registry/examples/slide-to-unlock-demo-01.tsx",
-      "content": "\"use client\";\n\nimport { SlideToUnlock } from \"@/registry/slide-to-unlock/slide-to-unlock\";\n\nexport default function SlideToUnlockDemo1() {\n  return (\n    <SlideToUnlock\n      className=\"max-w-72\"\n      size=\"xl\"\n      fill={false}\n      mirror\n      fillClassName=\"bg-neutral-900 text-white dark:bg-white dark:text-neutral-900\"\n      successLabel=\"Unlocked\"\n      resetAfter={2600}\n      onConfirm={() => {}}\n    >\n      Slide to unlock\n    </SlideToUnlock>\n  );\n}\n",
+      "content": "\"use client\";\r\n\r\nimport { SlideToUnlock } from \"@/registry/slide-to-unlock/slide-to-unlock\";\r\n\r\nexport default function SlideToUnlockDemo1() {\r\n  return (\r\n    <SlideToUnlock\r\n      className=\"max-w-72\"\r\n      size=\"xl\"\r\n      fill={false}\r\n      mirror\r\n      fillClassName=\"bg-neutral-900 text-white dark:bg-white dark:text-neutral-900\"\r\n      successLabel=\"Unlocked\"\r\n      resetAfter={2600}\r\n      onConfirm={() => {}}\r\n    >\r\n      Slide to unlock\r\n    </SlideToUnlock>\r\n  );\r\n}\r\n",
       "type": "registry:component"
     }
   ],

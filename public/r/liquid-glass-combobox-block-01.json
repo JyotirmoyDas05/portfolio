@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-glass-combobox-block-01",
+  "title": "Liquid Glass Combobox Block 01",
+  "description": "A size selector liquid glass combo box with morphing popup and checkmark.",
+  "registryDependencies": [
+    "https://jyotimoydas.in/r/liquid-glass-combobox.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/examples/liquid-glass-combobox-demo-01.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\n\nimport { LiquidGlassCombobox } from \"@/registry/liquid-glass-combobox/liquid-glass-combobox\";\n\nconst SIZES = [\"Small\", \"Medium\", \"Large\"] as const;\n\nconst COLS = 17;\nconst ROWS = 9;\n\nconst CELLS = Array.from({ length: COLS * ROWS }, (_, i) => {\n  const col = i % COLS;\n  const row = Math.floor(i / COLS);\n  const d = Math.hypot(\n    (col - (COLS - 1) / 2) / (COLS / 2),\n    (row - (ROWS - 1) / 2) / (ROWS / 2)\n  );\n  return {\n    id: `${row}-${col}`,\n    opacity: Math.min(1, Math.max(0, (1 - d) / 0.5)),\n  };\n});\n\nexport default function LiquidGlassComboboxDemo01() {\n  const [size, setSize] = useState<string>(\"Small\");\n\n  return (\n    <div className=\"relative isolate flex min-h-72 w-full flex-col items-center justify-center gap-4 overflow-hidden\">\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute top-1/2 left-1/2 -z-10 grid -translate-x-1/2 -translate-y-1/2 grid-cols-[repeat(17,40px)]\"\n      >\n        {CELLS.map((cell) => (\n          <span\n            key={cell.id}\n            className=\"relative size-10\"\n            style={{ opacity: cell.opacity }}\n          >\n            <span className=\"absolute inset-x-0 top-0 h-px bg-black/10 dark:bg-white/10\" />\n            <span className=\"absolute inset-y-0 left-0 w-px bg-black/10 dark:bg-white/10\" />\n          </span>\n        ))}\n      </div>\n\n      <LiquidGlassCombobox\n        aria-label=\"Size\"\n        options={SIZES}\n        value={size}\n        onValueChange={setSize}\n      />\n\n      <p className=\"font-mono text-xs text-muted-foreground\">\n        Selected: {size}\n      </p>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

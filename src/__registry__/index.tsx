@@ -187,6 +187,42 @@ export const Index: Record<string, any> = {
       type: "registry:component",
     }],
   },
+  "liquid-glass-menu": {
+    name: "liquid-glass-menu",
+    description: "A WebGPU/WebGL2 liquid glass menu whose capsule button morphs smoothly into the menu with press-slide-release selection and optical refraction.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/liquid-glass-menu/liquid-glass-menu.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-combobox": {
+    name: "liquid-glass-combobox",
+    description: "A WebGPU/WebGL2 liquid glass combo box built on Liquid Glass Menu with morphing popup physics, checkmarks, and keyboard navigation.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/liquid-glass-combobox/liquid-glass-combobox.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-checkbox": {
+    name: "liquid-glass-checkbox",
+    description: "A WebGPU/WebGL2 liquid glass checkbox with press swell, bouncy accent fill, and stroke-by-stroke animated checkmark.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/liquid-glass-checkbox/liquid-glass-checkbox.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-radio": {
+    name: "liquid-glass-radio",
+    description: "A WebGPU/WebGL2 liquid glass radio button and radio group with press swell, bouncy dot overshoot, and arrow-key navigation.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/liquid-glass-radio/liquid-glass-radio.tsx",
+      type: "registry:component",
+    }],
+  },
   "command-box": {
     name: "command-box",
     description: "A customizable command palette/search box with keyboard shortcuts and footer logo customization.",
@@ -472,6 +508,78 @@ export const Index: Record<string, any> = {
     type: "registry:block",
     files: [{
       path: "src/registry/examples/liquid-glass-dialog-demo-04.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-menu-block-01": {
+    name: "liquid-glass-menu-block-01",
+    description: "An options liquid glass menu with press-slide-release selection and WebGPU/WebGL2 morphing.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-menu-demo-01.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-menu-block-02": {
+    name: "liquid-glass-menu-block-02",
+    description: "An icon-triggered liquid glass menu with shortcuts, checkmarks, separator, and destructive action.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-menu-demo-02.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-combobox-block-01": {
+    name: "liquid-glass-combobox-block-01",
+    description: "A size selector liquid glass combo box with morphing popup and checkmark.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-combobox-demo-01.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-combobox-block-02": {
+    name: "liquid-glass-combobox-block-02",
+    description: "A liquid glass combo box with leading icons for each option.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-combobox-demo-02.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-checkbox-block-01": {
+    name: "liquid-glass-checkbox-block-01",
+    description: "Interactive liquid glass checkboxes with stroke-by-stroke checkmarks and press swell.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-checkbox-demo-01.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-checkbox-block-02": {
+    name: "liquid-glass-checkbox-block-02",
+    description: "Liquid glass checkboxes with custom accent colors and a disabled state.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-checkbox-demo-02.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-radio-block-01": {
+    name: "liquid-glass-radio-block-01",
+    description: "A vertical liquid glass radio group with bouncy dot spring physics.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-radio-demo-01.tsx",
+      type: "registry:component",
+    }],
+  },
+  "liquid-glass-radio-block-02": {
+    name: "liquid-glass-radio-block-02",
+    description: "A horizontal liquid glass radio group with a custom accent color.",
+    type: "registry:block",
+    files: [{
+      path: "src/registry/examples/liquid-glass-radio-demo-02.tsx",
       type: "registry:component",
     }],
   },
@@ -800,6 +908,86 @@ export const Index: Record<string, any> = {
       type: "registry:example",
     }],
     component: React.lazy(() => import("@/registry/examples/liquid-glass-dialog-demo-04.tsx")),
+  },
+  "liquid-glass-menu-demo-01": {
+    name: "liquid-glass-menu-demo-01",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-menu-demo-01.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-menu-demo-01.tsx")),
+  },
+  "liquid-glass-menu-demo-02": {
+    name: "liquid-glass-menu-demo-02",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-menu-demo-02.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-menu-demo-02.tsx")),
+  },
+  "liquid-glass-combobox-demo-01": {
+    name: "liquid-glass-combobox-demo-01",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-combobox-demo-01.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-combobox-demo-01.tsx")),
+  },
+  "liquid-glass-combobox-demo-02": {
+    name: "liquid-glass-combobox-demo-02",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-combobox-demo-02.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-combobox-demo-02.tsx")),
+  },
+  "liquid-glass-checkbox-demo-01": {
+    name: "liquid-glass-checkbox-demo-01",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-checkbox-demo-01.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-checkbox-demo-01.tsx")),
+  },
+  "liquid-glass-checkbox-demo-02": {
+    name: "liquid-glass-checkbox-demo-02",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-checkbox-demo-02.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-checkbox-demo-02.tsx")),
+  },
+  "liquid-glass-radio-demo-01": {
+    name: "liquid-glass-radio-demo-01",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-radio-demo-01.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-radio-demo-01.tsx")),
+  },
+  "liquid-glass-radio-demo-02": {
+    name: "liquid-glass-radio-demo-02",
+    description: "",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/liquid-glass-radio-demo-02.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/liquid-glass-radio-demo-02.tsx")),
   },
   "command-box-demo-01": {
     name: "command-box-demo-01",

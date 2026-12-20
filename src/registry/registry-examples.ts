@@ -334,6 +334,94 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "liquid-glass-menu-demo-01",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-menu"],
+    files: [
+      {
+        path: "examples/liquid-glass-menu-demo-01.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-menu-demo-02",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-menu"],
+    files: [
+      {
+        path: "examples/liquid-glass-menu-demo-02.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-combobox-demo-01",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-combobox"],
+    files: [
+      {
+        path: "examples/liquid-glass-combobox-demo-01.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-combobox-demo-02",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-combobox"],
+    files: [
+      {
+        path: "examples/liquid-glass-combobox-demo-02.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-checkbox-demo-01",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-checkbox"],
+    files: [
+      {
+        path: "examples/liquid-glass-checkbox-demo-01.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-checkbox-demo-02",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-checkbox"],
+    files: [
+      {
+        path: "examples/liquid-glass-checkbox-demo-02.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-radio-demo-01",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-radio"],
+    files: [
+      {
+        path: "examples/liquid-glass-radio-demo-01.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "liquid-glass-radio-demo-02",
+    type: "registry:example",
+    registryDependencies: ["@jyotirmoydas/liquid-glass-radio"],
+    files: [
+      {
+        path: "examples/liquid-glass-radio-demo-02.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "command-box-demo-01",
     type: "registry:example",
     registryDependencies: ["@jyotirmoydas/command-box"],

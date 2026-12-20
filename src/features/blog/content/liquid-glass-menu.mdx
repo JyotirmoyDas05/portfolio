@@ -1,0 +1,152 @@
+---
+title: Liquid Glass Menu
+description: A WebGPU/WebGL2 liquid glass menu whose capsule button morphs into the menu with press-slide-release selection and optical refraction.
+image: https://assets.jyotimoydas.in/images/blog-images/Liquid_search_mock.png
+category: components
+icon: liquid-glass-menu
+createdAt: 2026-12-20
+updatedAt: 2026-12-20
+---
+
+<ComponentPreview
+  className="[&_[data-slot=component-preview]]:min-h-72 [&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-menu-demo-01"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-menu-block-01.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @jyotirmoydas/liquid-glass-menu
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies</Step>
+
+```bash
+npm install lucide-react cn
+```
+
+<Step>Add the prerequisite Liquid Glass engine</Step>
+
+Install `liquid-glass-webgpu` (`webgpu-shaders.ts`, `webgpu-physics.ts`, `webgpu-dom-snapshot.ts`, `webgl2-engine.ts`, `webgpu-engine.ts`, `webgpu-lens.tsx`). Using the shadcn CLI tab above installs and wires it automatically.
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource
+  name="liquid-glass-menu"
+  title="components/liquid-glass-menu.tsx"
+  showLineNumbers
+/>
+
+<Step>Update the import paths to match your project setup</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Download, Heart, Link2, SlidersHorizontal } from "lucide-react";
+
+import {
+  LiquidGlassMenu,
+  LiquidGlassMenuContent,
+  LiquidGlassMenuItem,
+  LiquidGlassMenuTrigger,
+} from "@/components/liquid-glass-menu";
+```
+
+```tsx
+<LiquidGlassMenu>
+  <LiquidGlassMenuTrigger icon={<SlidersHorizontal />}>
+    Options
+  </LiquidGlassMenuTrigger>
+  <LiquidGlassMenuContent>
+    <LiquidGlassMenuItem icon={<Heart />} onSelect={onFavorite}>
+      Favorite
+    </LiquidGlassMenuItem>
+    <LiquidGlassMenuItem icon={<Download />} onSelect={onDownload}>
+      Download
+    </LiquidGlassMenuItem>
+    <LiquidGlassMenuItem icon={<Link2 />} onSelect={onCopy}>
+      Copy Link
+    </LiquidGlassMenuItem>
+  </LiquidGlassMenuContent>
+</LiquidGlassMenu>
+```
+
+## API Reference
+
+### LiquidGlassMenu
+
+| Prop           | Type                      | Default | Description                             |
+| -------------- | ------------------------- | ------- | --------------------------------------- |
+| `open`         | `boolean`                 |         | Controlled open state.                  |
+| `defaultOpen`  | `boolean`                 | `false` | Initial open state in uncontrolled mode.|
+| `onOpenChange` | `(open: boolean) => void` |         | Called when the menu opens or closes.   |
+
+### LiquidGlassMenuTrigger
+
+| Prop                 | Type                  | Default    | Description                                         |
+| -------------------- | --------------------- | ---------- | --------------------------------------------------- |
+| `icon`               | `React.ReactNode`     |            | Optional leading icon before the label.             |
+| `chevron`            | `boolean`             | `false`    | Shows a trailing up/down chevron.                   |
+| `minWidth`           | `number`              |            | Minimum width in px (aligns label to the left).     |
+| `material`           | `'clear' \| 'tinted'` | `'clear'` | Glass material preset.                              |
+| `blur`               | `number`              | `0.35`    | Backdrop blur level (`0.35` = 1x preset blur).      |
+| `refractionLevel`    | `number`              | `1`       | Refraction intensity multiplier.                    |
+| `specularOpacity`    | `number`              | `0.55`    | Specular rim highlight opacity (`0.55` = 1x preset).|
+| `specularSaturation` | `number`              | `6`        | Specular rim saturation multiplier.                 |
+
+### LiquidGlassMenuContent
+
+| Prop         | Type                                     | Default    | Description                                |
+| ------------ | ---------------------------------------- | ---------- | ------------------------------------------ |
+| `side`       | `'bottom' \| 'top' \| 'left' \| 'right'` | `'bottom'` | Preferred side relative to the trigger.    |
+| `align`      | `'start' \| 'center' \| 'end'`           | `'start'`  | Alignment along the chosen side.           |
+| `sideOffset` | `number`                                 | `0`        | Offset from the anchor edge in px (`0` morphs in-place). |
+| `width`      | `number`                                 | `220`      | Width of the menu in px.                   |
+| `radius`     | `number`                                 | `22`       | Corner radius in px.                       |
+| `tint`       | `number`                                 | `0`       | Surface tint opacity (`0` to `1`).         |
+| `material`   | `'clear' \| 'tinted'`                    | `'clear'` | Base glass material preset.                |
+
+### LiquidGlassMenuItem
+
+| Prop            | Type              | Default | Description                                        |
+| --------------- | ----------------- | ------- | -------------------------------------------------- |
+| `icon`          | `React.ReactNode` |         | Optional leading icon.                             |
+| `shortcut`      | `string`          |         | Optional keyboard shortcut label at the end.       |
+| `checked`       | `boolean`         | `false` | Displays a trailing checkmark.                     |
+| `destructive`   | `boolean`         | `false` | Highlights the row in red for destructive actions. |
+| `disabled`      | `boolean`         | `false` | Disables selection and dims the row.               |
+| `closeOnSelect` | `boolean`         | `true`  | Closes the menu when selected.                     |
+| `onSelect`      | `() => void`      |         | Fires on click, Enter/Space, or slide-release.     |
+
+## Examples
+
+### Icon Trigger, Shortcuts & Destructive Action
+
+<ComponentPreview
+  className="mt-4 [&_[data-slot=component-preview]]:min-h-72 [&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-menu-demo-02"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-menu-block-02.json"
+  codeCollapsible
+  remountOnThemeChange
+/>

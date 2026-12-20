@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-glass-checkbox-block-02",
+  "title": "Liquid Glass Checkbox Block 02",
+  "description": "Liquid glass checkboxes with custom accent colors and a disabled state.",
+  "registryDependencies": [
+    "https://jyotimoydas.in/r/liquid-glass-checkbox.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/examples/liquid-glass-checkbox-demo-02.tsx",
+      "content": "\"use client\";\n\nimport { LiquidGlassCheckbox } from \"@/registry/liquid-glass-checkbox/liquid-glass-checkbox\";\n\nconst COLS = 17;\nconst ROWS = 9;\n\nconst CELLS = Array.from({ length: COLS * ROWS }, (_, i) => {\n  const col = i % COLS;\n  const row = Math.floor(i / COLS);\n  const d = Math.hypot(\n    (col - (COLS - 1) / 2) / (COLS / 2),\n    (row - (ROWS - 1) / 2) / (ROWS / 2)\n  );\n  return {\n    id: `${row}-${col}`,\n    opacity: Math.min(1, Math.max(0, (1 - d) / 0.5)),\n  };\n});\n\nexport default function LiquidGlassCheckboxDemo02() {\n  return (\n    <div className=\"relative isolate flex min-h-72 w-full items-center justify-center overflow-hidden\">\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute top-1/2 left-1/2 -z-10 grid -translate-x-1/2 -translate-y-1/2 grid-cols-[repeat(17,40px)]\"\n      >\n        {CELLS.map((cell) => (\n          <span\n            key={cell.id}\n            className=\"relative size-10\"\n            style={{ opacity: cell.opacity }}\n          >\n            <span className=\"absolute inset-x-0 top-0 h-px bg-black/10 dark:bg-white/10\" />\n            <span className=\"absolute inset-y-0 left-0 w-px bg-black/10 dark:bg-white/10\" />\n          </span>\n        ))}\n      </div>\n\n      <div className=\"flex flex-col gap-2.5\">\n        <LiquidGlassCheckbox\n          defaultChecked\n          accentColor=\"#34C759\"\n          label=\"Automatic updates\"\n        />\n        <LiquidGlassCheckbox\n          defaultChecked\n          accentColor=\"#AF52DE\"\n          label=\"Beta channel\"\n        />\n        <LiquidGlassCheckbox\n          defaultChecked\n          disabled\n          label=\"Managed by organization\"\n        />\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

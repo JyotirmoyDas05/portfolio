@@ -69,9 +69,168 @@ export function stepSpringState(
   return true;
 }
 
-function rubberBand(distance: number, limit: number): number {
+export function rubberBand(distance: number, limit: number): number {
   const a = Math.abs(distance) * 0.55;
   return Math.sign(distance) * (1 - 1 / (a / limit + 1)) * limit;
+}
+
+export function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+  return t * t * (3 - 2 * t);
+}
+
+export interface SpringTuning {
+  response: number;
+  damping: number;
+}
+
+export interface ThumbFlex {
+  chase: SpringTuning;
+  amount: number;
+  at: number;
+  width: number;
+  settle: SpringTuning;
+}
+
+export interface ThumbFrame {
+  width: number;
+  height: number;
+  baseW: number;
+  baseH: number;
+  lift: number;
+  bend: number;
+  atRest: boolean;
+}
+
+export const THUMB_FLEX: ThumbFlex = {
+  chase: { response: 0.628, damping: 0.5 },
+  amount: 0.159,
+  at: 2.4,
+  width: 1,
+  settle: { response: 0.36, damping: 0.76 },
+};
+
+export function liquidFlex(base: ThumbFlex, liquidity: number): ThumbFlex {
+  const l = clamp(liquidity, 0, 1);
+  let amount: number;
+  let response: number;
+  let damping: number;
+  if (l <= 0.5) {
+    const t = l / 0.5;
+    amount = base.amount * t;
+    response = lerp(0.25, base.chase.response, t);
+    damping = lerp(1, base.chase.damping, t);
+  } else {
+    const t = (l - 0.5) / 0.5;
+    amount = base.amount * (1 + 0.6 * t);
+    response = base.chase.response * (1 + 1.4 * t);
+    damping = base.chase.damping * (1 - 0.35 * t);
+  }
+  return { ...base, chase: { response, damping }, amount };
+}
+
+/** Port of rust-glass Thumb: opaque knob lifting into an acceleration-stretching lens. */
+export class ThumbController {
+  readonly pos = createSpring();
+  readonly lift = createSpring(0);
+  readonly chase = createSpring(0);
+
+  reset(position: number) {
+    this.pos.value = position;
+    this.pos.velocity = 0;
+    this.pos.started = true;
+    this.lift.value = 0;
+    this.lift.velocity = 0;
+    this.lift.started = true;
+    this.chase.value = 0;
+    this.chase.velocity = 0;
+    this.chase.started = true;
+  }
+
+  step(opts: {
+    target: number;
+    follow: SpringTuning;
+    raised: boolean;
+    restW: number;
+    restH: number;
+    liftedW: number;
+    liftedH: number;
+    dt: number;
+    liquidity?: number;
+    reduceMotion?: boolean;
+    flex?: ThumbFlex;
+  }): ThumbFrame {
+    const dt = clamp(opts.dt, 1 / 240, 0.05);
+    const baseFlex = opts.flex ?? THUMB_FLEX;
+    const k = clamp(opts.restH / 24, 1, 3);
+    const flex = liquidFlex(
+      { ...baseFlex, at: baseFlex.at * k },
+      opts.liquidity ?? 0.5
+    );
+
+    const follow: SpringTuning = opts.reduceMotion
+      ? { response: 0.12, damping: 1 }
+      : opts.follow;
+
+    let moving = stepSpringState(
+      this.pos,
+      opts.target,
+      follow.response,
+      follow.damping,
+      dt,
+      0.01
+    );
+
+    const far = Math.abs(this.pos.value - opts.target) > opts.restW * 0.18;
+    const up = opts.raised || (far && this.lift.value > 0.3);
+    const liftTuning: SpringTuning = opts.reduceMotion
+      ? { response: 0.12, damping: 1 }
+      : up
+        ? { response: 0.27, damping: 0.72 }
+        : flex.settle;
+    moving =
+      stepSpringState(
+        this.lift,
+        up ? 1 : 0,
+        liftTuning.response,
+        liftTuning.damping,
+        dt,
+        0.002
+      ) || moving;
+
+    const liftVal = Math.max(0, this.lift.value);
+    const baseW = lerp(opts.restW, opts.liftedW, liftVal);
+    const baseH = lerp(opts.restH, opts.liftedH, liftVal);
+
+    const stretch =
+      ((Math.max(baseW, baseH) * flex.amount) / (flex.at * 1000)) *
+      (0.2 + 0.8 * Math.min(liftVal, 1));
+    const rate = (Math.PI * 2) / Math.max(flex.chase.response, 0.01);
+    const precision = 0.01 / Math.max(stretch * rate, 1e-6);
+    moving =
+      stepSpringState(
+        this.chase,
+        this.pos.velocity,
+        flex.chase.response,
+        flex.chase.damping,
+        dt,
+        precision
+      ) || moving;
+
+    const u = this.chase.velocity / 1000;
+    const s = opts.reduceMotion ? 0 : flex.amount * Math.tanh(u / flex.at);
+    const w = 1 + s * (0.2 + 0.8 * Math.min(liftVal, 1));
+
+    return {
+      width: baseW * w ** flex.width,
+      height: baseH / w,
+      baseW,
+      baseH,
+      lift: liftVal,
+      bend: clamp(this.pos.velocity / 1800, -0.35, 0.35),
+      atRest: !moving && !opts.raised,
+    };
+  }
 }
 
 export interface PressStepResult {
@@ -301,6 +460,294 @@ export const MATERIAL_CLEAR: GlassMaterialPreset = {
   innerGlow: 0.12,
   innerShadow: 0.07,
 };
+
+export const MATERIAL_LENS: GlassMaterialPreset = {
+  ...MATERIAL_REGULAR,
+  refraction: 20,
+  depth: 9.4,
+  outerRefraction: 6,
+  outerDepth: 1.6,
+  dispersion: 0.17,
+  blur: 0,
+  lightRange: [0.15, 1],
+  darkRange: [0.06, 1],
+  saturation: 1.06,
+  rim: 1,
+  rimWidth: 0.75,
+  rimBase: 0.06,
+  darkEdge: 0.92,
+  lightSpill: 0,
+  innerGlow: 0.2,
+  innerShadow: 0.09,
+  shadow: 0.17,
+  shadowRadius: 9,
+  shadowY: 5,
+  shadowTint: 0.95,
+  tint: null,
+  tintFollow: 0,
+};
+
+export const MATERIAL_THICK: GlassMaterialPreset = {
+  ...MATERIAL_REGULAR,
+  refraction: 34,
+  depth: 26,
+  outerRefraction: 4,
+  outerDepth: 5,
+  dispersion: 0.1,
+  blur: 11,
+  lightRange: [0.68, 1],
+  darkRange: [0.09, 0.44],
+  saturation: 1.6,
+  shadow: 0.26,
+  shadowRadius: 34,
+  shadowY: 14,
+  lightSpill: 0.26,
+  innerGlow: 0.1,
+};
+
+/** Port of rust-glass Painter::glass presence thickening. */
+export function applyPresence(
+  m: GlassMaterialPreset,
+  presence: number
+): GlassMaterialPreset {
+  const p = clamp(presence, 0, 1);
+  return {
+    ...m,
+    refraction: m.refraction * p,
+    outerRefraction: m.outerRefraction * p,
+    pinch: m.pinch * p,
+    blur: m.blur * Math.sqrt(p),
+    magnify: lerp(1, m.magnify, p),
+    lightSpill: m.lightSpill * p,
+    shadow: m.shadow * p,
+  };
+}
+
+export function scaleMaterial(
+  m: GlassMaterialPreset,
+  k: number
+): GlassMaterialPreset {
+  return {
+    ...m,
+    refraction: m.refraction * k,
+    depth: m.depth * k,
+    outerRefraction: m.outerRefraction * k,
+    outerDepth: m.outerDepth * k,
+    pinch: m.pinch * k,
+    pinchWidth: m.pinchWidth * k,
+    rimWidth: m.rimWidth * Math.sqrt(Math.max(k, 1)),
+    shadowRadius: m.shadowRadius * k,
+    shadowY: m.shadowY * k,
+  };
+}
+
+/** Port of rust-glass thumb_glass: blends resting opaque knob into clear lens. */
+export function buildThumbMaterial(
+  lift: number,
+  knob: RgbaTuple,
+  k: number,
+  lensBlur = 0
+): GlassMaterialPreset {
+  const lens = scaleMaterial(
+    lensBlur > 0 ? { ...MATERIAL_LENS, blur: lensBlur } : MATERIAL_LENS,
+    k
+  );
+  const restBlur = 9;
+  const restRimW = 0.6 * Math.sqrt(Math.max(k, 1));
+  const t = clamp(lift, 0, 1);
+  // Knob turns clear early in the lift while the lens keeps growing.
+  const tintAlpha = knob[3] * Math.max(0, 1 - t * 1.35) ** 1.2;
+  return {
+    refraction: lerp(0, lens.refraction, t),
+    depth: lens.depth,
+    outerRefraction: lerp(0, lens.outerRefraction, t),
+    outerDepth: lens.outerDepth,
+    pinch: lerp(0, lens.pinch, t),
+    pinchWidth: lens.pinchWidth,
+    sideways: lens.sideways,
+    dispersion: lerp(0, lens.dispersion, t),
+    cornerDispersion: lens.cornerDispersion,
+    blur: lerp(restBlur, lens.blur, Math.min(t * 1.1, 1)),
+    magnify: lens.magnify,
+    lightRange: lens.lightRange,
+    darkRange: lens.darkRange,
+    saturation: lens.saturation,
+    rim: lerp(1, lens.rim, t),
+    rimWidth: lerp(restRimW, lens.rimWidth, t),
+    rimBase: lerp(0.3, lens.rimBase, t),
+    darkEdge: lerp(0, lens.darkEdge, t),
+    lightSpill: lerp(0, lens.lightSpill, t),
+    innerGlow: lerp(0, lens.innerGlow, t),
+    innerShadow: lerp(0, lens.innerShadow, t),
+    shadow: lerp(0.15, lens.shadow, t),
+    shadowRadius: lerp(9 * k, lens.shadowRadius, t),
+    shadowY: lerp(2.5 * k, lens.shadowY, t),
+    shadowTint: lerp(0, lens.shadowTint, t),
+    tint: [knob[0], knob[1], knob[2], tintAlpha],
+    tintFollow: 0,
+  };
+}
+
+export function lerpMaterial(
+  a: GlassMaterialPreset,
+  b: GlassMaterialPreset,
+  t: number
+): GlassMaterialPreset {
+  const k = clamp(t, 0, 1);
+  return {
+    refraction: lerp(a.refraction, b.refraction, k),
+    depth: lerp(a.depth, b.depth, k),
+    outerRefraction: lerp(a.outerRefraction, b.outerRefraction, k),
+    outerDepth: lerp(a.outerDepth, b.outerDepth, k),
+    pinch: lerp(a.pinch, b.pinch, k),
+    pinchWidth: lerp(a.pinchWidth, b.pinchWidth, k),
+    sideways: lerp(a.sideways, b.sideways, k),
+    dispersion: lerp(a.dispersion, b.dispersion, k),
+    cornerDispersion: lerp(a.cornerDispersion, b.cornerDispersion, k),
+    blur: lerp(a.blur, b.blur, k),
+    magnify: lerp(a.magnify, b.magnify, k),
+    lightRange: [
+      lerp(a.lightRange[0], b.lightRange[0], k),
+      lerp(a.lightRange[1], b.lightRange[1], k),
+    ],
+    darkRange: [
+      lerp(a.darkRange[0], b.darkRange[0], k),
+      lerp(a.darkRange[1], b.darkRange[1], k),
+    ],
+    saturation: lerp(a.saturation, b.saturation, k),
+    rim: lerp(a.rim, b.rim, k),
+    rimWidth: lerp(a.rimWidth, b.rimWidth, k),
+    rimBase: lerp(a.rimBase, b.rimBase, k),
+    darkEdge: lerp(a.darkEdge, b.darkEdge, k),
+    lightSpill: lerp(a.lightSpill, b.lightSpill, k),
+    innerGlow: lerp(a.innerGlow, b.innerGlow, k),
+    innerShadow: lerp(a.innerShadow, b.innerShadow, k),
+    shadow: lerp(a.shadow, b.shadow, k),
+    shadowRadius: lerp(a.shadowRadius, b.shadowRadius, k),
+    shadowY: lerp(a.shadowY, b.shadowY, k),
+    shadowTint: lerp(a.shadowTint, b.shadowTint, k),
+    tint: k < 0.5 ? a.tint : b.tint,
+    tintFollow: lerp(a.tintFollow, b.tintFollow, k),
+  };
+}
+
+export interface MenuMorphRect {
+  cx: number;
+  cy: number;
+  width: number;
+  height: number;
+  radius: number;
+  alongY: boolean;
+  dir: number;
+}
+
+export const MENU_MORPH = {
+  openPace: { response: 0.34, damping: 0.92 },
+  closePace: { response: 0.26, damping: 1 },
+  // Tasteful button-to-menu throw inspired by liquid-glass MENU, tuned to rust-glass tempo.
+  reach: { response: 0.34, damping: 0.74 },
+  size: { response: 0.3, damping: 0.94 },
+  reachAcross: { response: 0.38, damping: 0.8 },
+  sizeAcross: { response: 0.4, damping: 0.82 },
+  closeShape: { response: 0.28, damping: 0.96 },
+  round: 0.5,
+  roundFrom: 0.45,
+  roundUntil: 0.82,
+  contentZoom: 0.06,
+  contentZoomFrom: 0.35,
+  formingBlur: 10,
+} as const;
+
+function morphAxis(
+  c0: number,
+  h0: number,
+  c1: number,
+  h1: number,
+  edge: number,
+  size: number
+) {
+  const dh = h1 - h0;
+  const w = clamp(Math.abs(c1 - c0) / Math.max(Math.abs(dh), 1), 0, 1);
+  const q = lerp(edge, size, w);
+  return {
+    half: Math.max(h0 + dh * q, 0.5),
+    mid: c0 + (c1 - c0) * edge + w * Math.sign(c1 - c0) * dh * (edge - q),
+  };
+}
+
+export function computeMenuMorphRect(
+  anchor: { left: number; top: number; width: number; height: number },
+  target: { left: number; top: number; width: number; height: number },
+  springs: {
+    pace: number;
+    edgeA: number;
+    sizeA: number;
+    edgeX: number;
+    sizeX: number;
+  },
+  panelRadius = 22
+): MenuMorphRect {
+  const acx = anchor.left + anchor.width * 0.5;
+  const acy = anchor.top + anchor.height * 0.5;
+  const ahx = anchor.width * 0.5;
+  const ahy = anchor.height * 0.5;
+
+  const tcx = target.left + target.width * 0.5;
+  const tcy = target.top + target.height * 0.5;
+  const thx = target.width * 0.5;
+  const thy = target.height * 0.5;
+
+  const apartY =
+    target.top >= anchor.top + anchor.height - 0.5 ||
+    target.top + target.height <= anchor.top + 0.5;
+  const apartX =
+    target.left >= anchor.left + anchor.width - 0.5 ||
+    target.left + target.width <= anchor.left + 0.5;
+  const offX = Math.abs(tcx - acx) / Math.max(target.width, 1);
+  const offY = Math.abs(tcy - acy) / Math.max(target.height, 1);
+  const alongY = apartY === apartX ? offY >= offX : apartY;
+
+  const x = morphAxis(
+    acx,
+    ahx,
+    tcx,
+    thx,
+    alongY ? springs.edgeX : springs.edgeA,
+    alongY ? springs.sizeX : springs.sizeA
+  );
+  const y = morphAxis(
+    acy,
+    ahy,
+    tcy,
+    thy,
+    alongY ? springs.edgeA : springs.edgeX,
+    alongY ? springs.sizeA : springs.sizeX
+  );
+
+  const half = Math.min(x.half, y.half);
+  const far = clamp(springs.pace, 0, 1);
+  const own = lerp(Math.min(ahx, ahy), Math.min(panelRadius, half), far);
+  const pill = Math.min(half, Math.max(own, 2 * MENU_MORPH.round * half));
+  const radius = Math.min(
+    half,
+    lerp(
+      own,
+      pill,
+      1 - smoothstep(MENU_MORPH.roundFrom, MENU_MORPH.roundUntil, far)
+    )
+  );
+  const dir = Math.sign(alongY ? tcy - acy : tcx - acx) || 1;
+
+  return {
+    cx: x.mid,
+    cy: y.mid,
+    width: x.half * 2,
+    height: y.half * 2,
+    radius,
+    alongY,
+    dir,
+  };
+}
 
 export function tintedMaterial(
   base: GlassMaterialPreset,

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-glass-radio-block-02",
+  "title": "Liquid Glass Radio Block 02",
+  "description": "A horizontal liquid glass radio group with a custom accent color.",
+  "registryDependencies": ["https://jyotimoydas.in/r/liquid-glass-radio.json"],
+  "files": [
+    {
+      "path": "src/registry/examples/liquid-glass-radio-demo-02.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\n\nimport {\n  LiquidGlassRadio,\n  LiquidGlassRadioGroup,\n} from \"@/registry/liquid-glass-radio/liquid-glass-radio\";\n\nconst COLS = 17;\nconst ROWS = 9;\n\nconst CELLS = Array.from({ length: COLS * ROWS }, (_, i) => {\n  const col = i % COLS;\n  const row = Math.floor(i / COLS);\n  const d = Math.hypot(\n    (col - (COLS - 1) / 2) / (COLS / 2),\n    (row - (ROWS - 1) / 2) / (ROWS / 2)\n  );\n  return {\n    id: `${row}-${col}`,\n    opacity: Math.min(1, Math.max(0, (1 - d) / 0.5)),\n  };\n});\n\nexport default function LiquidGlassRadioDemo02() {\n  const [mode, setMode] = useState(\"auto\");\n\n  return (\n    <div className=\"relative isolate flex min-h-72 w-full items-center justify-center overflow-hidden\">\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute top-1/2 left-1/2 -z-10 grid -translate-x-1/2 -translate-y-1/2 grid-cols-[repeat(17,40px)]\"\n      >\n        {CELLS.map((cell) => (\n          <span\n            key={cell.id}\n            className=\"relative size-10\"\n            style={{ opacity: cell.opacity }}\n          >\n            <span className=\"absolute inset-x-0 top-0 h-px bg-black/10 dark:bg-white/10\" />\n            <span className=\"absolute inset-y-0 left-0 w-px bg-black/10 dark:bg-white/10\" />\n          </span>\n        ))}\n      </div>\n\n      <LiquidGlassRadioGroup\n        orientation=\"horizontal\"\n        accentColor=\"#FF9500\"\n        value={mode}\n        onValueChange={setMode}\n      >\n        <LiquidGlassRadio value=\"auto\" label=\"Auto\" />\n        <LiquidGlassRadio value=\"light\" label=\"Light\" />\n        <LiquidGlassRadio value=\"dark\" label=\"Dark\" />\n      </LiquidGlassRadioGroup>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

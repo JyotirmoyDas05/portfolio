@@ -385,6 +385,7 @@ void main() {
 
 export interface WebGl2RenderInput {
   material: "clear" | "tinted";
+  preset?: GlassMaterialPreset;
   tintColor?: RgbaTuple | null;
   dpr: number;
   blur?: number;
@@ -416,6 +417,7 @@ export interface WebGl2ShapeInput {
 export interface WebGl2ClusterDraw {
   shapes: readonly WebGl2ShapeInput[];
   material: "clear" | "tinted";
+  preset?: GlassMaterialPreset;
   tintColor?: RgbaTuple | null;
   fuse: number;
   pressAmount?: number;
@@ -780,6 +782,7 @@ export class WebGl2GlassSurface {
         {
           shapes,
           material: params.material,
+          preset: params.preset,
           tintColor: params.tintColor,
           fuse: params.fuse ?? 0,
           pressAmount: params.pressAmount ?? 0,
@@ -863,8 +866,9 @@ export class WebGl2GlassSurface {
       if (count === 0) continue;
 
       let mat: GlassMaterialPreset =
-        cl.material === "tinted" ? MATERIAL_REGULAR : MATERIAL_CLEAR;
-      if (cl.tintColor && cl.tintColor[3] > 0.001) {
+        cl.preset ??
+        (cl.material === "tinted" ? MATERIAL_REGULAR : MATERIAL_CLEAR);
+      if (!cl.preset && cl.tintColor && cl.tintColor[3] > 0.001) {
         mat = tintedMaterial(mat, cl.tintColor);
       }
       const defaultTint: RgbaTuple = mat.tint ?? [0, 0, 0, 0];

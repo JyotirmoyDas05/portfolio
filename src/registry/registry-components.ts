@@ -114,7 +114,7 @@ export const components: Registry["items"] = [
       "An iOS 26-inspired liquid glass switch with WebGPU/WebGL2 optical refraction and smooth cursor rim lighting.",
     title: "Liquid Glass Switch",
     author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
-    dependencies: ["cn", "motion", "sonner"],
+    dependencies: ["cn", "sonner"],
     registryDependencies: [
       registryItemUrl("use-sound"),
       registryItemUrl("liquid-glass-webgpu"),
@@ -134,7 +134,7 @@ export const components: Registry["items"] = [
       "An iOS 26-inspired liquid glass slider with draggable thumb, size variants, and WebGPU/WebGL2 optical refraction.",
     title: "Liquid Glass Slider",
     author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
-    dependencies: ["cn", "motion"],
+    dependencies: ["cn"],
     registryDependencies: [registryItemUrl("liquid-glass-webgpu")],
     files: [
       {
@@ -221,6 +221,73 @@ export const components: Registry["items"] = [
       },
     ],
     docs: "https://jyotimoydas.in/components/liquid-glass-dialog",
+  },
+  {
+    name: "liquid-glass-menu",
+    type: "registry:component",
+    description:
+      "A WebGPU/WebGL2 liquid glass menu whose capsule button morphs smoothly into the menu with press-slide-release selection and optical refraction.",
+    title: "Liquid Glass Menu",
+    author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+    dependencies: ["cn", "lucide-react"],
+    registryDependencies: [registryItemUrl("liquid-glass-webgpu")],
+    files: [
+      {
+        path: "liquid-glass-menu/liquid-glass-menu.tsx",
+        type: "registry:component",
+      },
+    ],
+    docs: "https://jyotimoydas.in/components/liquid-glass-menu",
+  },
+  {
+    name: "liquid-glass-combobox",
+    type: "registry:component",
+    description:
+      "A WebGPU/WebGL2 liquid glass combo box built on Liquid Glass Menu with morphing popup physics, checkmarks, and keyboard navigation.",
+    title: "Liquid Glass Combobox",
+    author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+    registryDependencies: [registryItemUrl("liquid-glass-menu")],
+    files: [
+      {
+        path: "liquid-glass-combobox/liquid-glass-combobox.tsx",
+        type: "registry:component",
+      },
+    ],
+    docs: "https://jyotimoydas.in/components/liquid-glass-combobox",
+  },
+  {
+    name: "liquid-glass-checkbox",
+    type: "registry:component",
+    description:
+      "A WebGPU/WebGL2 liquid glass checkbox with press swell, bouncy accent fill, and stroke-by-stroke animated checkmark.",
+    title: "Liquid Glass Checkbox",
+    author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+    dependencies: ["cn"],
+    registryDependencies: [registryItemUrl("liquid-glass-webgpu")],
+    files: [
+      {
+        path: "liquid-glass-checkbox/liquid-glass-checkbox.tsx",
+        type: "registry:component",
+      },
+    ],
+    docs: "https://jyotimoydas.in/components/liquid-glass-checkbox",
+  },
+  {
+    name: "liquid-glass-radio",
+    type: "registry:component",
+    description:
+      "A WebGPU/WebGL2 liquid glass radio button and radio group with press swell, bouncy dot overshoot, and arrow-key navigation.",
+    title: "Liquid Glass Radio",
+    author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+    dependencies: ["cn"],
+    registryDependencies: [registryItemUrl("liquid-glass-webgpu")],
+    files: [
+      {
+        path: "liquid-glass-radio/liquid-glass-radio.tsx",
+        type: "registry:component",
+      },
+    ],
+    docs: "https://jyotimoydas.in/components/liquid-glass-radio",
   },
   {
     name: "command-box",

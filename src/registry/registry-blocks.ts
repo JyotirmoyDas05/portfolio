@@ -216,6 +216,62 @@ export const blocks: Registry["items"] = [
     [registryItemUrl("liquid-glass-dialog")]
   ),
   block(
+    "liquid-glass-menu-block-01",
+    "Liquid Glass Menu Block 01",
+    "An options liquid glass menu with press-slide-release selection and WebGPU/WebGL2 morphing.",
+    "liquid-glass-menu-demo-01",
+    [registryItemUrl("liquid-glass-menu")]
+  ),
+  block(
+    "liquid-glass-menu-block-02",
+    "Liquid Glass Menu Block 02",
+    "An icon-triggered liquid glass menu with shortcuts, checkmarks, separator, and destructive action.",
+    "liquid-glass-menu-demo-02",
+    [registryItemUrl("liquid-glass-menu")]
+  ),
+  block(
+    "liquid-glass-combobox-block-01",
+    "Liquid Glass Combobox Block 01",
+    "A size selector liquid glass combo box with morphing popup and checkmark.",
+    "liquid-glass-combobox-demo-01",
+    [registryItemUrl("liquid-glass-combobox")]
+  ),
+  block(
+    "liquid-glass-combobox-block-02",
+    "Liquid Glass Combobox Block 02",
+    "A liquid glass combo box with leading icons for each option.",
+    "liquid-glass-combobox-demo-02",
+    [registryItemUrl("liquid-glass-combobox")]
+  ),
+  block(
+    "liquid-glass-checkbox-block-01",
+    "Liquid Glass Checkbox Block 01",
+    "Interactive liquid glass checkboxes with stroke-by-stroke checkmarks and press swell.",
+    "liquid-glass-checkbox-demo-01",
+    [registryItemUrl("liquid-glass-checkbox")]
+  ),
+  block(
+    "liquid-glass-checkbox-block-02",
+    "Liquid Glass Checkbox Block 02",
+    "Liquid glass checkboxes with custom accent colors and a disabled state.",
+    "liquid-glass-checkbox-demo-02",
+    [registryItemUrl("liquid-glass-checkbox")]
+  ),
+  block(
+    "liquid-glass-radio-block-01",
+    "Liquid Glass Radio Block 01",
+    "A vertical liquid glass radio group with bouncy dot spring physics.",
+    "liquid-glass-radio-demo-01",
+    [registryItemUrl("liquid-glass-radio")]
+  ),
+  block(
+    "liquid-glass-radio-block-02",
+    "Liquid Glass Radio Block 02",
+    "A horizontal liquid glass radio group with a custom accent color.",
+    "liquid-glass-radio-demo-02",
+    [registryItemUrl("liquid-glass-radio")]
+  ),
+  block(
     "scroll-fade-effect-block-01",
     "Scroll Fade Effect Block 01",
     "A vertical scroll fade over a long list of tags.",

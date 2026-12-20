@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-glass-combobox-block-02",
+  "title": "Liquid Glass Combobox Block 02",
+  "description": "A liquid glass combo box with leading icons for each option.",
+  "registryDependencies": [
+    "https://jyotimoydas.in/r/liquid-glass-combobox.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/examples/liquid-glass-combobox-demo-02.tsx",
+      "content": "\"use client\";\n\nimport { Mountain, Sparkles, Sun, Waves } from \"lucide-react\";\nimport { useState } from \"react\";\n\nimport {\n  LiquidGlassCombobox,\n  type LiquidGlassComboboxOption,\n} from \"@/registry/liquid-glass-combobox/liquid-glass-combobox\";\n\nconst WALLPAPERS: LiquidGlassComboboxOption[] = [\n  { value: \"dunes\", label: \"Dunes\", icon: <Sun /> },\n  { value: \"alpine\", label: \"Alpine\", icon: <Mountain /> },\n  { value: \"coast\", label: \"Coast\", icon: <Waves /> },\n  { value: \"aurora\", label: \"Aurora\", icon: <Sparkles /> },\n];\n\nconst COLS = 17;\nconst ROWS = 9;\n\nconst CELLS = Array.from({ length: COLS * ROWS }, (_, i) => {\n  const col = i % COLS;\n  const row = Math.floor(i / COLS);\n  const d = Math.hypot(\n    (col - (COLS - 1) / 2) / (COLS / 2),\n    (row - (ROWS - 1) / 2) / (ROWS / 2)\n  );\n  return {\n    id: `${row}-${col}`,\n    opacity: Math.min(1, Math.max(0, (1 - d) / 0.5)),\n  };\n});\n\nexport default function LiquidGlassComboboxDemo02() {\n  const [wallpaper, setWallpaper] = useState(\"dunes\");\n\n  return (\n    <div className=\"relative isolate flex min-h-72 w-full flex-col items-center justify-center gap-4 overflow-hidden\">\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute top-1/2 left-1/2 -z-10 grid -translate-x-1/2 -translate-y-1/2 grid-cols-[repeat(17,40px)]\"\n      >\n        {CELLS.map((cell) => (\n          <span\n            key={cell.id}\n            className=\"relative size-10\"\n            style={{ opacity: cell.opacity }}\n          >\n            <span className=\"absolute inset-x-0 top-0 h-px bg-black/10 dark:bg-white/10\" />\n            <span className=\"absolute inset-y-0 left-0 w-px bg-black/10 dark:bg-white/10\" />\n          </span>\n        ))}\n      </div>\n\n      <LiquidGlassCombobox\n        aria-label=\"Wallpaper\"\n        options={WALLPAPERS}\n        value={wallpaper}\n        onValueChange={setWallpaper}\n        width={210}\n      />\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

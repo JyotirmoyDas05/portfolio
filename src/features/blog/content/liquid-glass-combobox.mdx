@@ -1,0 +1,110 @@
+---
+title: Liquid Glass Combobox
+description: A WebGPU/WebGL2 liquid glass combo box built on Liquid Glass Menu with morphing popup physics, checkmarks, and keyboard navigation.
+image: https://assets.jyotimoydas.in/images/blog-images/Liquid_search_mock.png
+category: components
+icon: liquid-glass-combobox
+createdAt: 2026-12-20
+updatedAt: 2026-12-20
+---
+
+<ComponentPreview
+  className="[&_[data-slot=component-preview]]:min-h-72 [&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-combobox-demo-01"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-combobox-block-01.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @jyotirmoydas/liquid-glass-combobox
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add the prerequisite Liquid Glass Menu</Step>
+
+Install `liquid-glass-menu` (which includes `liquid-glass-webgpu`). Using the shadcn CLI tab above installs and wires both automatically.
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource
+  name="liquid-glass-combobox"
+  title="components/liquid-glass-combobox.tsx"
+  showLineNumbers
+/>
+
+<Step>Update the import paths to match your project setup</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { useState } from "react";
+
+import { LiquidGlassCombobox } from "@/components/liquid-glass-combobox";
+```
+
+```tsx
+const SIZES = ["Small", "Medium", "Large"] as const;
+
+export function SizePicker() {
+  const [size, setSize] = useState("Small");
+
+  return (
+    <LiquidGlassCombobox
+      options={SIZES}
+      value={size}
+      onValueChange={setSize}
+    />
+  );
+}
+```
+
+## API Reference
+
+### LiquidGlassCombobox
+
+| Prop            | Type                                         | Default       | Description                                      |
+| --------------- | -------------------------------------------- | ------------- | ------------------------------------------------ |
+| `options`       | `(string \| LiquidGlassComboboxOption)[]`    |               | Selectable options.                              |
+| `value`         | `string`                                     |               | Controlled selected value.                       |
+| `defaultValue`  | `string`                                     | First option  | Initial value in uncontrolled mode.              |
+| `onValueChange` | `(value: string) => void`                    |               | Called when the selected option changes.         |
+| `placeholder`   | `string`                                     | `'Select...'` | Fallback label when nothing is selected.         |
+| `width`         | `number`                                     | `180`         | Width of the trigger button and menu in px.      |
+| `side`          | `'bottom' \| 'top' \| 'left' \| 'right'`     | `'bottom'`    | Preferred side relative to the trigger.          |
+| `align`         | `'start' \| 'center' \| 'end'`               | `'start'`     | Alignment along the chosen side.                 |
+| `sideOffset`    | `number`                                     | `0`           | Offset from the anchor edge in px (`0` morphs in-place). |
+| `disabled`      | `boolean`                                    | `false`       | Disables opening the combo box.                  |
+| `material`      | `'clear' \| 'tinted'`                        | `'clear'`     | Glass material preset.                           |
+| `tint`          | `number`                                     | `0`           | Surface tint opacity (`0` to `1`).               |
+
+## Examples
+
+### Options with Icons
+
+<ComponentPreview
+  className="mt-4 [&_[data-slot=component-preview]]:min-h-72 [&_[data-slot=component-preview]]:overflow-hidden"
+  name="liquid-glass-combobox-demo-02"
+  openInV0Url="https://jyotimoydas.in/r/liquid-glass-combobox-block-02.json"
+  codeCollapsible
+  remountOnThemeChange
+/>
