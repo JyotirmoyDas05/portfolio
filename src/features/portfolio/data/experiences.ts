@@ -57,7 +57,7 @@ export const EXPERIENCES: Experience[] = [
     positions: [
       {
         id: "c47f5903-88ae-4512-8a50-0b91b0cf99b6",
-        title: "Gauhati University institute of Science and Technology",
+        title: "Gauhati University Institute of Science and Technology",
         employmentPeriod: {
           start: "08.2024",
           end: "2028",
@@ -84,7 +84,7 @@ export const EXPERIENCES: Experience[] = [
       },
       {
         id: "70131ed8-36d9-4e54-8c78-eaed18240eca",
-        title: "Cambridge Internation School Guwahati",
+        title: "Cambridge International School Guwahati",
         employmentPeriod: {
           start: "06.2023",
           end: "04.2024",
