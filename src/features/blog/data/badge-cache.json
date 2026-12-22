@@ -1,11 +1,17 @@
 {
-  "generatedAt": "2026-12-20T16:32:31.823Z",
+  "generatedAt": "2026-12-22T06:38:37.711Z",
   "entries": {
     "src/features/blog/content/apple-hello-effect.mdx": {
       "isRecentlyCreated": false,
       "isRecentlyUpdated": true,
       "createdDate": "2025-12-26T07:20:11.000Z",
       "modifiedDate": "2026-12-19T07:21:38.000Z"
+    },
+    "src/features/blog/content/collapsing-toc.mdx": {
+      "isRecentlyCreated": false,
+      "isRecentlyUpdated": false,
+      "createdDate": null,
+      "modifiedDate": null
     },
     "src/features/blog/content/command-box.mdx": {
       "isRecentlyCreated": false,
@@ -38,16 +44,16 @@
       "modifiedDate": "2026-12-19T07:21:38.000Z"
     },
     "src/features/blog/content/liquid-glass-checkbox.mdx": {
-      "isRecentlyCreated": false,
+      "isRecentlyCreated": true,
       "isRecentlyUpdated": false,
-      "createdDate": null,
-      "modifiedDate": null
+      "createdDate": "2026-12-20T17:07:15.000Z",
+      "modifiedDate": "2026-12-20T17:07:15.000Z"
     },
     "src/features/blog/content/liquid-glass-combobox.mdx": {
-      "isRecentlyCreated": false,
+      "isRecentlyCreated": true,
       "isRecentlyUpdated": false,
-      "createdDate": null,
-      "modifiedDate": null
+      "createdDate": "2026-12-20T17:07:15.000Z",
+      "modifiedDate": "2026-12-20T17:07:15.000Z"
     },
     "src/features/blog/content/liquid-glass-dialog.mdx": {
       "isRecentlyCreated": true,
@@ -56,16 +62,16 @@
       "modifiedDate": "2026-12-19T07:21:38.000Z"
     },
     "src/features/blog/content/liquid-glass-menu.mdx": {
-      "isRecentlyCreated": false,
+      "isRecentlyCreated": true,
       "isRecentlyUpdated": false,
-      "createdDate": null,
-      "modifiedDate": null
+      "createdDate": "2026-12-20T17:07:15.000Z",
+      "modifiedDate": "2026-12-20T17:07:15.000Z"
     },
     "src/features/blog/content/liquid-glass-radio.mdx": {
-      "isRecentlyCreated": false,
+      "isRecentlyCreated": true,
       "isRecentlyUpdated": false,
-      "createdDate": null,
-      "modifiedDate": null
+      "createdDate": "2026-12-20T17:07:15.000Z",
+      "modifiedDate": "2026-12-20T17:07:15.000Z"
     },
     "src/features/blog/content/liquid-glass-searchbox.mdx": {
       "isRecentlyCreated": false,
@@ -83,12 +89,6 @@
       "isRecentlyCreated": true,
       "isRecentlyUpdated": false,
       "createdDate": "2026-12-19T07:21:38.000Z",
-      "modifiedDate": "2026-12-19T07:21:38.000Z"
-    },
-    "src/features/blog/content/scroll-fade-effect.mdx": {
-      "isRecentlyCreated": false,
-      "isRecentlyUpdated": true,
-      "createdDate": "2025-12-26T07:20:11.000Z",
       "modifiedDate": "2026-12-19T07:21:38.000Z"
     },
     "src/features/blog/content/shimmering-text.mdx": {

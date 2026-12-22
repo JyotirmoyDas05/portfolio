@@ -7,9 +7,9 @@ import {
 } from "@/components/components-registry-bar";
 import { ComponentsViewToggle } from "@/components/components-view-toggle";
 import { getPostsByCategory } from "@/features/blog/data/posts";
+import CollapsingTocDemo1 from "@/registry/examples/collapsing-toc-demo-01";
 import GitHubStarsDemo from "@/registry/examples/github-stars-demo";
 import LiquidGlassSwitchDemo1 from "@/registry/examples/liquid-glass-switch-demo-01";
-import ScrollFadeEffectDemo from "@/registry/examples/scroll-fade-effect-demo-01";
 import ShimmeringTextDemo2 from "@/registry/examples/shimmering-text-demo-02";
 import SlideToUnlockDemo1 from "@/registry/examples/slide-to-unlock-demo-01";
 import StatusIndicatorDemo01 from "@/registry/examples/status-indicator-demo-01";
@@ -144,11 +144,11 @@ export default function Page() {
         </GridItem>
 
         <GridItem
-          title="Scroll Fade Effect"
-          href="/components/scroll-fade-effect"
+          title="Collapsing TOC"
+          href="/components/collapsing-toc"
           className="lg:row-span-2"
         >
-          <ScrollFadeEffectDemo />
+          <CollapsingTocDemo1 />
         </GridItem>
 
         <GridItem

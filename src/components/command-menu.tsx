@@ -296,7 +296,7 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
       >
         <CommandMenuInput />
 
-        <CommandList className="min-h-80 supports-timeline-scroll:scroll-fade-effect-y">
+        <CommandList className="min-h-80">
           <CommandEmpty>No results found.</CommandEmpty>
 
           <CommandLinkGroup

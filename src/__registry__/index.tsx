@@ -241,12 +241,12 @@ export const Index: Record<string, any> = {
       type: "registry:component",
     }],
   },
-  "scroll-fade-effect": {
-    name: "scroll-fade-effect",
-    description: "A React component that adds a fade effect to content as you scroll.",
+  "collapsing-toc": {
+    name: "collapsing-toc",
+    description: "A minimal table of contents that collapses into a line of dashes while you scroll and reveals nested headings with a progressive blur on hover.",
     type: "registry:component",
     files: [{
-      path: "src/registry/scroll-fade-effect/scroll-fade-effect.tsx",
+      path: "src/registry/collapsing-toc/collapsing-toc.tsx",
       type: "registry:component",
     }],
   },
@@ -583,39 +583,21 @@ export const Index: Record<string, any> = {
       type: "registry:component",
     }],
   },
-  "scroll-fade-effect-block-01": {
-    name: "scroll-fade-effect-block-01",
-    description: "A vertical scroll fade over a long list of tags.",
+  "collapsing-toc-block-01": {
+    name: "collapsing-toc-block-01",
+    description: "A right-aligned collapsing table of contents over a scrollable article preview.",
     type: "registry:block",
     files: [{
-      path: "src/registry/examples/scroll-fade-effect-demo-01.tsx",
+      path: "src/registry/examples/collapsing-toc-demo-01.tsx",
       type: "registry:component",
     }],
   },
-  "scroll-fade-effect-block-02": {
-    name: "scroll-fade-effect-block-02",
-    description: "A horizontal scroll fade over a row of artwork.",
+  "collapsing-toc-block-02": {
+    name: "collapsing-toc-block-02",
+    description: "A left-aligned collapsing table of contents with nested headings.",
     type: "registry:block",
     files: [{
-      path: "src/registry/examples/scroll-fade-effect-demo-02.tsx",
-      type: "registry:component",
-    }],
-  },
-  "scroll-fade-effect-block-03": {
-    name: "scroll-fade-effect-block-03",
-    description: "A vertical scroll fade applied to the shadcn scroll area.",
-    type: "registry:block",
-    files: [{
-      path: "src/registry/examples/scroll-fade-effect-demo-03.tsx",
-      type: "registry:component",
-    }],
-  },
-  "scroll-fade-effect-block-04": {
-    name: "scroll-fade-effect-block-04",
-    description: "A horizontal scroll fade applied to the shadcn scroll area.",
-    type: "registry:block",
-    files: [{
-      path: "src/registry/examples/scroll-fade-effect-demo-04.tsx",
+      path: "src/registry/examples/collapsing-toc-demo-02.tsx",
       type: "registry:component",
     }],
   },
@@ -1019,45 +1001,25 @@ export const Index: Record<string, any> = {
     }],
     component: React.lazy(() => import("@/registry/examples/github-stars-demo.tsx")),
   },
-  "scroll-fade-effect-demo-01": {
-    name: "scroll-fade-effect-demo-01",
-    description: "A scroll fade effect demo with a list of tags.",
+  "collapsing-toc-demo-01": {
+    name: "collapsing-toc-demo-01",
+    description: "A right-aligned collapsing table of contents over a scrollable article preview.",
     type: "registry:example",
     files: [{
-      path: "src/registry/examples/scroll-fade-effect-demo-01.tsx",
+      path: "src/registry/examples/collapsing-toc-demo-01.tsx",
       type: "registry:example",
     }],
-    component: React.lazy(() => import("@/registry/examples/scroll-fade-effect-demo-01.tsx")),
+    component: React.lazy(() => import("@/registry/examples/collapsing-toc-demo-01.tsx")),
   },
-  "scroll-fade-effect-demo-02": {
-    name: "scroll-fade-effect-demo-02",
-    description: "A scroll fade effect demo with horizontal scrolling.",
+  "collapsing-toc-demo-02": {
+    name: "collapsing-toc-demo-02",
+    description: "A left-aligned collapsing table of contents with nested headings.",
     type: "registry:example",
     files: [{
-      path: "src/registry/examples/scroll-fade-effect-demo-02.tsx",
+      path: "src/registry/examples/collapsing-toc-demo-02.tsx",
       type: "registry:example",
     }],
-    component: React.lazy(() => import("@/registry/examples/scroll-fade-effect-demo-02.tsx")),
-  },
-  "scroll-fade-effect-demo-03": {
-    name: "scroll-fade-effect-demo-03",
-    description: "A scroll fade effect demo using shadcn/ui Scroll Area.",
-    type: "registry:example",
-    files: [{
-      path: "src/registry/examples/scroll-fade-effect-demo-03.tsx",
-      type: "registry:example",
-    }],
-    component: React.lazy(() => import("@/registry/examples/scroll-fade-effect-demo-03.tsx")),
-  },
-  "scroll-fade-effect-demo-04": {
-    name: "scroll-fade-effect-demo-04",
-    description: "A demo of ScrollFadeEffect with shadcn/ui Scroll Area (horizontal scrolling).",
-    type: "registry:example",
-    files: [{
-      path: "src/registry/examples/scroll-fade-effect-demo-04.tsx",
-      type: "registry:example",
-    }],
-    component: React.lazy(() => import("@/registry/examples/scroll-fade-effect-demo-04.tsx")),
+    component: React.lazy(() => import("@/registry/examples/collapsing-toc-demo-02.tsx")),
   },
   "dynamic-scroll-island-toc-demo": {
     name: "dynamic-scroll-island-toc-demo",

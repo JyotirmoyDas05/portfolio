@@ -272,33 +272,17 @@ export const blocks: Registry["items"] = [
     [registryItemUrl("liquid-glass-radio")]
   ),
   block(
-    "scroll-fade-effect-block-01",
-    "Scroll Fade Effect Block 01",
-    "A vertical scroll fade over a long list of tags.",
-    "scroll-fade-effect-demo-01",
-    [registryItemUrl("scroll-fade-effect"), "separator"]
+    "collapsing-toc-block-01",
+    "Collapsing TOC Block 01",
+    "A right-aligned collapsing table of contents over a scrollable article preview.",
+    "collapsing-toc-demo-01",
+    [registryItemUrl("collapsing-toc")]
   ),
   block(
-    "scroll-fade-effect-block-02",
-    "Scroll Fade Effect Block 02",
-    "A horizontal scroll fade over a row of artwork.",
-    "scroll-fade-effect-demo-02",
-    [registryItemUrl("scroll-fade-effect")],
-    "This demo loads images from images.unsplash.com. Add it to images.remotePatterns in next.config.ts, or replace the image URLs."
-  ),
-  block(
-    "scroll-fade-effect-block-03",
-    "Scroll Fade Effect Block 03",
-    "A vertical scroll fade applied to the shadcn scroll area.",
-    "scroll-fade-effect-demo-03",
-    [registryItemUrl("scroll-fade-effect"), "scroll-area", "separator"]
-  ),
-  block(
-    "scroll-fade-effect-block-04",
-    "Scroll Fade Effect Block 04",
-    "A horizontal scroll fade applied to the shadcn scroll area.",
-    "scroll-fade-effect-demo-04",
-    [registryItemUrl("scroll-fade-effect"), "scroll-area"],
-    "This demo loads images from images.unsplash.com. Add it to images.remotePatterns in next.config.ts, or replace the image URLs."
+    "collapsing-toc-block-02",
+    "Collapsing TOC Block 02",
+    "A left-aligned collapsing table of contents with nested headings.",
+    "collapsing-toc-demo-02",
+    [registryItemUrl("collapsing-toc")]
   ),
 ];

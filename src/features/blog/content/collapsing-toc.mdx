@@ -1,0 +1,117 @@
+---
+title: Collapsing TOC
+description: A minimal table of contents that collapses into a line of dashes while you scroll and reveals nested headings with a progressive blur on hover.
+category: components
+icon: collapsing-toc
+createdAt: 2026-12-22
+updatedAt: 2026-12-22
+---
+
+<ComponentPreview
+  name="collapsing-toc-demo-01"
+  openInV0Url="https://jyotimoydas.in/r/collapsing-toc-block-01.json"
+  codeCollapsible
+/>
+
+## Features
+
+- **Collapses to dashes while reading**: Stays quiet at the viewport edge and expands on hover or keyboard focus (`:has(:focus-visible)`).
+- **Hierarchy via dash length**: Shares a common left or right baseline (`side="right"` by default), with longer dashes for main topics and shorter dashes for subtopics.
+- **Progressive blur reveal**: Staggered row height, opacity, blur, and horizontal slide transitions driven by pure CSS.
+- **Scrollbar-free long outlines**: Hidden scrollbar with dynamic top/bottom edge fades, active-item auto-centering, and zero-shift edge-zone pointer panning.
+- **Window or container scoped**: Tracks `window` scrolling by default, or any scrollable container via `containerRef`.
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @jyotirmoydas/collapsing-toc
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies</Step>
+
+```bash
+npm install cn
+```
+
+<Step>Add the CSS rules to your stylesheet</Step>
+
+<ComponentSource
+  src="src/styles/collapsing-toc.css"
+  title="globals.css"
+  showLineNumbers
+/>
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource
+  name="collapsing-toc"
+  title="components/jyotirmoydas/collapsing-toc.tsx"
+  showLineNumbers
+  collapsible={false}
+/>
+
+<Step>Update the import paths to match your project setup</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { CollapsingToc } from "@/components/collapsing-toc";
+```
+
+```tsx
+<CollapsingToc items={toc} side="right" />
+```
+
+## API Reference
+
+### Props
+
+| Prop           | Type                             | Default      | Description                                                       |
+| -------------- | -------------------------------- | ------------ | ----------------------------------------------------------------- |
+| `items`        | `CollapsingTocItem[]`            | required     | Headings to display (compatible with `fumadocs-core` TOC output). |
+| `side`         | `"left" \| "right"`              | `"right"`    | Viewport edge placement and common dash baseline alignment.       |
+| `containerRef` | `RefObject<HTMLElement \| null>` | `undefined`  | Optional scrollable container to track instead of `window`.       |
+| `scrollOffset` | `number`                         | `104`        | Top offset in pixels used to determine the active heading.        |
+| `className`    | `string`                         | `undefined`  | Additional class names for the `<nav>` wrapper.                   |
+
+### CollapsingTocItem
+
+```tsx
+interface CollapsingTocItem {
+  url: string; // Hash anchor, e.g. "#introduction"
+  title: ReactNode; // Heading label
+  depth: number; // Heading level (1, 2, 3...)
+}
+```
+
+## Examples
+
+### Left-Aligned Baseline
+
+<ComponentPreview
+  name="collapsing-toc-demo-02"
+  openInV0Url="https://jyotimoydas.in/r/collapsing-toc-block-02.json"
+  codeCollapsible
+/>
+
+## Credits
+
+- Design and motion inspired by [Noe Chague](https://noechague.com/writing/the-living-balance)

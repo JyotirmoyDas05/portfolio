@@ -324,101 +324,121 @@ export const components: Registry["items"] = [
     docs: "https://jyotimoydas.in/components/github-stars",
   },
   {
-    name: "scroll-fade-effect",
+    name: "collapsing-toc",
     type: "registry:component",
     description:
-      "A React component that adds a fade effect to content as you scroll.",
-    title: "Scroll Fade Effect",
+      "A minimal table of contents that collapses into a line of dashes while you scroll and reveals nested headings with a progressive blur on hover.",
+    title: "Collapsing TOC",
     author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
     dependencies: ["cn"],
     files: [
       {
-        path: "scroll-fade-effect/scroll-fade-effect.tsx",
+        path: "collapsing-toc/collapsing-toc.tsx",
         type: "registry:component",
       },
     ],
     css: {
-      "@property --top-mask-height": {
-        syntax: '"<length>"',
-        inherits: "true",
-        "initial-value": "0px",
+      ".collapsing-toc": {
+        "--toc-ease-reveal": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "--toc-reveal-blur": "4px",
+        "--toc-reveal-shift": "-4px",
+        "--toc-reveal-step": "35ms",
+        "--toc-reveal-row": "height 0.3s var(--toc-ease-reveal)",
+        "--toc-reveal-enter":
+          "opacity 0.4s ease, filter 0.55s var(--toc-ease-reveal), translate 0.55s var(--toc-ease-reveal)",
+        "--toc-reveal-exit":
+          "opacity 0.15s ease, filter 0.3s var(--toc-ease-reveal), translate 0.3s var(--toc-ease-reveal)",
       },
-      "@property --bottom-mask-height": {
-        syntax: '"<length>"',
-        inherits: "true",
-        "initial-value": "64px",
+      '.collapsing-toc[data-side="right"]': {
+        "--toc-reveal-shift": "4px",
       },
-      "@property --left-mask-width": {
-        syntax: '"<length>"',
-        inherits: "true",
-        "initial-value": "0px",
-      },
-      "@property --right-mask-width": {
-        syntax: '"<length>"',
-        inherits: "true",
-        "initial-value": "64px",
-      },
-      "@layer base": {
-        "@keyframes show-top-mask": {
-          to: {
-            "--top-mask-height": "var(--mask-height)",
-          },
-        },
-        "@keyframes hide-bottom-mask": {
-          to: {
-            "--bottom-mask-height": "0px",
-          },
-        },
-        "@keyframes show-left-mask": {
-          to: {
-            "--left-mask-width": "var(--mask-width)",
-          },
-        },
-        "@keyframes hide-right-mask": {
-          to: {
-            "--right-mask-width": "0px",
-          },
-        },
-      },
-      "@utility scroll-fade-effect-y": {
-        "--mask-height": "64px",
-        "--mask-offset-top": "0px",
-        "--mask-offset-bottom": "0px",
-        "--scroll-buffer": "2rem",
+      ".collapsing-toc-backdrop": {
+        position: "absolute",
+        inset: "-10px -14px",
+        "z-index": "0",
+        "pointer-events": "none",
+        "background-color":
+          "color-mix(in srgb, var(--background) 68%, transparent)",
+        "-webkit-backdrop-filter": "blur(14px) saturate(1.2)",
+        "backdrop-filter": "blur(14px) saturate(1.2)",
         "mask-image":
-          "linear-gradient(to top, transparent, black 90%), linear-gradient(to bottom, transparent 0%, black 100%), linear-gradient(black, black)",
-        "mask-size":
-          "100% var(--top-mask-height), 100% var(--bottom-mask-height), 100% 100%",
-        "mask-repeat": "no-repeat, no-repeat, no-repeat",
-        "mask-position":
-          "0 var(--mask-offset-top), 0 calc(100% - var(--mask-offset-bottom)), 0 0",
-        "mask-composite": "exclude",
-        "animation-name": "show-top-mask, hide-bottom-mask",
-        "animation-timeline": "scroll(self), scroll(self)",
-        "animation-range":
-          "0 var(--scroll-buffer), calc(100% - var(--scroll-buffer)) 100%",
-        "animation-fill-mode": "both",
+          "linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%), linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%)",
+        "mask-composite": "intersect",
+        "-webkit-mask-image":
+          "linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%), linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%)",
+        "-webkit-mask-composite": "source-in",
+        opacity: "0",
+        transition: "opacity 0.25s var(--toc-ease-reveal)",
       },
-      "@utility scroll-fade-effect-x": {
-        "--mask-width": "64px",
-        "--mask-offset-left": "0px",
-        "--mask-offset-right": "0px",
-        "--scroll-buffer": "2rem",
-        "mask-image":
-          "linear-gradient(to left, transparent, black 90%), linear-gradient(to right, transparent 0%, black 100%), linear-gradient(black, black)",
-        "mask-size":
-          "var(--left-mask-width) 100%, var(--right-mask-width) 100%, 100% 100%",
-        "mask-repeat": "no-repeat, no-repeat, no-repeat",
-        "mask-position":
-          "var(--mask-offset-left) 0, calc(100% - var(--mask-offset-right)) 0, 0 0",
-        "mask-composite": "exclude",
-        "animation-name": "show-left-mask, hide-right-mask",
-        "animation-timeline": "scroll(self inline), scroll(self inline)",
-        "animation-range":
-          "0 var(--scroll-buffer), calc(100% - var(--scroll-buffer)) 100%",
-        "animation-fill-mode": "both",
+      ".collapsing-toc:hover .collapsing-toc-backdrop, .collapsing-toc:has(:focus-visible) .collapsing-toc-backdrop":
+        {
+          opacity: "1",
+        },
+      ".collapsing-toc-scroll": {
+        position: "relative",
+        "z-index": "1",
+        "overflow-y": "auto",
+        "overscroll-behavior": "contain",
+        "scrollbar-width": "none",
+        "-ms-overflow-style": "none",
       },
+      ".collapsing-toc-scroll::-webkit-scrollbar": {
+        display: "none",
+      },
+      ".collapsing-toc-list": {
+        display: "flex",
+        "flex-direction": "column",
+        gap: "0",
+        transition: "gap 0.45s var(--toc-ease-reveal)",
+      },
+      ".collapsing-toc:hover .collapsing-toc-list, .collapsing-toc:has(:focus-visible) .collapsing-toc-list":
+        {
+          gap: "4px",
+        },
+      ".collapsing-toc-row": {
+        height: "10px",
+        overflow: "hidden",
+        transition: "var(--toc-reveal-row), background-color 0.2s ease-out",
+      },
+      ".collapsing-toc:hover .collapsing-toc-row, .collapsing-toc:has(:focus-visible) .collapsing-toc-row":
+        {
+          height: "24px",
+          "transition-delay":
+            "calc(min(var(--toc-i, 0), 10) * var(--toc-reveal-step)), 0s",
+        },
+      ".collapsing-toc-dash-wrap": {
+        "transform-origin": "0 50%",
+        transition: "opacity 0.25s ease, scale 0.3s var(--toc-ease-reveal)",
+      },
+      '.collapsing-toc[data-side="right"] .collapsing-toc-dash-wrap': {
+        "transform-origin": "100% 50%",
+      },
+      ".collapsing-toc:hover .collapsing-toc-dash-wrap, .collapsing-toc:has(:focus-visible) .collapsing-toc-dash-wrap":
+        {
+          opacity: "0",
+          scale: "0.15 1",
+        },
+      ".collapsing-toc-hairline": {
+        height: "1.5px",
+      },
+      ".collapsing-toc-label": {
+        opacity: "0",
+        filter: "blur(var(--toc-reveal-blur))",
+        translate: "var(--toc-reveal-shift) -50%",
+        "will-change": "opacity, filter, translate",
+        transition: "var(--toc-reveal-exit), color 0.2s ease-out",
+      },
+      ".collapsing-toc:hover .collapsing-toc-label, .collapsing-toc:has(:focus-visible) .collapsing-toc-label":
+        {
+          opacity: "1",
+          filter: "blur(0px)",
+          translate: "0 -50%",
+          transition: "var(--toc-reveal-enter), color 0.2s ease-out",
+          "transition-delay":
+            "calc(min(var(--toc-i, 0), 10) * var(--toc-reveal-step)), calc(min(var(--toc-i, 0), 10) * var(--toc-reveal-step)), calc(min(var(--toc-i, 0), 10) * var(--toc-reveal-step)), 0s",
+        },
     },
+    docs: "https://jyotimoydas.in/components/collapsing-toc",
   },
   {
     name: "dynamic-scroll-island-toc",

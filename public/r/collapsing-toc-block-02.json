@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsing-toc-block-02",
+  "title": "Collapsing TOC Block 02",
+  "description": "A left-aligned collapsing table of contents with nested headings.",
+  "registryDependencies": ["https://jyotimoydas.in/r/collapsing-toc.json"],
+  "files": [
+    {
+      "path": "src/registry/examples/collapsing-toc-demo-02.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\n\nimport {\n  CollapsingToc,\n  type CollapsingTocItem,\n} from \"@/registry/collapsing-toc/collapsing-toc\";\n\nconst SECTIONS: (CollapsingTocItem & { body: string })[] = [\n  {\n    url: \"#toc-left-overview\",\n    title: \"Overview\",\n    depth: 2,\n    body: \"Set side='left' to anchor the dash baseline on the left edge, mirroring the reveal direction and dash collapse origin.\",\n  },\n  {\n    url: \"#toc-left-hierarchy\",\n    title: \"Nested Headings\",\n    depth: 3,\n    body: \"Deeper headings render shorter dashes on the same left spine and indent neatly when expanded.\",\n  },\n  {\n    url: \"#toc-left-keyboard\",\n    title: \"Keyboard Support\",\n    depth: 2,\n    body: \"Tabbing into the outline expands it via :has(:focus-visible), while pointer clicks blur automatically so it collapses on mouse leave.\",\n  },\n  {\n    url: \"#toc-left-summary\",\n    title: \"Summary\",\n    depth: 2,\n    body: \"Works with window scrolling on full articles or scoped to any scrollable container via containerRef.\",\n  },\n];\n\nexport default function CollapsingTocDemo2() {\n  const scrollRef = useRef<HTMLDivElement>(null);\n\n  return (\n    <div className=\"relative h-72 w-full max-w-md overflow-hidden rounded-xl border border-border bg-background\">\n      <CollapsingToc\n        items={SECTIONS}\n        side=\"left\"\n        containerRef={scrollRef}\n        scrollOffset={48}\n      />\n\n      <div\n        ref={scrollRef}\n        className=\"no-scrollbar h-full overflow-y-auto px-5 py-4 pl-14\"\n      >\n        <div className=\"space-y-6 pb-20\">\n          {SECTIONS.map((section) => {\n            const id = section.url.slice(1);\n            return (\n              <section key={id} id={id} className=\"space-y-1.5\">\n                <h3 className=\"text-[13px] font-medium text-foreground\">\n                  {section.title}\n                </h3>\n                <p className=\"text-xs leading-relaxed text-muted-foreground\">\n                  {section.body}\n                </p>\n              </section>\n            );\n          })}\n        </div>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

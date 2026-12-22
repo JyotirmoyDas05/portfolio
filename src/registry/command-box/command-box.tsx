@@ -222,13 +222,7 @@ export function CommandBoxList({
   ...props
 }: React.ComponentProps<typeof CommandList>) {
   return (
-    <CommandList
-      className={cn(
-        "min-h-80 supports-timeline-scroll:scroll-fade-effect-y",
-        className
-      )}
-      {...props}
-    >
+    <CommandList className={cn("min-h-80", className)} {...props}>
       {children}
     </CommandList>
   );

@@ -14,7 +14,6 @@ import {
 } from "@/components/base/ui/tooltip";
 import { InlineTOC } from "@/components/inline-toc";
 import { MDX } from "@/components/mdx";
-import { ArticleToc } from "@/components/toc";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { Prose } from "@/components/ui/typography";
@@ -30,6 +29,7 @@ import {
 import type { Post } from "@/features/blog/types/post";
 import { USER } from "@/features/portfolio/data/user";
 import { cn } from "@/lib/utils";
+import { CollapsingToc } from "@/registry/collapsing-toc/collapsing-toc";
 
 export async function generateStaticParams() {
   const posts = getAllPosts();
@@ -232,8 +232,8 @@ export default async function Page({
           </div>
         </Prose>
 
-        {/* Sticky TOC sidebar */}
-        <ArticleToc items={toc} />
+        {/* Collapsing TOC sidebar */}
+        <CollapsingToc items={toc} side="right" />
       </div>
 
       <div className="screen-line-before h-4 w-full" />

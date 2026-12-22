@@ -1,0 +1,106 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsing-toc",
+  "title": "Collapsing TOC",
+  "author": "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+  "description": "A minimal table of contents that collapses into a line of dashes while you scroll and reveals nested headings with a progressive blur on hover.",
+  "dependencies": ["cn"],
+  "files": [
+    {
+      "path": "src/registry/collapsing-toc/collapsing-toc.tsx",
+      "content": "\"use client\";\n\nimport { cn } from \"cn\";\nimport type { CSSProperties, ReactNode, RefObject } from \"react\";\nimport { useCallback, useEffect, useMemo, useRef, useState } from \"react\";\n\nexport interface CollapsingTocItem {\n  url: string;\n  title: ReactNode;\n  depth: number;\n}\n\nexport interface CollapsingTocProps {\n  /** Heading items (compatible with fumadocs-core getTableOfContents) */\n  items: CollapsingTocItem[];\n  /** Edge placement and dash baseline alignment */\n  side?: \"left\" | \"right\";\n  /** Optional scroll container ref (defaults to window) */\n  containerRef?: RefObject<HTMLElement | null>;\n  /** Viewport/container top offset (px) for active heading detection */\n  scrollOffset?: number;\n  /** Additional classes for the nav wrapper */\n  className?: string;\n}\n\ninterface NormalizedEntry {\n  id: string;\n  title: string;\n  level: number;\n}\n\nfunction nodeToString(node: ReactNode): string {\n  if (typeof node === \"string\") return node;\n  if (typeof node === \"number\") return String(node);\n  if (Array.isArray(node)) {\n    return node.map((n) => nodeToString(n as ReactNode)).join(\"\");\n  }\n  if (node && typeof node === \"object\" && \"props\" in node) {\n    const element = node as { props?: { children?: ReactNode } };\n    return nodeToString(element.props?.children);\n  }\n  return \"\";\n}\n\nconst EDGE_ZONE_PX = 52;\nconst MAX_PAN_PX_PER_SEC = 280;\nconst PAN_ARM_DELAY_MS = 240;\n\nexport function CollapsingToc({\n  items,\n  side = \"right\",\n  containerRef,\n  scrollOffset = 104,\n  className,\n}: CollapsingTocProps) {\n  const entries = useMemo<NormalizedEntry[]>(() => {\n    if (items.length === 0) return [];\n    const minDepth = Math.min(...items.map((item) => item.depth));\n\n    return items.map((item) => ({\n      id: item.url.replace(/^#/, \"\"),\n      title: nodeToString(item.title),\n      level: Math.min(2, Math.max(0, item.depth - minDepth)),\n    }));\n  }, [items]);\n\n  const [activeId, setActiveId] = useState(entries[0]?.id ?? \"\");\n  const [fadeMask, setFadeMask] = useState<{ top: boolean; bottom: boolean }>({\n    top: false,\n    bottom: false,\n  });\n\n  const scrollRef = useRef<HTMLDivElement>(null);\n  const itemRefs = useRef(new Map<string, HTMLAnchorElement | null>());\n  const isHoveredRef = useRef(false);\n  const panArmedAtRef = useRef(0);\n  const panVelocityRef = useRef(0);\n  const panRafRef = useRef(0);\n\n  const updateScrollFades = useCallback(() => {\n    const el = scrollRef.current;\n    if (!el) return;\n    const hasOverflow = el.scrollHeight > el.clientHeight + 2;\n    if (!hasOverflow) {\n      setFadeMask((prev) =>\n        prev.top || prev.bottom ? { top: false, bottom: false } : prev\n      );\n      return;\n    }\n    const top = el.scrollTop > 4;\n    const bottom = el.scrollTop + el.clientHeight < el.scrollHeight - 4;\n    setFadeMask((prev) =>\n      prev.top === top && prev.bottom === bottom ? prev : { top, bottom }\n    );\n  }, []);\n\n  const stopEdgePan = useCallback(() => {\n    panVelocityRef.current = 0;\n    if (panRafRef.current) {\n      cancelAnimationFrame(panRafRef.current);\n      panRafRef.current = 0;\n    }\n  }, []);\n\n  const startEdgePanLoop = useCallback(() => {\n    if (panRafRef.current) return;\n    let lastTime = performance.now();\n\n    const step = (now: number) => {\n      const dt = Math.min(48, now - lastTime) / 1000;\n      lastTime = now;\n\n      const el = scrollRef.current;\n      const vel = panVelocityRef.current;\n\n      if (!el || !isHoveredRef.current || Math.abs(vel) < 1) {\n        panRafRef.current = 0;\n        return;\n      }\n\n      if (now >= panArmedAtRef.current) {\n        const nextTop = el.scrollTop + vel * dt;\n        const maxTop = el.scrollHeight - el.clientHeight;\n        el.scrollTop = Math.max(0, Math.min(maxTop, nextTop));\n        updateScrollFades();\n      }\n\n      panRafRef.current = requestAnimationFrame(step);\n    };\n\n    panRafRef.current = requestAnimationFrame(step);\n  }, [updateScrollFades]);\n\n  const handlePointerMove = useCallback(\n    (e: React.PointerEvent<HTMLElement>) => {\n      const el = scrollRef.current;\n      if (!el || !isHoveredRef.current) return;\n\n      const maxScroll = el.scrollHeight - el.clientHeight;\n      if (maxScroll <= 2) {\n        stopEdgePan();\n        return;\n      }\n\n      const rect = el.getBoundingClientRect();\n      const relY = e.clientY - rect.top;\n      const edge = Math.min(EDGE_ZONE_PX, rect.height * 0.18);\n\n      let velocity = 0;\n      if (relY < edge && el.scrollTop > 0) {\n        const t = Math.max(0, Math.min(1, (edge - relY) / edge));\n        velocity = -(t * t) * MAX_PAN_PX_PER_SEC;\n      } else if (relY > rect.height - edge && el.scrollTop < maxScroll) {\n        const t = Math.max(\n          0,\n          Math.min(1, (relY - (rect.height - edge)) / edge)\n        );\n        velocity = t * t * MAX_PAN_PX_PER_SEC;\n      }\n\n      panVelocityRef.current = velocity;\n      if (Math.abs(velocity) >= 1) {\n        startEdgePanLoop();\n      } else {\n        stopEdgePan();\n      }\n    },\n    [startEdgePanLoop, stopEdgePan]\n  );\n\n  useEffect(() => {\n    if (entries.length === 0) return;\n\n    const container = containerRef?.current ?? null;\n\n    const update = () => {\n      if (container) {\n        const maxScroll = container.scrollHeight - container.clientHeight;\n        if (maxScroll > 0 && container.scrollTop >= maxScroll - 16) {\n          setActiveId(entries[entries.length - 1].id);\n          return;\n        }\n\n        const containerTop = container.getBoundingClientRect().top;\n        let current = entries[0].id;\n        for (const entry of entries) {\n          const el = container.querySelector<HTMLElement>(\n            `[id=\"${CSS.escape(entry.id)}\"]`\n          );\n          if (\n            el &&\n            el.getBoundingClientRect().top - containerTop <= scrollOffset\n          ) {\n            current = entry.id;\n          }\n        }\n        setActiveId(current);\n        return;\n      }\n\n      const docHeight =\n        document.documentElement.scrollHeight - window.innerHeight;\n      if (docHeight > 0 && window.scrollY >= docHeight - 24) {\n        setActiveId(entries[entries.length - 1].id);\n        return;\n      }\n\n      let current = entries[0].id;\n      for (const entry of entries) {\n        const el = document.getElementById(entry.id);\n        if (el && el.getBoundingClientRect().top <= scrollOffset) {\n          current = entry.id;\n        }\n      }\n      setActiveId(current);\n    };\n\n    let rafId = 0;\n    const onScroll = () => {\n      cancelAnimationFrame(rafId);\n      rafId = requestAnimationFrame(update);\n    };\n\n    update();\n    const target: EventTarget = container ?? window;\n    target.addEventListener(\"scroll\", onScroll, { passive: true });\n    window.addEventListener(\"resize\", onScroll, { passive: true });\n\n    return () => {\n      cancelAnimationFrame(rafId);\n      target.removeEventListener(\"scroll\", onScroll);\n      window.removeEventListener(\"resize\", onScroll);\n    };\n  }, [entries, containerRef, scrollOffset]);\n\n  // Auto-center active item only while collapsed\n  useEffect(() => {\n    if (isHoveredRef.current) return;\n    const container = scrollRef.current;\n    const activeEl = itemRefs.current.get(activeId);\n    if (!container || !activeEl) return;\n\n    const itemRect = activeEl.getBoundingClientRect();\n    const containerRect = container.getBoundingClientRect();\n    const targetTop =\n      container.scrollTop +\n      (itemRect.top - containerRect.top) -\n      container.clientHeight / 2 +\n      itemRect.height / 2;\n\n    container.scrollTo({\n      top: Math.max(0, targetTop),\n      behavior: \"smooth\",\n    });\n\n    const timer = setTimeout(updateScrollFades, 250);\n    return () => clearTimeout(timer);\n  }, [activeId, updateScrollFades]);\n\n  useEffect(() => {\n    const raf = requestAnimationFrame(updateScrollFades);\n    window.addEventListener(\"resize\", updateScrollFades);\n    return () => {\n      cancelAnimationFrame(raf);\n      window.removeEventListener(\"resize\", updateScrollFades);\n      stopEdgePan();\n    };\n  }, [updateScrollFades, stopEdgePan]);\n\n  if (entries.length === 0) return null;\n\n  const isScoped = containerRef !== undefined;\n  const maskGradient =\n    fadeMask.top && fadeMask.bottom\n      ? \"linear-gradient(to bottom, transparent 0, black 28px, black calc(100% - 28px), transparent 100%)\"\n      : fadeMask.top\n        ? \"linear-gradient(to bottom, transparent 0, black 28px, black 100%)\"\n        : fadeMask.bottom\n          ? \"linear-gradient(to bottom, black 0, black calc(100% - 28px), transparent 100%)\"\n          : undefined;\n\n  return (\n    <nav\n      aria-label=\"Table of contents\"\n      data-side={side}\n      onMouseEnter={() => {\n        isHoveredRef.current = true;\n        panArmedAtRef.current = performance.now() + PAN_ARM_DELAY_MS;\n        setTimeout(updateScrollFades, 260);\n      }}\n      onMouseLeave={() => {\n        isHoveredRef.current = false;\n        stopEdgePan();\n      }}\n      onPointerMove={handlePointerMove}\n      className={cn(\n        \"collapsing-toc group/toc z-40\",\n        isScoped\n          ? cn(\"absolute top-4 w-48\", side === \"right\" ? \"right-3\" : \"left-3\")\n          : cn(\n              \"fixed top-36 hidden w-56 xl:block 2xl:w-64\",\n              side === \"right\" ? \"right-6 2xl:right-8\" : \"left-6 2xl:left-8\"\n            ),\n        className\n      )}\n    >\n      <div aria-hidden=\"true\" className=\"collapsing-toc-backdrop\" />\n\n      <div\n        ref={scrollRef}\n        onScroll={updateScrollFades}\n        style={\n          maskGradient\n            ? { maskImage: maskGradient, WebkitMaskImage: maskGradient }\n            : undefined\n        }\n        className={cn(\n          \"collapsing-toc-scroll py-1\",\n          isScoped ? \"max-h-72\" : \"max-h-[calc(100vh-12rem)]\"\n        )}\n      >\n        <div className=\"collapsing-toc-list\">\n          {entries.map((entry, idx) => {\n            const isActive = entry.id === activeId;\n            const dashWidthClass = isActive\n              ? \"w-7 bg-foreground\"\n              : entry.level === 0\n                ? \"w-4 bg-muted-foreground/50\"\n                : entry.level === 1\n                  ? \"w-2.5 bg-muted-foreground/35\"\n                  : \"w-1.5 bg-muted-foreground/25\";\n\n            return (\n              <a\n                key={entry.id}\n                ref={(el) => {\n                  itemRefs.current.set(entry.id, el);\n                }}\n                href={`#${entry.id}`}\n                data-active={isActive || undefined}\n                style={{ \"--toc-i\": idx } as CSSProperties}\n                onClick={(e) => {\n                  e.preventDefault();\n                  if (e.detail > 0) e.currentTarget.blur();\n\n                  const container = containerRef?.current;\n                  if (container) {\n                    const targetEl = container.querySelector<HTMLElement>(\n                      `[id=\"${CSS.escape(entry.id)}\"]`\n                    );\n                    if (!targetEl) return;\n                    const top =\n                      targetEl.getBoundingClientRect().top -\n                      container.getBoundingClientRect().top +\n                      container.scrollTop -\n                      16;\n                    container.scrollTo({\n                      top: Math.max(0, top),\n                      behavior: \"smooth\",\n                    });\n                    return;\n                  }\n\n                  const el = document.getElementById(entry.id);\n                  if (!el) return;\n                  el.scrollIntoView({ behavior: \"smooth\", block: \"start\" });\n                  window.history.replaceState(null, \"\", `#${entry.id}`);\n                }}\n                className={cn(\n                  \"collapsing-toc-row group/entry relative flex items-center rounded-lg px-3\",\n                  side === \"right\" && \"justify-end\",\n                  \"hover:bg-accent/70\"\n                )}\n              >\n                <span\n                  className={cn(\n                    \"collapsing-toc-dash-wrap flex w-7 shrink-0 items-center\",\n                    side === \"right\" && \"justify-end\"\n                  )}\n                >\n                  <span\n                    data-dash=\"true\"\n                    className={cn(\n                      \"collapsing-toc-hairline shrink-0 rounded-full transition-[width,background-color] duration-200 ease-out\",\n                      dashWidthClass\n                    )}\n                  />\n                </span>\n\n                <span\n                  style={{\n                    left: 12 + entry.level * 12,\n                  }}\n                  className={cn(\n                    \"collapsing-toc-label absolute top-1/2 right-3 truncate\",\n                    entry.level === 2 ? \"text-xs\" : \"text-[0.8125rem]\",\n                    isActive\n                      ? \"font-medium text-foreground\"\n                      : entry.level === 0\n                        ? \"text-muted-foreground group-hover/entry:text-foreground\"\n                        : \"text-muted-foreground/80 group-hover/entry:text-foreground\"\n                  )}\n                >\n                  {entry.title}\n                </span>\n              </a>\n            );\n          })}\n        </div>\n      </div>\n    </nav>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "css": {
+    ".collapsing-toc": {
+      "--toc-ease-reveal": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--toc-reveal-blur": "4px",
+      "--toc-reveal-shift": "-4px",
+      "--toc-reveal-step": "35ms",
+      "--toc-reveal-row": "height 0.3s var(--toc-ease-reveal)",
+      "--toc-reveal-enter": "opacity 0.4s ease, filter 0.55s var(--toc-ease-reveal), translate 0.55s var(--toc-ease-reveal)",
+      "--toc-reveal-exit": "opacity 0.15s ease, filter 0.3s var(--toc-ease-reveal), translate 0.3s var(--toc-ease-reveal)"
+    },
+    ".collapsing-toc[data-side=\"right\"]": {
+      "--toc-reveal-shift": "4px"
+    },
+    ".collapsing-toc-backdrop": {
+      "position": "absolute",
+      "inset": "-10px -14px",
+      "z-index": "0",
+      "pointer-events": "none",
+      "background-color": "color-mix(in srgb, var(--background) 68%, transparent)",
+      "-webkit-backdrop-filter": "blur(14px) saturate(1.2)",
+      "backdrop-filter": "blur(14px) saturate(1.2)",
+      "mask-image": "linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%), linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%)",
+      "mask-composite": "intersect",
+      "-webkit-mask-image": "linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%), linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%)",
+      "-webkit-mask-composite": "source-in",
+      "opacity": "0",
+      "transition": "opacity 0.25s var(--toc-ease-reveal)"
+    },
+    ".collapsing-toc:hover .collapsing-toc-backdrop, .collapsing-toc:has(:focus-visible) .collapsing-toc-backdrop": {
+      "opacity": "1"
+    },
+    ".collapsing-toc-scroll": {
+      "position": "relative",
+      "z-index": "1",
+      "overflow-y": "auto",
+      "overscroll-behavior": "contain",
+      "scrollbar-width": "none",
+      "-ms-overflow-style": "none"
+    },
+    ".collapsing-toc-scroll::-webkit-scrollbar": {
+      "display": "none"
+    },
+    ".collapsing-toc-list": {
+      "display": "flex",
+      "flex-direction": "column",
+      "gap": "0",
+      "transition": "gap 0.45s var(--toc-ease-reveal)"
+    },
+    ".collapsing-toc:hover .collapsing-toc-list, .collapsing-toc:has(:focus-visible) .collapsing-toc-list": {
+      "gap": "4px"
+    },
+    ".collapsing-toc-row": {
+      "height": "10px",
+      "overflow": "hidden",
+      "transition": "var(--toc-reveal-row), background-color 0.2s ease-out"
+    },
+    ".collapsing-toc:hover .collapsing-toc-row, .collapsing-toc:has(:focus-visible) .collapsing-toc-row": {
+      "height": "24px",
+      "transition-delay": "calc(min(var(--toc-i, 0), 10) * var(--toc-reveal-step)), 0s"
+    },
+    ".collapsing-toc-dash-wrap": {
+      "transform-origin": "0 50%",
+      "transition": "opacity 0.25s ease, scale 0.3s var(--toc-ease-reveal)"
+    },
+    ".collapsing-toc[data-side=\"right\"] .collapsing-toc-dash-wrap": {
+      "transform-origin": "100% 50%"
+    },
+    ".collapsing-toc:hover .collapsing-toc-dash-wrap, .collapsing-toc:has(:focus-visible) .collapsing-toc-dash-wrap": {
+      "opacity": "0",
+      "scale": "0.15 1"
+    },
+    ".collapsing-toc-hairline": {
+      "height": "1.5px"
+    },
+    ".collapsing-toc-label": {
+      "opacity": "0",
+      "filter": "blur(var(--toc-reveal-blur))",
+      "translate": "var(--toc-reveal-shift) -50%",
+      "will-change": "opacity, filter, translate",
+      "transition": "var(--toc-reveal-exit), color 0.2s ease-out"
+    },
+    ".collapsing-toc:hover .collapsing-toc-label, .collapsing-toc:has(:focus-visible) .collapsing-toc-label": {
+      "opacity": "1",
+      "filter": "blur(0px)",
+      "translate": "0 -50%",
+      "transition": "var(--toc-reveal-enter), color 0.2s ease-out",
+      "transition-delay": "calc(min(var(--toc-i, 0), 10) * var(--toc-reveal-step)), calc(min(var(--toc-i, 0), 10) * var(--toc-reveal-step)), calc(min(var(--toc-i, 0), 10) * var(--toc-reveal-step)), 0s"
+    }
+  },
+  "docs": "https://jyotimoydas.in/components/collapsing-toc",
+  "type": "registry:component"
+}

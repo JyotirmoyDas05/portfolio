@@ -456,54 +456,27 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "scroll-fade-effect-demo-01",
-    type: "registry:example",
-    description: "A scroll fade effect demo with a list of tags.",
-    registryDependencies: ["@jyotirmoydas/scroll-fade-effect"],
-    files: [
-      {
-        path: "examples/scroll-fade-effect-demo-01.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "scroll-fade-effect-demo-02",
-    type: "registry:example",
-    description: "A scroll fade effect demo with horizontal scrolling.",
-    registryDependencies: ["@jyotirmoydas/scroll-fade-effect"],
-    files: [
-      {
-        path: "examples/scroll-fade-effect-demo-02.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "scroll-fade-effect-demo-03",
-    type: "registry:example",
-    description: "A scroll fade effect demo using shadcn/ui Scroll Area.",
-    registryDependencies: [
-      "@jyotirmoydas/scroll-fade-effect",
-      "scroll-area",
-      "separator",
-    ],
-    files: [
-      {
-        path: "examples/scroll-fade-effect-demo-03.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "scroll-fade-effect-demo-04",
+    name: "collapsing-toc-demo-01",
     type: "registry:example",
     description:
-      "A demo of ScrollFadeEffect with shadcn/ui Scroll Area (horizontal scrolling).",
-    registryDependencies: ["@jyotirmoydas/scroll-fade-effect", "scroll-area"],
+      "A right-aligned collapsing table of contents over a scrollable article preview.",
+    registryDependencies: ["@jyotirmoydas/collapsing-toc"],
     files: [
       {
-        path: "examples/scroll-fade-effect-demo-04.tsx",
+        path: "examples/collapsing-toc-demo-01.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "collapsing-toc-demo-02",
+    type: "registry:example",
+    description:
+      "A left-aligned collapsing table of contents with nested headings.",
+    registryDependencies: ["@jyotirmoydas/collapsing-toc"],
+    files: [
+      {
+        path: "examples/collapsing-toc-demo-02.tsx",
         type: "registry:example",
       },
     ],

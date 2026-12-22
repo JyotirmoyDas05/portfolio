@@ -29,6 +29,7 @@ import {
 import type { Post } from "@/features/blog/types/post";
 import { USER } from "@/features/portfolio/data/user";
 import { cn } from "@/lib/utils";
+import { CollapsingToc } from "@/registry/collapsing-toc/collapsing-toc";
 
 export async function generateStaticParams() {
   const posts = getPostsByCategory("components");
@@ -226,21 +227,25 @@ export default async function Page({
         />
       </div>
 
-      <Prose className="px-4">
-        <ViewTransition name={`component-title-${slug}`}>
-          <h1 className="screen-line-after text-3xl font-semibold">
-            {post.metadata.title}
-          </h1>
-        </ViewTransition>
+      <div className="relative flex gap-8 px-4">
+        <Prose className="min-w-0 flex-1">
+          <ViewTransition name={`component-title-${slug}`}>
+            <h1 className="screen-line-after text-3xl font-semibold">
+              {post.metadata.title}
+            </h1>
+          </ViewTransition>
 
-        <p className="text-muted-foreground">{post.metadata.description}</p>
+          <p className="text-muted-foreground">{post.metadata.description}</p>
 
-        <InlineTOC items={toc} />
+          <InlineTOC items={toc} />
 
-        <div>
-          <MDX code={post.content} />
-        </div>
-      </Prose>
+          <div>
+            <MDX code={post.content} />
+          </div>
+        </Prose>
+
+        <CollapsingToc items={toc} side="right" />
+      </div>
 
       <div className="screen-line-before h-4 w-full" />
     </>
