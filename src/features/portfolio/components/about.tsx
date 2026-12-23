@@ -1,16 +1,13 @@
 import type React from "react";
 
-import { Markdown } from "@/components/markdown";
-import { ProseMono } from "@/components/ui/typography";
-import { USER } from "@/features/portfolio/data/user";
-
+import { AboutInteractive } from "./about-interactive";
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "./panel";
 
 export function About() {
   return (
     <Panel
       id="about"
-      className="entry-trace"
+      className="entry-trace relative z-20"
       style={{ "--trace-delay": "270ms" } as React.CSSProperties}
     >
       <PanelHeader
@@ -21,9 +18,7 @@ export function About() {
       </PanelHeader>
 
       <PanelContent className="entry-stage-item">
-        <ProseMono>
-          <Markdown>{USER.about}</Markdown>
-        </ProseMono>
+        <AboutInteractive />
       </PanelContent>
     </Panel>
   );

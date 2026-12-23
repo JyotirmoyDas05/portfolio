@@ -75,7 +75,7 @@ export function TactileLogo() {
       aria-hidden
       initial="normal"
       whileTap="pressed"
-      onTap={() => playClick(0.5)}
+      onPointerDown={() => playClick(0.5)}
     >
       <defs>
         <pattern

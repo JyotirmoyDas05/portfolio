@@ -277,6 +277,24 @@ export const Index: Record<string, any> = {
       type: "registry:component",
     }],
   },
+  "text-bounds": {
+    name: "text-bounds",
+    description: "A Figma-style inline text selection frame with corner handles, rolling pixel dimensions, and velocity-driven pendulum hover cards.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/text-bounds/text-bounds.tsx",
+      type: "registry:component",
+    }],
+  },
+  "kinetic-keyword": {
+    name: "kinetic-keyword",
+    description: "Monochrome bold inline keywords paired with 18px duotone SVG icons that color and animate with pure CSS keyframes on hover.",
+    type: "registry:component",
+    files: [{
+      path: "src/registry/kinetic-keyword/kinetic-keyword.tsx",
+      type: "registry:component",
+    }],
+  },
   "work-experience-block-01": {
     name: "work-experience-block-01",
     description: "A work experience list with expandable roles, using sample data.",
@@ -1080,5 +1098,25 @@ export const Index: Record<string, any> = {
       type: "registry:example",
     }],
     component: React.lazy(() => import("@/registry/examples/status-indicator-demo-04.tsx")),
+  },
+  "text-bounds-demo-01": {
+    name: "text-bounds-demo-01",
+    description: "Text Bounds interactive inline selection frame and pendulum hover cards demo.",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/text-bounds-demo-01.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/text-bounds-demo-01.tsx")),
+  },
+  "kinetic-keyword-demo-01": {
+    name: "kinetic-keyword-demo-01",
+    description: "Kinetic Keyword hover-color bold inline keywords with animated duotone icons demo.",
+    type: "registry:example",
+    files: [{
+      path: "src/registry/examples/kinetic-keyword-demo-01.tsx",
+      type: "registry:example",
+    }],
+    component: React.lazy(() => import("@/registry/examples/kinetic-keyword-demo-01.tsx")),
   },
 }

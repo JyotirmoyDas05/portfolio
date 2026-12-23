@@ -489,4 +489,36 @@ export const components: Registry["items"] = [
     ],
     docs: "https://jyotimoydas.in/components/status-indicator",
   },
+  {
+    name: "text-bounds",
+    type: "registry:component",
+    description:
+      "A Figma-style inline text selection frame with corner handles, rolling pixel dimensions, and velocity-driven pendulum hover cards.",
+    title: "Text Bounds",
+    author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+    dependencies: ["cn", "motion"],
+    files: [
+      {
+        path: "text-bounds/text-bounds.tsx",
+        type: "registry:component",
+      },
+    ],
+    docs: "https://jyotimoydas.in/components/text-bounds",
+  },
+  {
+    name: "kinetic-keyword",
+    type: "registry:component",
+    description:
+      "Monochrome bold inline keywords paired with 18px duotone SVG icons that color and animate with pure CSS keyframes on hover.",
+    title: "Kinetic Keyword",
+    author: "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+    dependencies: ["cn"],
+    files: [
+      {
+        path: "kinetic-keyword/kinetic-keyword.tsx",
+        type: "registry:component",
+      },
+    ],
+    docs: "https://jyotimoydas.in/components/kinetic-keyword",
+  },
 ];

@@ -554,4 +554,30 @@ export const examples: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "text-bounds-demo-01",
+    type: "registry:example",
+    description:
+      "Text Bounds interactive inline selection frame and pendulum hover cards demo.",
+    registryDependencies: ["@jyotirmoydas/text-bounds"],
+    files: [
+      {
+        path: "examples/text-bounds-demo-01.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "kinetic-keyword-demo-01",
+    type: "registry:example",
+    description:
+      "Kinetic Keyword hover-color bold inline keywords with animated duotone icons demo.",
+    registryDependencies: ["@jyotirmoydas/kinetic-keyword"],
+    files: [
+      {
+        path: "examples/kinetic-keyword-demo-01.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
 ];

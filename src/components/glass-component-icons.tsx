@@ -354,3 +354,57 @@ export function LiquidGlassRadioIcon(props: SvgProps) {
     />
   );
 }
+
+// Text Bounds: Figma corner handles (dark origin) + frosted glass selection frame
+export function TextBoundsGlassIcon(props: SvgProps) {
+  return (
+    <GlassIconFrame
+      {...props}
+      idPrefix="glass-text-bounds"
+      originBounds={[12, 2, 12, 22]}
+      glassBounds={[12, 5, 12, 19]}
+      originLayer={
+        <>
+          <rect x="2" y="2" width="5" height="5" rx="1.25" />
+          <rect x="17" y="2" width="5" height="5" rx="1.25" />
+          <rect x="2" y="17" width="5" height="5" rx="1.25" />
+          <rect x="17" y="17" width="5" height="5" rx="1.25" />
+        </>
+      }
+      glassLayer={<rect x="4.5" y="4.5" width="15" height="15" rx="3.5" />}
+      highlightLayer={
+        <rect
+          x="4.875"
+          y="4.875"
+          width="14.25"
+          height="14.25"
+          rx="3.125"
+          strokeWidth="0.75"
+        />
+      }
+    />
+  );
+}
+
+// Kinetic Keyword: dark text bar + overlapping frosted glass spark star
+const SPARK_PATH =
+  "M15.5 2.5C15.8 6.3 17.7 8.2 21.5 8.5C17.7 8.8 15.8 10.7 15.5 14.5C15.2 10.7 13.3 8.8 9.5 8.5C13.3 8.2 15.2 6.3 15.5 2.5Z";
+
+export function KineticKeywordGlassIcon(props: SvgProps) {
+  return (
+    <GlassIconFrame
+      {...props}
+      idPrefix="glass-kinetic-keyword"
+      originBounds={[9, 9, 9, 21]}
+      glassBounds={[15.5, 2.5, 15.5, 14.5]}
+      originLayer={
+        <>
+          <rect x="2" y="10" width="13" height="4.5" rx="2.25" />
+          <rect x="2" y="16.5" width="17" height="4.5" rx="2.25" />
+        </>
+      }
+      glassLayer={<path d={SPARK_PATH} />}
+      highlightLayer={<path d={SPARK_PATH} strokeWidth="0.75" />}
+    />
+  );
+}

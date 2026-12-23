@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./kinetic-keyword.css";
 @import "./collapsing-toc.css";
 @import "katex/dist/katex.min.css";
 

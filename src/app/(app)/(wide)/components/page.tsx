@@ -9,10 +9,12 @@ import { ComponentsViewToggle } from "@/components/components-view-toggle";
 import { getPostsByCategory } from "@/features/blog/data/posts";
 import CollapsingTocDemo1 from "@/registry/examples/collapsing-toc-demo-01";
 import GitHubStarsDemo from "@/registry/examples/github-stars-demo";
+import KineticKeywordDemo01 from "@/registry/examples/kinetic-keyword-demo-01";
 import LiquidGlassSwitchDemo1 from "@/registry/examples/liquid-glass-switch-demo-01";
 import ShimmeringTextDemo2 from "@/registry/examples/shimmering-text-demo-02";
 import SlideToUnlockDemo1 from "@/registry/examples/slide-to-unlock-demo-01";
 import StatusIndicatorDemo01 from "@/registry/examples/status-indicator-demo-01";
+import TextBoundsDemo01 from "@/registry/examples/text-bounds-demo-01";
 import WorkExperienceDemo from "@/registry/examples/work-experience-demo";
 
 import { GridItem } from "./grid-item";
@@ -188,6 +190,14 @@ export default function Page() {
 
         <GridItem title="GitHub Stars" href="/components/github-stars">
           <GitHubStarsDemo />
+        </GridItem>
+
+        <GridItem title="Text Bounds" href="/components/text-bounds">
+          <TextBoundsDemo01 />
+        </GridItem>
+
+        <GridItem title="Kinetic Keyword" href="/components/kinetic-keyword">
+          <KineticKeywordDemo01 />
         </GridItem>
 
         <GridItem title="Shimmering Text" href="/components/shimmering-text">
