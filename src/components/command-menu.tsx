@@ -9,6 +9,7 @@ import {
   CornerDownLeftIcon,
   DownloadIcon,
   FileTextIcon,
+  GraduationCapIcon,
   HeartIcon,
   ImageIcon,
   LayersIcon,
@@ -96,6 +97,11 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
     title: "Experience",
     href: "/#experience",
     icon: BriefcaseBusinessIcon,
+  },
+  {
+    title: "Education",
+    href: "/#education",
+    icon: GraduationCapIcon,
   },
   {
     title: "Projects",

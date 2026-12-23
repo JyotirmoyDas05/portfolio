@@ -9,6 +9,17 @@ import {
 
 import { cn } from "@/lib/utils";
 
+import {
+  CollapsingTocGlassIcon,
+  LiquidGlassButtonIcon,
+  LiquidGlassCheckboxIcon,
+  LiquidGlassComboboxIcon,
+  LiquidGlassDialogIcon,
+  LiquidGlassMenuIcon,
+  LiquidGlassRadioIcon,
+  LiquidGlassSliderIcon,
+} from "./glass-component-icons";
+
 type IconProps = React.HTMLAttributes<SVGElement>;
 
 export const Icons = {
@@ -523,205 +534,25 @@ export function ComponentIcon({ variant, ...props }: ComponentIconProps) {
       );
 
     case "liquid-glass-slider":
-      return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
-          <path
-            d="M21 16C21.5523 16 22 16.4477 22 17C22 17.5523 21.5523 18 21 18H6C5.44772 18 5 17.5523 5 17C5 16.4477 5.44772 16 6 16H21ZM18 6C18.5523 6 19 6.44772 19 7C19 7.55228 18.5523 8 18 8H3C2.44772 8 2 7.55228 2 7C2 6.44772 2.44772 6 3 6H18Z"
-            fill="currentColor"
-            opacity="0.3"
-          />
-          <path
-            d="M6.5 12.5C8.98528 12.5 11 14.5147 11 17C11 19.4853 8.98528 21.5 6.5 21.5C4.01472 21.5 2 19.4853 2 17C2 14.5147 4.01472 12.5 6.5 12.5ZM17.5 2.5C19.9853 2.5 22 4.51472 22 7C22 9.48528 19.9853 11.5 17.5 11.5C15.0147 11.5 13 9.48528 13 7C13 4.51472 15.0147 2.5 17.5 2.5Z"
-            fill="currentColor"
-          />
-        </svg>
-      );
+      return <LiquidGlassSliderIcon {...props} />;
 
     case "liquid-glass-button":
-      return (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          {...props}
-        >
-          <rect
-            x="2"
-            y="6.5"
-            width="20"
-            height="11"
-            rx="5.5"
-            fill="currentColor"
-            opacity="0.25"
-          />
-          <rect
-            x="2.75"
-            y="7.25"
-            width="18.5"
-            height="9.5"
-            rx="4.75"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            fill="none"
-          />
-          <path d="M10.25 9.75L14.5 12L10.25 14.25V9.75Z" fill="currentColor" />
-        </svg>
-      );
+      return <LiquidGlassButtonIcon {...props} />;
 
     case "liquid-glass-dialog":
-      return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
-          <rect
-            x="2"
-            y="4"
-            width="20"
-            height="16"
-            rx="5"
-            fill="currentColor"
-            opacity="0.25"
-          />
-          <rect
-            x="5"
-            y="13"
-            width="6.25"
-            height="3.5"
-            rx="1.75"
-            fill="currentColor"
-            opacity="0.55"
-          />
-          <rect
-            x="12.75"
-            y="13"
-            width="6.25"
-            height="3.5"
-            rx="1.75"
-            fill="currentColor"
-          />
-        </svg>
-      );
+      return <LiquidGlassDialogIcon {...props} />;
 
     case "liquid-glass-menu":
-      return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
-          <rect
-            x="3"
-            y="3"
-            width="18"
-            height="18"
-            rx="5"
-            fill="currentColor"
-            opacity="0.22"
-          />
-          <rect
-            x="6.5"
-            y="7"
-            width="11"
-            height="2"
-            rx="1"
-            fill="currentColor"
-          />
-          <rect
-            x="6.5"
-            y="11"
-            width="8.5"
-            height="2"
-            rx="1"
-            fill="currentColor"
-            opacity="0.7"
-          />
-          <rect
-            x="6.5"
-            y="15"
-            width="10"
-            height="2"
-            rx="1"
-            fill="currentColor"
-            opacity="0.5"
-          />
-        </svg>
-      );
+      return <LiquidGlassMenuIcon {...props} />;
 
     case "liquid-glass-combobox":
-      return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
-          <rect
-            x="2"
-            y="6"
-            width="20"
-            height="12"
-            rx="6"
-            fill="currentColor"
-            opacity="0.22"
-          />
-          <rect
-            x="2.75"
-            y="6.75"
-            width="18.5"
-            height="10.5"
-            rx="5.25"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            fill="none"
-          />
-          <path
-            d="M15.5 10.25L17 8.75L18.5 10.25M15.5 13.75L17 15.25L18.5 13.75"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            fill="none"
-          />
-        </svg>
-      );
+      return <LiquidGlassComboboxIcon {...props} />;
 
     case "liquid-glass-checkbox":
-      return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
-          <rect
-            x="3"
-            y="3"
-            width="18"
-            height="18"
-            rx="5.5"
-            fill="currentColor"
-            opacity="0.22"
-          />
-          <rect
-            x="3.75"
-            y="3.75"
-            width="16.5"
-            height="16.5"
-            rx="4.75"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            fill="none"
-          />
-          <path
-            d="M7.5 12.2L10.6 15.2L16.5 9"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            fill="none"
-          />
-        </svg>
-      );
+      return <LiquidGlassCheckboxIcon {...props} />;
 
     case "liquid-glass-radio":
-      return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...props}>
-          <circle cx="12" cy="12" r="9" fill="currentColor" opacity="0.22" />
-          <circle
-            cx="12"
-            cy="12"
-            r="8.25"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            fill="none"
-          />
-          <circle cx="12" cy="12" r="3.75" fill="currentColor" />
-        </svg>
-      );
+      return <LiquidGlassRadioIcon {...props} />;
 
     case "liquid-glass-searchbox":
       return (
@@ -853,21 +684,7 @@ export function ComponentIcon({ variant, ...props }: ComponentIconProps) {
       return <Icons.github {...props} />;
 
     case "collapsing-toc":
-      return (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          {...props}
-        >
-          <line x1="12" y1="6" x2="20" y2="6" />
-          <line x1="4" y1="12" x2="20" y2="12" />
-          <line x1="14" y1="18" x2="20" y2="18" />
-        </svg>
-      );
+      return <CollapsingTocGlassIcon {...props} />;
 
     case "consent-manager":
       return (

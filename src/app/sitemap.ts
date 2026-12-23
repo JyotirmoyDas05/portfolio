@@ -1,7 +1,11 @@
 import type { MetadataRoute } from "next";
 
 import { SITE_INFO } from "@/config/site";
-import { getAllPosts, getPostsByCategory } from "@/features/blog/data/posts";
+import {
+  getAllPosts,
+  getBlogPosts,
+  getPostsByCategory,
+} from "@/features/blog/data/posts";
 
 const latest = (posts: ReturnType<typeof getAllPosts>) =>
   new Date(
@@ -11,11 +15,7 @@ const latest = (posts: ReturnType<typeof getAllPosts>) =>
 export default function sitemap(): MetadataRoute.Sitemap {
   const allPosts = getAllPosts();
   const componentPosts = getPostsByCategory("components");
-
-  // Component posts are canonical under /components, so list them there only.
-  const blogPosts = allPosts.filter(
-    (post) => post.metadata.category !== "components"
-  );
+  const blogPosts = getBlogPosts();
 
   const toEntry = (base: string) => (post: (typeof allPosts)[number]) => ({
     url: `${SITE_INFO.url}${base}/${post.slug}`,

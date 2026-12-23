@@ -23,8 +23,8 @@ import { LLMCopyButtonWithViewOptions } from "@/features/blog/components/post-pa
 import { PostShareMenu } from "@/features/blog/components/post-share-menu";
 import {
   findNeighbour,
-  getAllPosts,
-  getPostBySlug,
+  getBlogPostBySlug,
+  getBlogPosts,
 } from "@/features/blog/data/posts";
 import type { Post } from "@/features/blog/types/post";
 import { USER } from "@/features/portfolio/data/user";
@@ -32,7 +32,7 @@ import { cn } from "@/lib/utils";
 import { CollapsingToc } from "@/registry/collapsing-toc/collapsing-toc";
 
 export async function generateStaticParams() {
-  const posts = getAllPosts();
+  const posts = getBlogPosts();
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -44,7 +44,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const slug = (await params).slug;
-  const post = getPostBySlug(slug);
+  const post = getBlogPostBySlug(slug);
 
   if (!post) {
     return notFound();
@@ -109,7 +109,7 @@ export default async function Page({
   }>;
 }) {
   const slug = (await params).slug;
-  const post = getPostBySlug(slug);
+  const post = getBlogPostBySlug(slug);
 
   if (!post) {
     notFound();
@@ -117,7 +117,7 @@ export default async function Page({
 
   const toc = getTableOfContents(post.content);
 
-  const allPosts = getAllPosts();
+  const allPosts = getBlogPosts();
   const { previous, next } = findNeighbour(allPosts, slug);
 
   return (

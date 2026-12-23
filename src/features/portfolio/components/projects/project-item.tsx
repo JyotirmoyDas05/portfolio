@@ -1,24 +1,13 @@
-import { BoxIcon, InfinityIcon, LinkIcon } from "lucide-react";
+import { ArrowUpRightIcon } from "lucide-react";
 import Image from "next/image";
 
-import { Markdown } from "@/components/markdown";
-import {
-  CollapsibleChevronsIcon,
-  CollapsibleContent,
-  CollapsibleTrigger,
-  CollapsibleWithContext,
-} from "@/components/ui/collapsible";
-import { Tag } from "@/components/ui/tag";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { ProseMono } from "@/components/ui/typography";
+import { Icons } from "@/components/icons";
 import { UTM_PARAMS } from "@/config/site";
+import { cn } from "@/lib/utils";
 import { addQueryParams } from "@/utils/url";
 
 import type { Project } from "../../types/projects";
+import { ProjectTechIcon } from "./project-tech-icon";
 
 export function ProjectItem({
   className,
@@ -27,115 +16,84 @@ export function ProjectItem({
   className?: string;
   project: Project;
 }) {
-  const { start, end } = project.period;
-  const isOngoing = !end;
-  const isSinglePeriod = end === start;
+  const primaryUrl = project.liveUrl ?? project.repoUrl;
 
   return (
-    <CollapsibleWithContext defaultOpen={project.isExpanded} asChild>
-      <div className={className}>
-        <div className="flex items-center hover:bg-accent2">
-          {project.logo ? (
-            <Image
-              src={project.logo}
-              alt={project.title}
-              width={32}
-              height={32}
-              quality={100}
-              className="mx-4 flex size-6 shrink-0 select-none"
-              unoptimized
-              aria-hidden="true"
-            />
-          ) : (
-            <div
-              className="mx-4 flex size-6 shrink-0 items-center justify-center rounded-lg border border-muted-foreground/15 bg-muted text-muted-foreground ring-1 ring-edge ring-offset-1 ring-offset-background select-none"
-              aria-hidden="true"
-            >
-              <BoxIcon className="size-4" />
-            </div>
-          )}
+    <article className={cn("flex flex-col gap-2 p-2", className)}>
+      <a
+        href={addQueryParams(primaryUrl, UTM_PARAMS)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${project.title}`}
+        className="group/project-img relative block overflow-hidden rounded-xl bg-muted/30 select-none"
+      >
+        <Image
+          src={project.image}
+          alt={project.title}
+          width={1600}
+          height={1000}
+          quality={100}
+          unoptimized
+          className="aspect-16/10 w-full object-cover transition-transform duration-300 ease-out will-change-transform group-hover/project-img:scale-[1.04]"
+        />
 
-          <div className="flex-1 border-l border-dashed border-edge">
-            <CollapsibleTrigger className="flex w-full items-center gap-2 p-4 pr-2 text-left">
-              <div className="flex-1">
-                <h3 className="mb-1 leading-snug font-medium text-balance">
-                  {project.title}
-                </h3>
+        <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-black/10 ring-inset dark:ring-white/10" />
+      </a>
 
-                <dl className="text-sm text-muted-foreground">
-                  <dt className="sr-only">Period</dt>
-                  <dd className="flex items-center gap-0.5">
-                    <span>{start}</span>
-                    {!isSinglePeriod && (
-                      <>
-                        <span className="font-mono">—</span>
-                        {isOngoing ? (
-                          <>
-                            <InfinityIcon
-                              className="size-4.5 translate-y-[0.5px]"
-                              aria-hidden
-                            />
-                            <span className="sr-only">Present</span>
-                          </>
-                        ) : (
-                          <span>{end}</span>
-                        )}
-                      </>
-                    )}
-                  </dd>
-                </dl>
-              </div>
+      <div className="flex flex-1 flex-col gap-2 p-2">
+        <div className="flex items-center justify-between gap-2">
+          <a
+            href={addQueryParams(primaryUrl, UTM_PARAMS)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="truncate text-base leading-snug font-medium underline-offset-4 hover:underline"
+          >
+            {project.title}
+          </a>
 
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <a
-                    className="relative flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground"
-                    href={addQueryParams(project.link, UTM_PARAMS)}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    <LinkIcon className="pointer-events-none size-4" />
-                    <span className="sr-only">Open Project Link</span>
-                  </a>
-                </TooltipTrigger>
-
-                <TooltipContent>
-                  <p>Open Project Link</p>
-                </TooltipContent>
-              </Tooltip>
-
-              <div
-                className="shrink-0 text-muted-foreground [&_svg]:size-4"
-                aria-hidden
+          <div className="flex shrink-0 items-center gap-1.5">
+            {project.liveUrl && (
+              <a
+                href={addQueryParams(project.liveUrl, UTM_PARAMS)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-md border border-edge bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
-                <CollapsibleChevronsIcon />
-              </div>
-            </CollapsibleTrigger>
+                <span>Live</span>
+                <ArrowUpRightIcon className="size-3" aria-hidden="true" />
+              </a>
+            )}
+
+            <a
+              href={addQueryParams(project.repoUrl, UTM_PARAMS)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-md border border-edge bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            >
+              <Icons.github className="size-3" aria-hidden="true" />
+              <span>Code</span>
+            </a>
           </div>
         </div>
 
-        <CollapsibleContent className="group overflow-hidden duration-300 data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-          <div className="border-t border-edge shadow-inner">
-            <div className="space-y-4 p-4 duration-300 group-data-[state=closed]:animate-fade-out group-data-[state=open]:animate-fade-in">
-              {project.description && (
-                <ProseMono>
-                  <Markdown>{project.description}</Markdown>
-                </ProseMono>
-              )}
+        <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+          {project.description}
+        </p>
 
-              {project.skills.length > 0 && (
-                <ul className="flex flex-wrap gap-1.5">
-                  {project.skills.map((skill, index) => (
-                    <li key={index} className="flex">
-                      <Tag>{skill}</Tag>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </CollapsibleContent>
+        {project.techStack.length > 0 && (
+          <ul className="mt-auto flex flex-wrap gap-1.5 pt-1">
+            {project.techStack.map((tech) => (
+              <li
+                key={tech.label}
+                className="inline-flex items-center gap-1.5 rounded-md border border-edge bg-zinc-50 px-2 py-0.5 font-mono text-xs text-muted-foreground dark:bg-zinc-900/80"
+              >
+                <ProjectTechIcon iconKey={tech.iconKey} label={tech.label} />
+                <span>{tech.label}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-    </CollapsibleWithContext>
+    </article>
   );
 }

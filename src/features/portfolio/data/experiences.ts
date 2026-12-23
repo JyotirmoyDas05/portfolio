@@ -1,114 +1,143 @@
 import type { Experience } from "../types/experiences";
 
+const EXPERIENCE_LOGO_BASE = "https://assets.jyotimoydas.in/images/experience";
+
 export const EXPERIENCES: Experience[] = [
   {
-    id: "freelance",
-    companyName: "Freelance",
+    id: "free-code-syndicate",
+    companyName: "The Free Code Syndicate",
+    companyLogo: `${EXPERIENCE_LOGO_BASE}/free-code-syndicate.jpg`,
+    location: "Guwahati, Assam, India (On-site)",
+    isCurrentEmployer: true,
     positions: [
       {
-        id: "f0becfba-057d-40db-b252-739e1654faa1",
-        title: "Full-stack Developer",
+        id: "fcs-maintainer-mentor",
+        title: "Maintainer and Mentor",
         employmentPeriod: {
-          start: "2025",
-          end: undefined,
+          start: "08.2026",
         },
         employmentType: "Part-time",
-        description: `- Built an order management website with real-time delivery tracking.
-- Developed an e-commerce site for bird's nest products.
-- Created a map to display monitoring station data.
-- Designed a customizable WordPress landing page.`,
         icon: "code",
+        isExpanded: true,
+        description: `- Actively contributed to the growth of The Free Code Syndicate community by promoting free and open-source software.
+- Mentored new members, fostering an inclusive environment that encourages collaboration and innovation.
+- Advocated for open-source ownership and helped build community tools like GitGud.`,
         skills: [
-          "Laravel",
-          "React",
-          "Express.js",
-          "Socket.IO",
-          "MongoDB",
-          "Firebase",
-          "WordPress",
-          "Docker",
-          "NGINX",
-        ],
-      },
-      {
-        id: "0eecdfcb-028d-41f4-93e9-1269ba7eff7e",
-        title: "Graphic & UI/UX Designer",
-        employmentPeriod: {
-          start: "2024",
-          end: "2025",
-        },
-        employmentType: "Part-time",
-        description: "Designed logos, posters, ads, and UI.",
-        icon: "design",
-        skills: [
-          "Creativity",
-          "UI/UX Design",
-          "Graphic Design",
-          "Figma",
-          "Adobe Photoshop",
-          "Adobe Illustrator",
+          "Open Source",
+          "Mentorship",
+          "TypeScript",
+          "Rust",
+          "Tauri",
+          "Git",
         ],
       },
     ],
   },
   {
-    id: "education",
-    companyName: "Education",
+    id: "iit-guwahati",
+    companyName: "Indian Institute of Technology, Guwahati",
+    companyLogo: `${EXPERIENCE_LOGO_BASE}/iit-guwahati.jpg`,
+    location: "Guwahati, Assam, India (Hybrid)",
     positions: [
       {
-        id: "c47f5903-88ae-4512-8a50-0b91b0cf99b6",
-        title: "Gauhati University Institute of Science and Technology",
+        id: "iitg-rd-intern",
+        title: "Research and Development Intern",
         employmentPeriod: {
-          start: "08.2024",
-          end: "2028",
+          start: "06.2026",
+          end: "10.2026",
         },
-        icon: "education",
-        description: `- Currently studying for a Bachelor's degree in Computer Science Engineering.
-- Language Proficiency: B2 English Level.
-- Achieved several awards, including:
-  - 4th Position — HACK-To-HIRE Ideathon 2025 `,
+        employmentType: "Internship",
+        icon: "code",
+        isExpanded: true,
+        description: `- Built **AakashSanchar**, an interactive geospatial News Heatmap Dashboard that aggregates global news and displays it live on a map, under Dr. Prithwijit Guha (Associate Professor, EEE, IIT Guwahati).
+- Monitored economic market trends to provide real-time insights alongside news updates.
+- Collaborated with researchers at IIT Guwahati to design responsive data visualizations and aggregation pipelines.`,
         skills: [
-          "C++",
-          "C",
-          "Python",
-          "Data Structures",
-          "Algorithms",
-          "Advanced Databases",
-          "Systems Design",
-          "Distributed Systems",
-          "Software Engineering",
-          "Self-learning",
-          "Teamwork",
-          "Presentation",
+          "Front-End Development",
+          "Data Aggregation",
+          "Data Visualization",
+          "Next.js",
+          "TypeScript",
         ],
       },
+    ],
+  },
+  {
+    id: "open-source-ecosystem",
+    companyName: "Open Source Ecosystem",
+    location: "Remote",
+    isCurrentEmployer: true,
+    positions: [
       {
-        id: "70131ed8-36d9-4e54-8c78-eaed18240eca",
-        title: "Cambridge International School Guwahati",
+        id: "oss-contributor",
+        title: "Contributor",
         employmentPeriod: {
-          start: "06.2023",
-          end: "04.2024",
+          start: "2024",
         },
-        icon: "education",
-        description: `- Studied 12th Standard — Physics, Chemistry, Biology, Mathematics, English, Physical Education: 86 %`,
+        employmentType: "Open Source",
+        icon: "code",
+        description: `- **Context7 (Upstash)**: Resolved critical ESM module resolution issues inherited from Node.js environments, enabling the MCP server to run seamlessly in AI IDEs like Cursor and Windsurf.
+- **GitHub Pull Shark**: Recognized for consistent, high-impact pull requests across diverse open-source repositories.
+- Actively maintaining and refining core libraries for developer tools and collaborative platforms.`,
+        skills: ["TypeScript", "Node.js", "MCP", "Git", "Open Source"],
       },
+    ],
+  },
+  {
+    id: "gdg-gu",
+    companyName: "Google Developer Group on Campus — GU",
+    companyLogo: `${EXPERIENCE_LOGO_BASE}/gdg-gu.jpg`,
+    location: "Guwahati, Assam, India (On-site)",
+    positions: [
       {
-        id: "36c4c6fb-02d0-48c0-8947-fda6e9a24af7",
-        title: "Kendriya Vidyalaya Khanapara, Guwahati",
+        id: "gdg-gu-co-lead",
+        title: "Co-Lead",
         employmentPeriod: {
-          start: "06.2012",
-          end: "05.2023",
+          start: "09.2025",
+          end: "07.2026",
         },
-        icon: "education",
-        description: `- Recognized as one of the most outstanding student of the district.
-- Achieved numerous awards at city and national levels:
-    - 5th Position - State Level English Olympiad 2016,
-    - 10th Position - Zonal rank in National Science Olympiad 2017,
-    - 2nd Prize — 5th Regional Abacus Competiton 2019
-- Achieved the title of Outstanding Student from Grade 6-9.
-- Achieved **9.89** CGPA in 10th Standard
-- Developed playful starter websites using the open-source Scratch.`,
-        skills: ["HTML", "CSS", "JavaScript", "Self-learning"],
+        employmentType: "Part-time",
+        icon: "idea",
+        description: `- Co-led technical initiatives, coding workshops, hackathons, and tech talks for the campus developer community.
+- Contributed to community web platforms using Next.js 15, React 19, and Tailwind CSS 4.
+- Orchestrated technical workflows and mentored student developers across university events.`,
+        skills: [
+          "Next.js",
+          "React",
+          "Tailwind CSS",
+          "Blockchain",
+          "Mentorship",
+          "Community",
+        ],
+      },
+    ],
+  },
+  {
+    id: "gfg-gu",
+    companyName: "GFG Campus Body — Gauhati University",
+    companyLogo: `${EXPERIENCE_LOGO_BASE}/gfg-gu.jpg`,
+    location: "Guwahati, Assam, India (On-site)",
+    positions: [
+      {
+        id: "gfg-gu-co-lead",
+        title: "Co-Lead",
+        employmentPeriod: {
+          start: "07.2025",
+          end: "06.2026",
+        },
+        employmentType: "Part-time",
+        icon: "code",
+        description: `- Led the development of the official university chapter platform using Next.js 15, React 19, and Tailwind CSS 4.
+- Organized coding workshops, hackathons, and tech talks to foster hands-on learning and collaboration.
+- Orchestrated technical workflows and mentored junior developers within the university chapter.`,
+        skills: [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "DevOps",
+          "GSAP",
+        ],
       },
     ],
   },

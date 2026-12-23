@@ -10,7 +10,7 @@ export type ExperiencePosition = {
    * Use "MM.YYYY" or "YYYY" format. Omit `end` for current roles.
    */
   employmentPeriod: {
-    /** Start date (e.g., "10.2022" or "2020"). */
+    /** Start date (e.g., "06.2026" or "2024"). */
     start: string;
     /** End date; leave undefined for "Present". */
     end?: string;
@@ -30,6 +30,8 @@ export type Experience = {
   companyName: string;
   /** URL to the company logo (absolute URL or path under /public). */
   companyLogo?: string;
+  /** Location and work mode (e.g., "Guwahati, India (Hybrid)"). */
+  location?: string;
   /** Roles held at this company; keep newest first for display. */
   positions: ExperiencePosition[];
   /** Marks the company as the current employer for highlighting. */

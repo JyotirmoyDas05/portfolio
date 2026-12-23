@@ -1,8 +1,6 @@
-import { CollapsibleList } from "@/components/collapsible-list";
-
 import { PROJECTS } from "../../data/projects";
 import { Panel, PanelHeader, PanelTitle, PanelTitleSup } from "../panel";
-import { ProjectItem } from "./project-item";
+import { ProjectsGrid } from "./projects-grid";
 
 export function Projects() {
   return (
@@ -14,11 +12,7 @@ export function Projects() {
         </PanelTitle>
       </PanelHeader>
 
-      <CollapsibleList
-        items={PROJECTS}
-        max={4}
-        renderItem={(item) => <ProjectItem project={item} />}
-      />
+      <ProjectsGrid projects={PROJECTS} />
     </Panel>
   );
 }

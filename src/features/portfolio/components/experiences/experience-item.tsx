@@ -1,5 +1,4 @@
 import Image from "next/image";
-import React from "react";
 
 import type { Experience } from "../../types/experiences";
 import { ExperiencePositionItem } from "./experience-position-item";
@@ -7,34 +6,44 @@ import { ExperiencePositionItem } from "./experience-position-item";
 export function ExperienceItem({ experience }: { experience: Experience }) {
   return (
     <div className="screen-line-after space-y-4 py-4">
-      <div className="flex items-center gap-3">
-        <div className="flex size-6 shrink-0 items-center justify-center select-none">
-          {experience.companyLogo ? (
-            <Image
-              src={experience.companyLogo}
-              alt={experience.companyName}
-              width={24}
-              height={24}
-              quality={100}
-              className="rounded-full"
-              unoptimized
-              aria-hidden
-            />
-          ) : (
-            <span className="flex size-2 rounded-full bg-zinc-300 dark:bg-zinc-600" />
-          )}
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex size-6 shrink-0 items-center justify-center select-none">
+            {experience.companyLogo ? (
+              <Image
+                src={experience.companyLogo}
+                alt={experience.companyName}
+                width={24}
+                height={24}
+                quality={100}
+                className="size-6 rounded-full object-cover ring-1 ring-black/10 dark:ring-white/10"
+                unoptimized
+                aria-hidden
+              />
+            ) : (
+              <span className="flex size-2 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+            )}
+          </div>
+
+          <h3 className="truncate text-lg leading-snug font-medium">
+            {experience.companyName}
+          </h3>
         </div>
 
-        <h3 className="text-lg leading-snug font-medium">
-          {experience.companyName}
-        </h3>
+        {(experience.location || experience.isCurrentEmployer) && (
+          <div className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
+            {experience.location && (
+              <span className="max-sm:hidden">{experience.location}</span>
+            )}
 
-        {experience.isCurrentEmployer && (
-          <span className="relative flex items-center justify-center">
-            <span className="absolute inline-flex size-3 animate-ping rounded-full bg-info opacity-50" />
-            <span className="relative inline-flex size-2 rounded-full bg-info" />
-            <span className="sr-only">Current Employer</span>
-          </span>
+            {experience.isCurrentEmployer && (
+              <span className="relative flex items-center justify-center">
+                <span className="absolute inline-flex size-3 animate-ping rounded-full bg-info opacity-50" />
+                <span className="relative inline-flex size-2 rounded-full bg-info" />
+                <span className="sr-only">Current Employer</span>
+              </span>
+            )}
+          </div>
         )}
       </div>
 

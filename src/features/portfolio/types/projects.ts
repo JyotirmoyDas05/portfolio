@@ -1,25 +1,25 @@
+export type ProjectTechItem = {
+  label: string;
+  /** Key in TECH_STACK or custom icon key in ProjectTechIcon. */
+  iconKey: string;
+};
+
 export type Project = {
-  /** Stable unique identifier (used as list key/anchor). */
+  /** Stable unique identifier. */
   id: string;
   title: string;
-  /**
-   * Project period for display and sorting.
-   * Use "MM.YYYY" format. Omit `end` for ongoing projects.
-   */
-  period: {
-    /** Start date (e.g., "05.2025"). */
-    start: string;
-    /** End date; leave undefined for "Present". */
-    end?: string;
-  };
-  /** Public URL (site, repository, demo, or video). */
+  /** Concise summary shown on the project card. */
+  description: string;
+  /** Framed preview image URL (hosted on R2). */
+  image: string;
+  /** Primary URL (live site if available, else repository). */
   link: string;
-  /** Tags/technologies for chips or filtering. */
+  /** Live deployed site URL, if available. */
+  liveUrl?: string;
+  /** Source code repository URL. */
+  repoUrl: string;
+  /** Tech stack badges rendered with icons on the card. */
+  techStack: ProjectTechItem[];
+  /** Skill labels for LLMs and metadata routes. */
   skills: string[];
-  /** Optional rich description; Markdown and line breaks supported. */
-  description?: string;
-  /** Logo image URL (absolute or path under /public). */
-  logo?: string;
-  /** Whether the project card is expanded by default in the UI. */
-  isExpanded?: boolean;
 };

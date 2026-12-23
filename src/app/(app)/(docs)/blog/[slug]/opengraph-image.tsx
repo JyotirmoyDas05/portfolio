@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { ImageResponse } from "next/og";
 
-import { getPostBySlug } from "@/features/blog/data/posts";
+import { getBlogPostBySlug } from "@/features/blog/data/posts";
 
 export const alt = "Blog Post – Jyotirmoy Das";
 export const size = {
@@ -18,7 +18,7 @@ export default async function Image({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = getBlogPostBySlug(slug);
 
   const title = post?.metadata.title || "Blog Post";
 

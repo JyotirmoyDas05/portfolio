@@ -114,6 +114,16 @@ export function getPostBySlug(slug: string) {
   return getAllPosts().find((post) => post.slug === slug);
 }
 
+export function getBlogPosts() {
+  return getAllPosts().filter(
+    (post) => post.metadata?.category !== "components"
+  );
+}
+
+export function getBlogPostBySlug(slug: string) {
+  return getBlogPosts().find((post) => post.slug === slug);
+}
+
 export function getPostsByCategory(category: string) {
   return getAllPosts().filter((post) => post.metadata?.category === category);
 }
