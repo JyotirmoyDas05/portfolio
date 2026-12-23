@@ -7,7 +7,7 @@
   "files": [
     {
       "path": "src/registry/examples/slide-to-unlock-demo-03.tsx",
-      "content": "\"use client\";\r\n\r\nimport { SlideToUnlock } from \"@/registry/slide-to-unlock/slide-to-unlock\";\r\n\r\nconst wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));\r\n\r\nexport default function SlideToUnlockDemo3() {\r\n  return (\r\n    <SlideToUnlock\r\n      className=\"max-w-72\"\r\n      size=\"lg\"\r\n      variant=\"confirm\"\r\n      fillClassName=\"bg-emerald-500 text-white\"\r\n      pendingLabel=\"Sending\"\r\n      successLabel=\"Sent\"\r\n      resetAfter={2600}\r\n      onConfirm={() => wait(1200)}\r\n    >\r\n      Slide to send $240\r\n    </SlideToUnlock>\r\n  );\r\n}\r\n",
+      "content": "\"use client\";\n\nimport { SlideToUnlock } from \"@/registry/slide-to-unlock/slide-to-unlock\";\n\nconst wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));\n\nexport default function SlideToUnlockDemo3() {\n  return (\n    <SlideToUnlock\n      className=\"max-w-72\"\n      size=\"lg\"\n      variant=\"confirm\"\n      fillClassName=\"bg-emerald-500 text-white\"\n      pendingLabel=\"Sending\"\n      successLabel=\"Sent\"\n      resetAfter={2600}\n      onConfirm={() => wait(1200)}\n    >\n      Slide to send $240\n    </SlideToUnlock>\n  );\n}\n",
       "type": "registry:component"
     }
   ],

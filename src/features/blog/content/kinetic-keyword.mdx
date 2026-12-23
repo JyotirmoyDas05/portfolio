@@ -1,0 +1,93 @@
+---
+title: Kinetic Keyword
+description: Monochrome bold inline keywords paired with 18px duotone SVG icons that color and animate with pure CSS keyframes on hover.
+category: components
+icon: kinetic-keyword
+new: true
+createdAt: 2026-12-24
+updatedAt: 2026-12-24
+---
+
+<ComponentPreview name="kinetic-keyword-demo-01" codeCollapsible />
+
+## Features
+
+- **Quiet at rest**: Stays crisp monochrome bold until hovered, keeping paragraphs calm and scannable.
+- **7 built-in 18px duotone animated icons**: `building`, `web`, `android`, `terminal`, `micro`, `alive`, and `opensource` (continuous anti-clockwise OSI keyhole draw).
+- **Pure CSS `@keyframes`**: Zero runtime JS animation loop overhead, full light/dark theme accents, and automatic `prefers-reduced-motion` support.
+- **Extensible**: Pass any custom SVG or `ReactNode` to the `icon` prop.
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @jyotirmoydas/kinetic-keyword
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies</Step>
+
+```bash
+npm install cn
+```
+
+<Step>Add the CSS keyframes to your stylesheet</Step>
+
+<ComponentSource
+  src="src/styles/kinetic-keyword.css"
+  title="globals.css"
+  showLineNumbers
+/>
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource
+  name="kinetic-keyword"
+  title="components/kinetic-keyword.tsx"
+  showLineNumbers
+  collapsible={false}
+/>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { KineticKeyword } from "@/components/kinetic-keyword";
+```
+
+```tsx
+<p>
+  I love <KineticKeyword accent="building">building</KineticKeyword> interfaces
+  with <KineticKeyword accent="micro">micro-interactions</KineticKeyword> that
+  feel <KineticKeyword accent="alive">alive</KineticKeyword>.
+</p>
+```
+
+## API Reference
+
+### Props
+
+| Prop        | Type                                                                                   | Default      | Description                                                |
+| ----------- | -------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------- |
+| `accent`    | `"building" \| "web" \| "android" \| "terminal" \| "micro" \| "alive" \| "opensource"` | `"building"` | Hover color theme and default animated duotone icon.       |
+| `icon`      | `KineticKeywordIconName \| ReactNode`                                                  | `accent`     | Built-in duotone preset name or a custom inline SVG node.  |
+| `className` | `string`                                                                               | —            | Additional class names for the keyword wrapper.            |
+
+## Credits
+
+- Hover-color inline keyword and duotone animation craft inspired by [Shawn](https://www.shwn.design/)

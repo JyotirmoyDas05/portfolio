@@ -1,68 +1,122 @@
 import { useCallback, useEffect, useRef } from "react";
 
-/**
- * Custom React hook to load and play a sound from a given URL using the Web Audio API.
- *
- * This hook fetches the audio file at the specified URL, decodes it, and prepares it for playback.
- * It returns a `play` function that can be called to play the loaded sound.
- *
- * @param url - The URL of the audio file to load and play.
- * @returns A function that, when called, plays the loaded sound.
- *
- * @remarks
- * - If the Web Audio API is not supported in the browser, a warning is logged and playback is disabled.
- * - The audio context and buffer are managed internally using React refs.
- * - Errors during fetching or decoding the audio are logged to the console.
- *
- * @example
- * ```tsx
- * const playClick = useSound('/sounds/click.mp3');
- * // Later in an event handler:
- * playClick();
- * ```
- */
-export function useSound(url: string) {
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const bufferRef = useRef<AudioBuffer | null>(null);
+let sharedAudioCtx: AudioContext | null = null;
+const bufferCache = new Map<string, Promise<AudioBuffer | null>>();
+let unlockListenerBound = false;
 
-  useEffect(() => {
+function getSharedAudioContext(): AudioContext | null {
+  if (typeof window === "undefined") return null;
+  if (!sharedAudioCtx) {
     const AudioContextClass =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext: typeof AudioContext })
         .webkitAudioContext;
 
     if (!AudioContextClass) {
-      console.warn("Web Audio API is not supported in this browser.");
-      return;
+      return null;
     }
 
-    const audioCtx = new AudioContextClass();
-    audioCtxRef.current = audioCtx;
+    sharedAudioCtx = new AudioContextClass();
+  }
 
-    fetch(url)
-      .then((res) => res.arrayBuffer())
-      .then((data) => audioCtx.decodeAudioData(data))
-      .then((decoded) => {
+  if (!unlockListenerBound) {
+    unlockListenerBound = true;
+    const unlock = () => {
+      if (sharedAudioCtx?.state === "suspended") {
+        void sharedAudioCtx.resume();
+      }
+    };
+    window.addEventListener("pointerdown", unlock, {
+      passive: true,
+      capture: true,
+    });
+    window.addEventListener("keydown", unlock, { capture: true });
+  }
+
+  return sharedAudioCtx;
+}
+
+function loadAudioBuffer(
+  url: string,
+  audioCtx: AudioContext
+): Promise<AudioBuffer | null> {
+  const existing = bufferCache.get(url);
+  if (existing) return existing;
+
+  const promise = fetch(url)
+    .then((res) => res.arrayBuffer())
+    .then((data) => audioCtx.decodeAudioData(data))
+    .catch((err) => {
+      bufferCache.delete(url);
+      console.log(`Failed to load sound from ${url}:`, err);
+      return null;
+    });
+
+  bufferCache.set(url, promise);
+  return promise;
+}
+
+/**
+ * Custom React hook to load and play a sound from a given URL using the Web Audio API.
+ */
+export function useSound(url: string) {
+  const bufferRef = useRef<AudioBuffer | null>(null);
+
+  useEffect(() => {
+    if (!url) return;
+    const audioCtx = getSharedAudioContext();
+    if (!audioCtx) return;
+
+    let active = true;
+    void loadAudioBuffer(url, audioCtx).then((decoded) => {
+      if (active) {
         bufferRef.current = decoded;
-      })
-      .catch((err) => {
-        console.log(`Failed to load click sound from ${url}:`, err);
-      });
+      }
+    });
+
+    return () => {
+      active = false;
+    };
   }, [url]);
 
-  const play = useCallback((volume: number = 1) => {
-    if (audioCtxRef.current && bufferRef.current) {
-      const source = audioCtxRef.current.createBufferSource();
-      const gainNode = audioCtxRef.current.createGain();
+  const play = useCallback(
+    (volume: number = 1) => {
+      if (!url) return;
+      const audioCtx = getSharedAudioContext();
+      if (!audioCtx) return;
 
-      source.buffer = bufferRef.current;
-      gainNode.gain.value = volume;
+      const trigger = (buffer: AudioBuffer) => {
+        const source = audioCtx.createBufferSource();
+        const gainNode = audioCtx.createGain();
 
-      source.connect(gainNode);
-      gainNode.connect(audioCtxRef.current.destination);
-      source.start(0);
-    }
-  }, []);
+        source.buffer = buffer;
+        gainNode.gain.value = volume;
+
+        source.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        source.start(0);
+      };
+
+      const startWithBuffer = (buffer: AudioBuffer | null) => {
+        if (!buffer) return;
+        if (audioCtx.state === "suspended") {
+          void audioCtx.resume().then(() => trigger(buffer));
+        } else {
+          trigger(buffer);
+        }
+      };
+
+      if (bufferRef.current) {
+        startWithBuffer(bufferRef.current);
+      } else {
+        void loadAudioBuffer(url, audioCtx).then((decoded) => {
+          bufferRef.current = decoded;
+          startWithBuffer(decoded);
+        });
+      }
+    },
+    [url]
+  );
 
   return play;
 }

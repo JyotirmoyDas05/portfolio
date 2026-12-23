@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 
 import {
   CollapsingTocGlassIcon,
+  KineticKeywordGlassIcon,
   LiquidGlassButtonIcon,
   LiquidGlassCheckboxIcon,
   LiquidGlassComboboxIcon,
@@ -18,6 +19,7 @@ import {
   LiquidGlassMenuIcon,
   LiquidGlassRadioIcon,
   LiquidGlassSliderIcon,
+  TextBoundsGlassIcon,
 } from "./glass-component-icons";
 
 type IconProps = React.HTMLAttributes<SVGElement>;
@@ -685,6 +687,12 @@ export function ComponentIcon({ variant, ...props }: ComponentIconProps) {
 
     case "collapsing-toc":
       return <CollapsingTocGlassIcon {...props} />;
+
+    case "text-bounds":
+      return <TextBoundsGlassIcon {...props} />;
+
+    case "kinetic-keyword":
+      return <KineticKeywordGlassIcon {...props} />;
 
     case "consent-manager":
       return (

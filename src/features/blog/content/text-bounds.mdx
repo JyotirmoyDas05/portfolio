@@ -1,0 +1,111 @@
+---
+title: Text Bounds
+description: A Figma-style inline text selection frame with corner handles, rolling pixel dimensions, and velocity-driven pendulum hover cards.
+category: components
+icon: text-bounds
+new: true
+createdAt: 2026-12-24
+updatedAt: 2026-12-24
+---
+
+<ComponentPreview name="text-bounds-demo-01" codeCollapsible />
+
+## Features
+
+- **Progressive top-to-bottom reveal**: Forms smoothly from the top edge on first hover, then morphs position, size, and accent color as you glide between inline anchors.
+- **Rolling `W × H` pixel counter**: Measures each anchor's live bounding box and rolls individual digits with spring physics.
+- **Velocity-driven pendulum hover cards**: Optional floating previews rendered in a portal that track pointer X and physically swing with horizontal velocity (`useVelocity` + low-damping spring).
+- **Staggered cover fan**: Includes `TextBoundsFan` for cascading left-to-right cover decks.
+- **Built-in Web Audio hover tick**: Synthesizes a subtle screen-keyboard tap when opening floating cards (respects `prefers-reduced-motion`).
+
+## Installation
+
+<CodeTabs>
+
+<TabsListInstallType />
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @jyotirmoydas/text-bounds
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies</Step>
+
+```bash
+npm install cn motion
+```
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource
+  name="text-bounds"
+  title="components/text-bounds.tsx"
+  showLineNumbers
+  collapsible={false}
+/>
+
+<Step>Update the import paths to match your project setup</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  TextBounds,
+  TextBoundsFan,
+  TextBoundsItem,
+} from "@/components/text-bounds";
+```
+
+```tsx
+<TextBounds sound>
+  <p>
+    Building{" "}
+    <TextBoundsItem color="blue">tactile interfaces</TextBoundsItem> and{" "}
+    <TextBoundsItem
+      color="pink"
+      cardPlacement="above"
+      card={<TextBoundsFan items={covers} />}
+    >
+      video games
+    </TextBoundsItem>
+    .
+  </p>
+</TextBounds>
+```
+
+## API Reference
+
+### TextBounds
+
+| Prop       | Type      | Default | Description                                                          |
+| ---------- | --------- | ------- | -------------------------------------------------------------------- |
+| `sound`    | `boolean` | `true`  | Plays a subtle synthesized Web Audio tick when hovering card items.  |
+| `showSize` | `boolean` | `true`  | Displays the live rolling `W × H` pixel badge under the frame.       |
+| `className`| `string`  | —       | Additional class names for the bounding container.                   |
+
+### TextBoundsItem
+
+| Prop            | Type                                                           | Default   | Description                                              |
+| --------------- | -------------------------------------------------------------- | --------- | -------------------------------------------------------- |
+| `color`         | `"blue" \| "amber" \| "teal" \| "gold" \| "pink" \| "violet"`  | `"blue"`  | Accent palette for the frame, handles, badge, and text.  |
+| `href`          | `string`                                                       | —         | Renders an external link when provided.                  |
+| `card`          | `ReactNode`                                                    | —         | Optional floating card rendered in the pendulum portal.  |
+| `cardPlacement` | `"above" \| "below"`                                           | `"below"` | Preferred vertical placement relative to the anchor.     |
+
+## Credits
+
+- Selection glide and pendulum hover card physics inspired by [Keshav Bagaade](https://www.kshv.me/)
+- Progressive selection reveal inspired by [Aceternity UI](https://ui.aceternity.com/interactions/direction-aware-selection)

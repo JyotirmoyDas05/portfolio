@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T06:38:37.711Z",
+  "generatedAt": "2026-12-23T16:35:07.541Z",
   "entries": {
     "src/features/blog/content/apple-hello-effect.mdx": {
       "isRecentlyCreated": false,
@@ -8,10 +8,10 @@
       "modifiedDate": "2026-12-19T07:21:38.000Z"
     },
     "src/features/blog/content/collapsing-toc.mdx": {
-      "isRecentlyCreated": false,
+      "isRecentlyCreated": true,
       "isRecentlyUpdated": false,
-      "createdDate": null,
-      "modifiedDate": null
+      "createdDate": "2026-12-22T09:10:57.000Z",
+      "modifiedDate": "2026-12-22T09:10:57.000Z"
     },
     "src/features/blog/content/command-box.mdx": {
       "isRecentlyCreated": false,

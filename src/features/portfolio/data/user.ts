@@ -24,11 +24,13 @@ export const USER = {
       website: "https://jyotimoydas.in",
     },
   ],
-  about: `
-- **Full Stack Developer** with a passion for building high-performance, user-centric software solutions with intuitive and engaging designs.
-- Skilled in **Next.js**, **React**, **TypeScript**, and modern front-end technologies; building high-quality, user-centric web and mobile applications.
-- Enthusiastic about exploring new technologies and turning ideas into reality through polished, thoughtfully crafted personal projects.
-`,
+  about: `Hey, I'm **Jyotirmoy**, a CS undergrad and full-stack engineer based in Guwahati, India.
+
+I love **building** real tools across **web**, **Android**, and the **terminal** — usually starting from my own daily headaches.
+
+I obsess over **micro-interactions** and tactile details that make software feel **alive**.
+
+Previously an R&D intern at **IIT Guwahati**, now maintaining & mentoring **Opensource Stuff** at [TheFreeCodeSubculture](https://thefreecodesubculture.github.io/fcs-site/). Off the clock, I play video games.`,
   avatar: "https://github.com/JyotirmoyDas05.png",
   avatarReal: "https://assets.jyotimoydas.in/images/Avatar_Real.jpg",
   ogImage: "https://assets.jyotimoydas.in/images/og-image2.png",

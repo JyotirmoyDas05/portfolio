@@ -7,7 +7,7 @@
   "files": [
     {
       "path": "src/registry/examples/liquid-glass-switch-demo-04.tsx",
-      "content": "\"use client\";\r\n\r\nimport { LiquidGlassSwitch } from \"@/registry/liquid-glass-switch/liquid-glass-switch\";\r\n\r\nexport default function LiquidGlassSwitchDemo4() {\r\n  return (\r\n    <LiquidGlassSwitch disabled defaultChecked={false} soundEnabled={false} />\r\n  );\r\n}\r\n",
+      "content": "\"use client\";\n\nimport { LiquidGlassSwitch } from \"@/registry/liquid-glass-switch/liquid-glass-switch\";\n\nexport default function LiquidGlassSwitchDemo4() {\n  return (\n    <LiquidGlassSwitch disabled defaultChecked={false} soundEnabled={false} />\n  );\n}\n",
       "type": "registry:component"
     }
   ],
