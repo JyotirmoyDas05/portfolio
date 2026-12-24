@@ -882,7 +882,10 @@ export function LiquidGlassDialogContent({
 
         <div
           ref={bodyRef}
-          className="flex flex-col gap-4"
+          className={cn(
+            "flex flex-col gap-4 overflow-y-auto overscroll-contain",
+            inline ? "max-h-[calc(100%-3rem)]" : "max-h-[calc(100dvh-5rem)]"
+          )}
           style={{ opacity: 0, filter: `blur(${BLUR_WHILE_FORMING}px)` }}
         >
           {children}

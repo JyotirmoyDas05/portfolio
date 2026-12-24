@@ -210,10 +210,12 @@ export const LiquidGlassSearchbox = forwardRef<
         setIsPressed(false);
       };
       window.addEventListener("pointerup", onPointerUp);
+      window.addEventListener("pointercancel", onPointerUp);
       window.addEventListener("mouseup", onPointerUp);
       window.addEventListener("touchend", onPointerUp);
       return () => {
         window.removeEventListener("pointerup", onPointerUp);
+        window.removeEventListener("pointercancel", onPointerUp);
         window.removeEventListener("mouseup", onPointerUp);
         window.removeEventListener("touchend", onPointerUp);
       };
@@ -254,13 +256,23 @@ export const LiquidGlassSearchbox = forwardRef<
           disabled && "pointer-events-none opacity-50",
           className
         )}
-        style={{ width, height, borderRadius: radius, scale }}
-        onMouseDown={() => {
+        style={{
+          width: "100%",
+          maxWidth: width,
+          height,
+          borderRadius: radius,
+          scale,
+        }}
+        onPointerDown={() => {
           if (disabled) return;
           pointerDown.set(1);
           setIsPressed(true);
         }}
-        onMouseUp={() => {
+        onPointerUp={() => {
+          pointerDown.set(0);
+          setIsPressed(false);
+        }}
+        onPointerCancel={() => {
           pointerDown.set(0);
           setIsPressed(false);
         }}
@@ -316,7 +328,7 @@ export const LiquidGlassSearchbox = forwardRef<
             disabled={disabled}
             className={cn(
               "min-w-0 flex-1 border-0 bg-transparent outline-none",
-              "text-[15px] leading-none text-foreground/70",
+              "text-base leading-none text-foreground/70 sm:text-[15px]",
               "placeholder:text-foreground/50",
               "select-text selection:bg-blue-500/30 selection:text-inherit"
             )}

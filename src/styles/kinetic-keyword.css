@@ -6,7 +6,8 @@
 }
 
 .kinetic-kw:hover,
-.kinetic-kw:focus-visible {
+.kinetic-kw:focus-visible,
+.kinetic-kw[data-active="true"] {
   color: var(--kk-accent);
 }
 
@@ -72,12 +73,14 @@
 }
 
 .kinetic-kw:hover .kk-building__tower,
-.kinetic-kw:focus-visible .kk-building__tower {
+.kinetic-kw:focus-visible .kk-building__tower,
+.kinetic-kw[data-active="true"] .kk-building__tower {
   animation: kk-tower-stretch 1.4s ease-out infinite;
 }
 
 .kinetic-kw:hover .kk-building__smoke,
-.kinetic-kw:focus-visible .kk-building__smoke {
+.kinetic-kw:focus-visible .kk-building__smoke,
+.kinetic-kw[data-active="true"] .kk-building__smoke {
   animation: kk-smoke-flow 1.4s ease-out infinite;
 }
 
@@ -128,22 +131,26 @@
 }
 
 .kinetic-kw:hover .kk-web__frame,
-.kinetic-kw:focus-visible .kk-web__frame {
+.kinetic-kw:focus-visible .kk-web__frame,
+.kinetic-kw[data-active="true"] .kk-web__frame {
   animation: kk-web-float 1.2s ease-in-out infinite;
 }
 
 .kinetic-kw:hover .kk-web__dot--1,
-.kinetic-kw:focus-visible .kk-web__dot--1 {
+.kinetic-kw:focus-visible .kk-web__dot--1,
+.kinetic-kw[data-active="true"] .kk-web__dot--1 {
   animation: kk-web-dot 1.1s ease-in-out 0ms infinite;
 }
 
 .kinetic-kw:hover .kk-web__dot--2,
-.kinetic-kw:focus-visible .kk-web__dot--2 {
+.kinetic-kw:focus-visible .kk-web__dot--2,
+.kinetic-kw[data-active="true"] .kk-web__dot--2 {
   animation: kk-web-dot 1.1s ease-in-out 130ms infinite;
 }
 
 .kinetic-kw:hover .kk-web__dot--3,
-.kinetic-kw:focus-visible .kk-web__dot--3 {
+.kinetic-kw:focus-visible .kk-web__dot--3,
+.kinetic-kw[data-active="true"] .kk-web__dot--3 {
   animation: kk-web-dot 1.1s ease-in-out 260ms infinite;
 }
 
@@ -190,17 +197,20 @@
 }
 
 .kinetic-kw:hover .kk-android__antenna-l,
-.kinetic-kw:focus-visible .kk-android__antenna-l {
+.kinetic-kw:focus-visible .kk-android__antenna-l,
+.kinetic-kw[data-active="true"] .kk-android__antenna-l {
   animation: kk-antenna-l 0.9s ease-in-out infinite;
 }
 
 .kinetic-kw:hover .kk-android__antenna-r,
-.kinetic-kw:focus-visible .kk-android__antenna-r {
+.kinetic-kw:focus-visible .kk-android__antenna-r,
+.kinetic-kw[data-active="true"] .kk-android__antenna-r {
   animation: kk-antenna-r 0.9s ease-in-out infinite;
 }
 
 .kinetic-kw:hover .kk-android__eye,
-.kinetic-kw:focus-visible .kk-android__eye {
+.kinetic-kw:focus-visible .kk-android__eye,
+.kinetic-kw[data-active="true"] .kk-android__eye {
   animation: kk-android-blink 1.8s ease-in-out infinite;
 }
 
@@ -249,12 +259,14 @@
 }
 
 .kinetic-kw:hover .kk-term__chevron,
-.kinetic-kw:focus-visible .kk-term__chevron {
+.kinetic-kw:focus-visible .kk-term__chevron,
+.kinetic-kw[data-active="true"] .kk-term__chevron {
   animation: kk-term-nudge 1s ease-in-out infinite;
 }
 
 .kinetic-kw:hover .kk-term__cursor,
-.kinetic-kw:focus-visible .kk-term__cursor {
+.kinetic-kw:focus-visible .kk-term__cursor,
+.kinetic-kw[data-active="true"] .kk-term__cursor {
   animation: kk-term-blink 0.85s steps(2, start) infinite;
 }
 
@@ -298,17 +310,20 @@
 }
 
 .kinetic-kw:hover .kk-micro__hand,
-.kinetic-kw:focus-visible .kk-micro__hand {
+.kinetic-kw:focus-visible .kk-micro__hand,
+.kinetic-kw[data-active="true"] .kk-micro__hand {
   animation: kk-hand-tap 1.3s ease-in-out infinite;
 }
 
 .kinetic-kw:hover .kk-micro__heart-red,
-.kinetic-kw:focus-visible .kk-micro__heart-red {
+.kinetic-kw:focus-visible .kk-micro__heart-red,
+.kinetic-kw[data-active="true"] .kk-micro__heart-red {
   animation: kk-micro-heart-wave 1.3s ease-out infinite;
 }
 
 .kinetic-kw:hover .kk-micro__heart-glow,
-.kinetic-kw:focus-visible .kk-micro__heart-glow {
+.kinetic-kw:focus-visible .kk-micro__heart-glow,
+.kinetic-kw[data-active="true"] .kk-micro__heart-glow {
   animation: kk-micro-heart-glow 1.3s ease-out infinite;
 }
 
@@ -375,12 +390,14 @@
 }
 
 .kinetic-kw:hover .kk-heart__beat,
-.kinetic-kw:focus-visible .kk-heart__beat {
+.kinetic-kw:focus-visible .kk-heart__beat,
+.kinetic-kw[data-active="true"] .kk-heart__beat {
   animation: kk-heart-beat 1.1s ease-in-out infinite;
 }
 
 .kinetic-kw:hover .kk-heart__glow,
-.kinetic-kw:focus-visible .kk-heart__glow {
+.kinetic-kw:focus-visible .kk-heart__glow,
+.kinetic-kw[data-active="true"] .kk-heart__glow {
   animation: kk-heart-glow 1.1s ease-out infinite;
 }
 
@@ -430,7 +447,8 @@
 }
 
 .kinetic-kw:hover .kk-osi__arc,
-.kinetic-kw:focus-visible .kk-osi__arc {
+.kinetic-kw:focus-visible .kk-osi__arc,
+.kinetic-kw[data-active="true"] .kk-osi__arc {
   animation: kk-osi-draw 1.45s cubic-bezier(0.45, 0, 0.25, 1) infinite;
 }
 
@@ -451,25 +469,29 @@
 
 @media (prefers-reduced-motion: reduce) {
   .kinetic-kw:hover *,
-  .kinetic-kw:focus-visible * {
+  .kinetic-kw:focus-visible *,
+  .kinetic-kw[data-active="true"] * {
     animation: none !important;
   }
 
   .kinetic-kw:hover .kk-building__smoke,
-  .kinetic-kw:focus-visible .kk-building__smoke {
+  .kinetic-kw:focus-visible .kk-building__smoke,
+  .kinetic-kw[data-active="true"] .kk-building__smoke {
     stroke-dasharray: none;
     stroke-dashoffset: 0;
     opacity: 1;
   }
 
   .kinetic-kw:hover .kk-micro__heart-red,
-  .kinetic-kw:focus-visible .kk-micro__heart-red {
+  .kinetic-kw:focus-visible .kk-micro__heart-red,
+  .kinetic-kw[data-active="true"] .kk-micro__heart-red {
     clip-path: none;
     opacity: 1;
   }
 
   .kinetic-kw:hover .kk-osi__arc,
-  .kinetic-kw:focus-visible .kk-osi__arc {
+  .kinetic-kw:focus-visible .kk-osi__arc,
+  .kinetic-kw[data-active="true"] .kk-osi__arc {
     stroke-dashoffset: 0;
   }
 }

@@ -2,6 +2,7 @@
 
 import { cn } from "cn";
 import type React from "react";
+import { useEffect, useRef, useState } from "react";
 
 type DuotoneIconProps = React.SVGProps<SVGSVGElement>;
 
@@ -367,16 +368,44 @@ export function KineticKeyword({
   className,
   children,
 }: KineticKeywordProps) {
+  const [active, setActive] = useState(false);
+  const elRef = useRef<HTMLButtonElement>(null);
+  const lastPointerTypeRef = useRef("mouse");
+
+  // Dismiss touch-toggled animation when tapping elsewhere
+  useEffect(() => {
+    if (!active) return;
+    const onPointerDownDoc = (e: PointerEvent) => {
+      if (elRef.current?.contains(e.target as Node | null)) return;
+      setActive(false);
+    };
+    document.addEventListener("pointerdown", onPointerDownDoc, true);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDownDoc, true);
+    };
+  }, [active]);
+
   const IconComp =
     typeof icon === "string" && icon in PRESET_ICONS
       ? PRESET_ICONS[icon as KineticKeywordIconName]
       : null;
 
   return (
-    <span
+    <button
+      ref={elRef}
+      type="button"
       data-accent={accent}
+      data-active={active ? "true" : undefined}
+      onPointerDown={(e) => {
+        lastPointerTypeRef.current = e.pointerType;
+      }}
+      onClick={() => {
+        if (lastPointerTypeRef.current !== "mouse") {
+          setActive((prev) => !prev);
+        }
+      }}
       className={cn(
-        "kinetic-kw inline-flex cursor-default items-center gap-1 align-baseline font-semibold",
+        "kinetic-kw inline-flex cursor-default items-center gap-1 bg-transparent p-0 align-baseline font-semibold outline-none",
         className
       )}
     >
@@ -392,6 +421,6 @@ export function KineticKeyword({
           </span>
         )
       )}
-    </span>
+    </button>
   );
 }

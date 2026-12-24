@@ -470,6 +470,7 @@ export function LiquidGlassRadio({
     };
 
     const onPointerMoveWin = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       const inter = interactionRef.current;
       inter.cursorX = e.clientX;
       inter.cursorY = e.clientY;
@@ -587,7 +588,9 @@ export function LiquidGlassRadio({
       }}
       onPointerEnter={(e) => {
         onPointerEnter?.(e);
-        interactionRef.current.hovered = true;
+        if (e.pointerType === "mouse") {
+          interactionRef.current.hovered = true;
+        }
       }}
       onPointerLeave={(e) => {
         onPointerLeave?.(e);

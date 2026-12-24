@@ -337,7 +337,9 @@ export function LiquidGlassMenuTrigger({
       }}
       onPointerEnter={(e) => {
         onPointerEnter?.(e);
-        pressStateRef.current.hovered = true;
+        if (e.pointerType === "mouse") {
+          pressStateRef.current.hovered = true;
+        }
       }}
       onPointerLeave={(e) => {
         onPointerLeave?.(e);
@@ -371,6 +373,7 @@ export function LiquidGlassMenuTrigger({
       )}
       style={{
         minWidth: minWidth ? `${minWidth}px` : undefined,
+        maxWidth: "100%",
         ...style,
       }}
       {...rest}
@@ -637,9 +640,13 @@ export function LiquidGlassMenuContent({
     const panel = panelRef.current;
     const measure = () => {
       const anchor = readTriggerBox(triggerRef.current);
-      const resolvedW = Math.max(width, anchor.width);
+      const maxVw = Math.max(140, window.innerWidth - 16);
+      const resolvedW = Math.min(Math.max(width, anchor.width), maxVw);
       const measuredH = panel
-        ? Math.max(48, Math.round(panel.offsetHeight))
+        ? Math.min(
+            Math.max(48, Math.round(panel.offsetHeight)),
+            Math.max(120, window.innerHeight - 16)
+          )
         : 120;
       const next = placeMenuRect(
         anchor,
@@ -930,10 +937,14 @@ export function LiquidGlassMenuContent({
 
       const anchor = readTriggerBox(triggerRef.current);
       const panel = panelRef.current;
+      const maxVw = Math.max(140, window.innerWidth - 16);
       const targetH = panel
-        ? Math.max(48, Math.round(panel.offsetHeight))
+        ? Math.min(
+            Math.max(48, Math.round(panel.offsetHeight)),
+            Math.max(120, window.innerHeight - 16)
+          )
         : 120;
-      const targetW = Math.max(cfg.width, anchor.width);
+      const targetW = Math.min(Math.max(cfg.width, anchor.width), maxVw);
       const target = placeMenuRect(
         anchor,
         { width: targetW, height: targetH },
@@ -1197,6 +1208,7 @@ export function LiquidGlassMenuContent({
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       cursorX = e.clientX;
       cursorY = e.clientY;
       cursorActive = true;
@@ -1297,7 +1309,10 @@ export function LiquidGlassMenuContent({
         )}
         {...rest}
       >
-        <div ref={listRef} className="flex flex-col gap-0.5 p-2">
+        <div
+          ref={listRef}
+          className="flex max-h-[calc(100dvh-16px)] flex-col gap-0.5 overflow-y-auto overscroll-contain p-2"
+        >
           {children}
         </div>
       </div>

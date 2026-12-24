@@ -806,6 +806,12 @@ export function LiquidGlassButton({
       wasNearCursor = false;
       wakeGpu();
     };
+    const onTouchEndWin = (e: PointerEvent) => {
+      if (e.pointerType !== "touch" || !pointerTracked) return;
+      pointerTracked = false;
+      wasNearCursor = false;
+      wakeGpu();
+    };
     const markScrollDirty = () => {
       backdropDirty = true;
       wakeGpu();
@@ -852,6 +858,8 @@ export function LiquidGlassButton({
     hostEl.addEventListener("pointerenter", onPointerMoveWin);
     hostEl.addEventListener("pointerdown", onPointerMoveWin);
     window.addEventListener("pointermove", onPointerMoveWin, { passive: true });
+    window.addEventListener("pointerup", onTouchEndWin, { passive: true });
+    window.addEventListener("pointercancel", onTouchEndWin, { passive: true });
     document.addEventListener("pointerleave", onPointerLeaveWin);
     window.addEventListener("scroll", markScrollDirty, {
       passive: true,
@@ -875,6 +883,8 @@ export function LiquidGlassButton({
       hostEl.removeEventListener("pointerenter", onPointerMoveWin);
       hostEl.removeEventListener("pointerdown", onPointerMoveWin);
       window.removeEventListener("pointermove", onPointerMoveWin);
+      window.removeEventListener("pointerup", onTouchEndWin);
+      window.removeEventListener("pointercancel", onTouchEndWin);
       document.removeEventListener("pointerleave", onPointerLeaveWin);
       window.removeEventListener("scroll", markScrollDirty, { capture: true });
       window.removeEventListener("resize", markScrollDirty);

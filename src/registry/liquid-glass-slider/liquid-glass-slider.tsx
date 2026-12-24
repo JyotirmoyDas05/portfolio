@@ -162,20 +162,25 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
 
   const [gpuReady, setGpuReady] = useState(false);
   const [displayValue, setDisplayValue] = useState(initialVal);
+  const [measuredWidth, setMeasuredWidth] = useState<number | null>(null);
 
   const { sliderHeight, thumbWidth, thumbHeight } = SLIDER_SIZES[size];
+  const effectiveWidth =
+    measuredWidth !== null
+      ? Math.max(thumbWidth, Math.min(width, measuredWidth))
+      : width;
   const restW = thumbWidth * SCALE_REST;
   const restH = thumbHeight * SCALE_REST;
   const liftedW = thumbWidth;
   const liftedH = thumbHeight;
   const x0 = restW * 0.5;
-  const x1 = Math.max(x0, width - restW * 0.5);
+  const x1 = Math.max(x0, effectiveWidth - restW * 0.5);
   const k = clamp(restH / 24, 1, 3);
   const opticsK = Math.max(0.8, restH / 24);
   const overLimit = 10 * k;
   const padX = Math.ceil(liftedW * 0.35 + overLimit + 40 * k);
   const padY = Math.ceil(liftedH * 0.35 + 40 * k);
-  const cssW = width + padX * 2;
+  const cssW = effectiveWidth + padX * 2;
   const cssH = thumbHeight + padY * 2;
 
   const toX = useCallback(
@@ -197,7 +202,7 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
   const pointerIdRef = useRef<number | null>(null);
   const grabRef = useRef(0);
   const overRef = useRef(0);
-  const prevLayoutRef = useRef(`${width}:${size}`);
+  const prevLayoutRef = useRef(`${effectiveWidth}:${size}`);
   const prevColorsRef = useRef(`${fillColor}:${trackColor}`);
 
   const cfgRef = useRef({
@@ -205,7 +210,7 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
     max,
     span,
     step,
-    width,
+    width: effectiveWidth,
     sliderHeight,
     restW,
     restH,
@@ -238,7 +243,7 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
     cfg.max = max;
     cfg.span = span;
     cfg.step = step;
-    cfg.width = width;
+    cfg.width = effectiveWidth;
     cfg.sliderHeight = sliderHeight;
     cfg.restW = restW;
     cfg.restH = restH;
@@ -262,7 +267,7 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
     cfg.onDragEnd = onDragEnd;
     cfg.toX = toX;
 
-    const layoutKey = `${width}:${size}`;
+    const layoutKey = `${effectiveWidth}:${size}`;
     const colorsKey = `${fillColor}:${trackColor}`;
     if (prevLayoutRef.current !== layoutKey) {
       prevLayoutRef.current = layoutKey;
@@ -286,6 +291,22 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
       cfgRef.current.wake();
     }
   }, [controlledValue, isControlled, min, max]);
+
+  // Shrink track width smoothly on narrow viewports
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const sync = () => {
+      const next = Math.round(el.clientWidth);
+      if (next > 0) {
+        setMeasuredWidth((prev) => (prev === next ? prev : next));
+      }
+    };
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!isGlassGpuSupported()) return;
@@ -732,7 +753,8 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
         className
       )}
       style={{
-        width,
+        width: "100%",
+        maxWidth: width,
         height: thumbHeight,
       }}
       onPointerDown={handlePointerDown}
@@ -743,7 +765,7 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
     >
       <div
         style={{
-          width,
+          width: effectiveWidth,
           height: sliderHeight,
           left: 0,
           top: (thumbHeight - sliderHeight) / 2,
@@ -756,7 +778,7 @@ export const LiquidGlassSlider: React.FC<LiquidGlassSliderProps> = ({
           ref={fillRef}
           style={{
             height: sliderHeight,
-            width: clamp(initialPos, sliderHeight, width),
+            width: clamp(initialPos, sliderHeight, effectiveWidth),
             borderRadius: sliderHeight / 2,
             backgroundColor: fillColor,
           }}

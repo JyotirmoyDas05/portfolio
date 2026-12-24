@@ -299,6 +299,11 @@ export function TextBounds({
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
   const [box, setBox] = useState<SelectionBoxState | null>(null);
+  const activeBoxElRef = useRef<{
+    id: string;
+    color: TextBoundsColor;
+    el: HTMLElement;
+  } | null>(null);
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -347,12 +352,13 @@ export function TextBounds({
     const { x: pointerX } = pointerRef.current;
     const rect = anchorEl.getBoundingClientRect();
 
-    const nextX = Math.min(Math.max(pointerX - w / 2, 10), vw - w - 10);
+    const nextX = Math.max(10, Math.min(pointerX - w / 2, vw - w - 10));
     const aboveY = rect.top - 16 - h;
     const belowY = rect.bottom + 24;
     const placeAbove =
       placementRef.current === "above" ? aboveY >= 10 : belowY + h > vh - 10;
-    const nextY = placeAbove ? aboveY : belowY;
+    const rawNextY = placeAbove ? aboveY : belowY;
+    const nextY = Math.max(10, Math.min(rawNextY, Math.max(10, vh - h - 10)));
 
     transformOrigin.set(placeAbove ? "50% 100%" : "50% 0%");
     rawX.set(nextX);
@@ -381,21 +387,50 @@ export function TextBounds({
     return () => ro.disconnect();
   }, [floater, positionFloater]);
 
+  const dismissAll = useCallback(() => {
+    if (hideTimerRef.current) {
+      clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
+    activeBoxElRef.current = null;
+    setBox(null);
+    if (activeFloaterIdRef.current) {
+      activeFloaterIdRef.current = null;
+      anchorElRef.current = null;
+      setFloater(null);
+    }
+  }, []);
+
   useEffect(() => {
-    const dismiss = () => {
+    const dismissFloater = () => {
       if (activeFloaterIdRef.current) {
         activeFloaterIdRef.current = null;
         anchorElRef.current = null;
         setFloater(null);
       }
     };
-    window.addEventListener("scroll", dismiss, { passive: true });
-    window.addEventListener("blur", dismiss);
+    window.addEventListener("scroll", dismissFloater, { passive: true });
+    window.addEventListener("blur", dismissAll);
     return () => {
-      window.removeEventListener("scroll", dismiss);
-      window.removeEventListener("blur", dismiss);
+      window.removeEventListener("scroll", dismissFloater);
+      window.removeEventListener("blur", dismissAll);
     };
-  }, []);
+  }, [dismissAll]);
+
+  // Dismiss on outside tap (touchscreens don't reliably fire pointerleave)
+  useEffect(() => {
+    if (!box && !floater) return;
+    const onPointerDownDoc = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (!target) return;
+      if (containerRef.current?.contains(target)) return;
+      dismissAll();
+    };
+    document.addEventListener("pointerdown", onPointerDownDoc, true);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDownDoc, true);
+    };
+  }, [box, floater, dismissAll]);
 
   const showFloater = useCallback(
     (
@@ -465,6 +500,7 @@ export function TextBounds({
 
   const selectAnchor = useCallback(
     (id: string, color: TextBoundsColor, el: HTMLElement) => {
+      activeBoxElRef.current = { id, color, el };
       const next = measureAnchor(id, color, el);
       if (next) setBox(next);
     },
@@ -474,12 +510,39 @@ export function TextBounds({
   const toggleAnchor = useCallback(
     (id: string, color: TextBoundsColor, el: HTMLElement) => {
       setBox((prev) => {
-        if (prev?.id === id) return null;
+        if (prev?.id === id) {
+          activeBoxElRef.current = null;
+          return null;
+        }
+        activeBoxElRef.current = { id, color, el };
         return measureAnchor(id, color, el);
       });
     },
     [measureAnchor]
   );
+
+  // Re-measure active frame & floater on viewport resize / orientation change
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const syncLayout = () => {
+      const active = activeBoxElRef.current;
+      if (active) {
+        const next = measureAnchor(active.id, active.color, active.el);
+        if (next) setBox(next);
+      }
+      if (activeFloaterIdRef.current) {
+        positionFloater();
+      }
+    };
+    const ro = new ResizeObserver(syncLayout);
+    ro.observe(container);
+    window.addEventListener("resize", syncLayout, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", syncLayout);
+    };
+  }, [measureAnchor, positionFloater]);
 
   const palette = box ? FRAME_COLORS[box.color] : null;
 
@@ -496,7 +559,12 @@ export function TextBounds({
     >
       <div
         ref={containerRef}
-        onPointerLeave={() => setBox(null)}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse") {
+            activeBoxElRef.current = null;
+            setBox(null);
+          }
+        }}
         className={cn("relative", className)}
       >
         <AnimatePresence>
@@ -616,7 +684,7 @@ export function TextBounds({
                   }
                   transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
                   style={{ transformOrigin: "inherit" }}
-                  className="relative w-max"
+                  className="relative w-max max-w-[calc(100vw-20px)]"
                 >
                   <AnimatePresence initial={false} mode="popLayout">
                     <motion.div
@@ -678,9 +746,18 @@ export function TextBoundsItem({
   const isSelected = ctx?.activeId === id;
   const palette = FRAME_COLORS[color];
 
+  const lastPointerTypeRef = useRef<string>("mouse");
+
+  const handlePointerDown = useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      lastPointerTypeRef.current = e.pointerType;
+    },
+    []
+  );
+
   const handlePointerEnter = useCallback(
     (e: React.PointerEvent<HTMLElement>) => {
-      if (!ref.current || !ctx) return;
+      if (e.pointerType !== "mouse" || !ref.current || !ctx) return;
       ctx.selectAnchor(id, color, ref.current);
       if (card) {
         ctx.showFloater(
@@ -695,17 +772,21 @@ export function TextBoundsItem({
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLElement>) => {
-      if (!card || !ctx || !ref.current) return;
+      if (e.pointerType !== "mouse" || !card || !ctx || !ref.current) return;
       ctx.moveFloater(id, e.clientX, e.clientY);
     },
     [card, ctx, id]
   );
 
-  const handlePointerLeave = useCallback(() => {
-    if (card && ctx) {
-      ctx.hideFloater(id);
-    }
-  }, [card, ctx, id]);
+  const handlePointerLeave = useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      if (e.pointerType !== "mouse") return;
+      if (card && ctx) {
+        ctx.hideFloater(id);
+      }
+    },
+    [card, ctx, id]
+  );
 
   const handleFocus = useCallback(() => {
     if (!ref.current || !ctx) return;
@@ -744,9 +825,29 @@ export function TextBoundsItem({
         target="_blank"
         rel="noopener noreferrer"
         className={sharedClassName}
+        onPointerDown={handlePointerDown}
         onPointerEnter={handlePointerEnter}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
+        onClick={(e) => {
+          // On touch, first tap previews the card; second tap opens the link
+          if (
+            lastPointerTypeRef.current !== "mouse" &&
+            card &&
+            ctx &&
+            ref.current &&
+            ctx.activeId !== id
+          ) {
+            e.preventDefault();
+            ctx.selectAnchor(id, color, ref.current);
+            const rect = ref.current.getBoundingClientRect();
+            ctx.showFloater(
+              { id, placement: cardPlacement, content: card },
+              ref.current,
+              { x: rect.left + rect.width / 2, y: rect.top }
+            );
+          }
+        }}
         onFocus={handleFocus}
         onBlur={handleBlur}
       >
@@ -759,6 +860,7 @@ export function TextBoundsItem({
     <button
       ref={ref as React.RefObject<HTMLButtonElement>}
       type="button"
+      onPointerDown={handlePointerDown}
       onClick={() => {
         if (!ref.current || !ctx) return;
         const willOpen = ctx.activeId !== id;
@@ -832,8 +934,8 @@ export function TextBoundsFan({
             }}
             style={{ zIndex: (index + 1) * 10 }}
             className={cn(
-              "relative aspect-[2/3] w-[76px] shrink-0 overflow-hidden rounded-xl border border-white/15 bg-zinc-900 shadow-2xl ring-1 ring-black/25 sm:w-[90px]",
-              index > 0 && "-ml-4 sm:-ml-5"
+              "relative aspect-[2/3] w-[64px] shrink-0 overflow-hidden rounded-xl border border-white/15 bg-zinc-900 shadow-2xl ring-1 ring-black/25 sm:w-[90px]",
+              index > 0 && "-ml-3.5 sm:-ml-5"
             )}
           >
             <img

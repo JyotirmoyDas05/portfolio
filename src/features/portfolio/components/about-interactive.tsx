@@ -36,7 +36,7 @@ const FCS_OG_IMAGE = `${ABOUT_ASSETS_BASE}/fcs-og.jpg`;
 
 function FcsPreviewCard() {
   return (
-    <div className="w-[260px] overflow-hidden rounded-2xl border border-black/15 bg-card shadow-2xl ring-1 ring-black/10 sm:w-[300px] dark:border-white/15 dark:ring-white/10">
+    <div className="w-[min(260px,calc(100vw-24px))] overflow-hidden rounded-2xl border border-black/15 bg-card shadow-2xl ring-1 ring-black/10 sm:w-[300px] dark:border-white/15 dark:ring-white/10">
       <Image
         src={FCS_OG_IMAGE}
         alt="The Free Code Subculture"

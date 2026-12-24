@@ -324,6 +324,7 @@ export function LiquidGlassRadioShowcaseDemo() {
         orientation="horizontal"
         value={quality}
         onValueChange={setQuality}
+        className="justify-center gap-x-4 gap-y-2.5 px-2 sm:gap-5"
       >
         <LiquidGlassRadio value="standard" label="Standard" />
         <LiquidGlassRadio value="lossless" label="Lossless" />
@@ -379,7 +380,7 @@ export function LiquidGlassButtonShowcaseDemo() {
         ))}
       </div>
 
-      <LiquidGlassGroup className="flex items-center gap-2.5">
+      <LiquidGlassGroup className="flex flex-wrap items-center justify-center gap-2 px-2 sm:gap-2.5">
         <LiquidGlassButton
           size="lg"
           className="w-12 !px-0"
@@ -466,7 +467,7 @@ export function LiquidGlassDialogShowcaseDemo() {
               defaultValue={name}
               required
               autoComplete="off"
-              className="-mx-2 h-12 rounded-full bg-current/8 px-5 outline-none placeholder:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
+              className="-mx-2 h-12 rounded-full bg-current/8 px-5 text-base outline-none placeholder:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] sm:text-[15px]"
             />
             <LiquidGlassDialogFooter>
               <LiquidGlassDialogClose>Cancel</LiquidGlassDialogClose>
